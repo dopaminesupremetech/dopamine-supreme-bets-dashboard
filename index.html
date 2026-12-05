@@ -273,6 +273,245 @@
   .meter .fill.mid{ background:repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 3px, transparent 3px 12px), var(--yellow); }
   .meter-note{ font-size:13.5px; font-weight:600; margin-top:5px; opacity:.95; }
 
+  /* ---------- Parlay Tracker ---------- */
+  .parlays{ margin-top:4px; }
+  .parlays-head{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    border-bottom:4px solid var(--pink); padding-bottom:8px; margin-bottom:12px;
+  }
+  .parlays-head h2{
+    font-family:"Press Start 2P", monospace; font-size:clamp(15px,4vw,24px); margin:0; line-height:1.5;
+    text-shadow:2px 2px 0 rgba(0,0,0,.6); color:var(--white);
+  }
+  .parlays-head .count{
+    background:#000; border:2px solid var(--white); padding:4px 10px;
+    font-weight:700; letter-spacing:2px; font-size:14px; color:var(--white);
+  }
+  .pt-sub{ font-size:16.5px; font-weight:600; line-height:1.5; opacity:.95; margin:0 0 14px; max-width:72ch; }
+  .pt-sub strong{ color:var(--yellow); }
+  .pt-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  @media (min-width:640px){ .pt-stats{ grid-template-columns:repeat(4,1fr); } }
+  .pt-stat{ background:#000; border:2px solid var(--line); padding:10px 12px; text-align:center; }
+  .pt-stat .num{ font-family:"Press Start 2P", monospace; font-size:19px; display:block; }
+  .pt-stat .num.gold{ color:var(--yellow); }
+  .pt-stat .lbl{ font-size:12.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:.92; display:block; margin-top:4px; }
+  .pt-stat .note{ font-size:13px; font-weight:600; opacity:.85; display:block; margin-top:3px; }
+  .pt-toolbar{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .pt-btn{
+    background:var(--panel2); color:var(--white); border:2px solid var(--white);
+    font-family:"Rajdhani",sans-serif; font-weight:700; letter-spacing:1.5px; font-size:15px;
+    padding:9px 16px; cursor:pointer; text-transform:uppercase; box-shadow:3px 3px 0 #000;
+  }
+  .pt-btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
+  .pt-btn.primary{ background:var(--pink); }
+  .pt-btn.grow{ flex:1 1 auto; }
+  .pt-filters{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .pt-chip{
+    min-height:38px; padding:7px 14px; border:2px solid var(--line); background:#000; color:var(--white);
+    font-family:"Rajdhani",sans-serif; font-size:13.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer;
+  }
+  .pt-chip.is-active{ background:var(--white); color:#000; border-color:var(--white); }
+  .pt-add{
+    background:var(--panel); border:3px solid var(--line); box-shadow:5px 5px 0 #000;
+    padding:16px; margin-bottom:16px;
+  }
+  .pt-add[hidden]{ display:none; }
+  .pt-add h3{ font-family:"Press Start 2P", monospace; font-size:14px; line-height:1.6; margin:0 0 8px; }
+  .pt-add .hint{ font-size:14.5px; font-weight:600; opacity:.9; margin:0 0 6px; line-height:1.5; }
+  .pt-field{ margin-top:12px; }
+  .pt-field label{ display:block; font-size:12.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .pt-field input, .pt-field textarea{
+    width:100%; padding:10px 12px; border:2px solid var(--line); background:#000; color:var(--white);
+    font-family:"Rajdhani",sans-serif; font-size:16px; font-weight:600;
+  }
+  .pt-field textarea{ min-height:104px; resize:vertical; }
+  .pt-field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:560px){ .pt-field-row{ grid-template-columns:1fr; } }
+  .pt-form-actions{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .pt-cards{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:820px){ .pt-cards{ grid-template-columns:1fr 1fr; } }
+  .pt-card{ background:var(--panel); border:3px solid var(--line); box-shadow:5px 5px 0 #000; padding:14px; }
+  .pt-card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .pt-num{ font-size:12.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--cyan); margin:0; }
+  .pt-card h3{ font-family:"Press Start 2P", monospace; font-size:14px; line-height:1.6; margin:5px 0 0; }
+  .pt-date{ font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; opacity:.85; margin-top:4px; }
+  .pt-odds{
+    flex:none; font-family:"Press Start 2P", monospace; font-size:12px; line-height:1.5;
+    background:var(--yellow); color:#000; border:2px solid #fff; padding:5px 8px;
+  }
+  .pt-meta{ display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .pt-record{ font-weight:700; font-size:17px; letter-spacing:.5px; }
+  .pt-badge{
+    font-family:"Press Start 2P", monospace; font-size:9px; line-height:1.5; padding:5px 7px;
+    border:2px solid #fff; background:#000; text-transform:uppercase;
+  }
+  .pt-badge.won{ background:#0d5c26; }
+  .pt-badge.lost{ background:#5c0d0d; }
+  .pt-badge.live{ background:#3a3f55; }
+  .pt-badge.close{ background:#000; color:var(--yellow); border-color:var(--yellow); }
+  .pt-track{ margin-top:12px; height:14px; background:#000; border:2px solid #fff; display:flex; overflow:hidden; }
+  .pt-track .fill-w{ height:100%; background:var(--lime); transition:width .5s ease; }
+  .pt-track .fill-l{ height:100%; background:var(--red); transition:width .5s ease; }
+  .pt-track-legend{ margin-top:6px; font-size:13.5px; font-weight:600; opacity:.9; }
+  .pt-legs{ list-style:none; margin:12px 0 0; padding:0; }
+  .pt-leg{ display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-top:2px solid var(--line); }
+  .pt-leg:first-child{ border-top:none; padding-top:2px; }
+  .pt-leg-main{ flex:1; min-width:0; }
+  .pt-leg-name{ font-size:16.5px; font-weight:700; line-height:1.3; }
+  .pt-leg.is-loss .pt-leg-name{ opacity:.65; text-decoration:line-through; }
+  .pt-leg-sub{ margin-top:3px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:12.5px; font-weight:700; letter-spacing:1px; }
+  .pt-backtest{ color:var(--yellow); }
+  .pt-res-win{ color:var(--lime); }
+  .pt-res-loss{ color:var(--red); }
+  .pt-res-pend{ opacity:.7; }
+  .pt-leg-controls{ flex:none; display:flex; gap:6px; }
+  .pt-res-btn{
+    min-width:44px; min-height:40px; padding:7px 10px; cursor:pointer;
+    border:2px solid var(--line); background:#000; color:var(--white);
+    font-family:"Rajdhani",sans-serif; font-size:13px; font-weight:800; letter-spacing:1px;
+  }
+  .pt-res-btn.win[aria-pressed="true"]{ background:#0d5c26; border-color:var(--lime); }
+  .pt-res-btn.loss[aria-pressed="true"]{ background:#5c0d0d; border-color:var(--red); }
+  .pt-card-actions{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .pt-card-actions .pt-btn{ flex:1 1 130px; font-size:13.5px; padding:8px 12px; }
+  .pt-empty{
+    background:var(--panel); border:3px dashed var(--line); padding:22px 16px; text-align:center;
+    font-size:16px; font-weight:600;
+  }
+  .pt-toast{
+    position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(80px);
+    background:var(--white); color:#000; font-weight:700; font-size:15px; padding:11px 20px;
+    border:2px solid #000; box-shadow:4px 4px 0 #000; z-index:90; opacity:0; pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease; max-width:88vw; text-align:center;
+  }
+  .pt-toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* ---------- Menu + clickable HUD stats ---------- */
+  .menu-bar{
+    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;
+    background:#000; border:3px solid var(--line); padding:10px;
+  }
+  .menu-bar .menu-label{
+    font-family:"Press Start 2P", monospace; font-size:11px; line-height:1.6; color:var(--yellow);
+    display:flex; align-items:center; padding:4px 6px;
+  }
+  .menu-btn{
+    flex:1 1 140px; min-height:46px; padding:9px 12px; cursor:pointer;
+    background:var(--panel2); color:var(--white); border:2px solid var(--white);
+    font-family:"Rajdhani",sans-serif; font-weight:700; letter-spacing:1.5px; font-size:15px; text-transform:uppercase;
+    box-shadow:3px 3px 0 #000;
+  }
+  .menu-btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
+  .menu-btn.primary{ background:var(--pink); }
+  .menu-btn[aria-expanded="true"]{ background:var(--cyan); color:#000; }
+  button.stat{
+    cursor:pointer; color:var(--white); font-family:"Rajdhani",sans-serif; width:100%;
+  }
+  button.stat:hover, button.stat:focus-visible{ border-color:var(--cyan); outline:2px solid var(--cyan); outline-offset:1px; }
+  button.stat .lbl::after{ content:" — TAP TO JUMP"; color:var(--cyan); }
+  .jump-flash{ animation:jumpflash .7s steps(2) 4; }
+  @keyframes jumpflash{ 50%{ outline:4px solid var(--yellow); outline-offset:3px; } }
+  .calc[hidden]{ display:none; }
+
+  /* ---------- Odds Translator + Parlay Calculator ---------- */
+  .calc{ margin-top:30px; }
+  .calc-head{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    border-bottom:4px solid var(--cyan); padding-bottom:8px; margin-bottom:12px;
+  }
+  .calc-head h2{
+    font-family:"Press Start 2P", monospace; font-size:clamp(15px,4vw,24px); margin:0; line-height:1.5;
+    text-shadow:2px 2px 0 rgba(0,0,0,.6); color:var(--white);
+  }
+  .calc-head .count{
+    background:#000; border:2px solid var(--white); padding:4px 10px;
+    font-weight:700; letter-spacing:2px; font-size:14px; color:var(--white);
+  }
+  .calc-sub{ font-size:16.5px; font-weight:600; line-height:1.5; opacity:.95; margin:0 0 14px; max-width:72ch; }
+  .calc-sub strong{ color:var(--yellow); }
+  .calc-grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:860px){ .calc-grid{ grid-template-columns:1fr 1fr; } }
+  .calc-card{
+    background:var(--panel); border:3px solid var(--line); box-shadow:5px 5px 0 #000; padding:16px;
+  }
+  .calc-card h3{ font-family:"Press Start 2P", monospace; font-size:13.5px; line-height:1.6; margin:0 0 6px; }
+  .calc-card .hint{ font-size:14.5px; font-weight:600; opacity:.9; margin:0 0 4px; line-height:1.5; }
+  .calc-field{ margin-top:12px; }
+  .calc-field label{ display:block; font-size:12.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .calc-field input{
+    width:100%; padding:11px 12px; border:2px solid var(--line); background:#000; color:var(--white);
+    font-family:"Rajdhani",sans-serif; font-size:17px; font-weight:700;
+  }
+  .calc-field input:focus{ outline:2px solid var(--cyan); outline-offset:1px; border-color:var(--cyan); }
+  .calc-row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:480px){ .calc-row2{ grid-template-columns:1fr; } }
+  .calc-results{
+    margin-top:16px; background:#000; border:2px solid var(--line); padding:12px;
+    display:grid; grid-template-columns:1fr 1fr; gap:10px 14px;
+  }
+  .calc-stat .num{ font-family:"Press Start 2P", monospace; font-size:16px; display:block; line-height:1.4; word-break:break-word; }
+  .calc-stat .num.gold{ color:var(--yellow); }
+  .calc-stat .num.cyan{ color:var(--cyan); }
+  .calc-stat .lbl{ font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; opacity:.9; display:block; margin-top:3px; }
+  .calc-verdict{
+    margin-top:12px; border:2px solid var(--white); padding:11px 12px; font-weight:700; font-size:16px; line-height:1.45; background:var(--panel2);
+  }
+  .calc-verdict.edge-yes{ border-color:var(--lime); background:#0d2e18; }
+  .calc-verdict.edge-no{ border-color:var(--red); background:#2e0d0d; }
+  .calc-verdict.edge-even{ border-color:var(--yellow); background:#2e2a0d; }
+  .calc-verdict .v-title{ font-family:"Press Start 2P", monospace; font-size:11px; line-height:1.6; display:block; margin-bottom:4px; }
+  .calc-verdict.edge-yes .v-title{ color:var(--lime); }
+  .calc-verdict.edge-no .v-title{ color:var(--red); }
+  .calc-verdict.edge-even .v-title{ color:var(--yellow); }
+  .calc-quick{ display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+  .calc-quick button{
+    min-height:36px; padding:6px 11px; border:2px solid var(--line); background:#000; color:var(--white);
+    font-family:"Rajdhani",sans-serif; font-size:14px; font-weight:700; letter-spacing:.5px; cursor:pointer;
+  }
+  .calc-quick button:active{ background:var(--white); color:#000; }
+  .calc-leg{
+    display:grid; grid-template-columns:28px 1fr 1fr 1fr 40px; gap:8px; align-items:end; margin-top:12px;
+    background:var(--panel2); border:2px solid var(--line); padding:10px;
+  }
+  @media (max-width:560px){
+    .calc-leg{ grid-template-columns:24px 1fr 1fr 38px; gap:6px; }
+    .calc-leg .leg-your-wrap{ grid-column:2 / 4; }
+    .calc-leg .calc-remove{ grid-column:4; grid-row:1; }
+  }
+  .calc-leg .leg-num{
+    font-family:"Press Start 2P", monospace; font-size:11px; background:#000; border:2px solid var(--line);
+    height:44px; display:flex; align-items:center; justify-content:center;
+  }
+  .calc-leg label{ display:block; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:5px; }
+  .calc-leg input{
+    width:100%; padding:10px 10px; border:2px solid var(--line); background:#000; color:var(--white);
+    font-family:"Rajdhani",sans-serif; font-size:16px; font-weight:700; height:44px;
+  }
+  .calc-leg input:focus{ outline:2px solid var(--cyan); outline-offset:1px; border-color:var(--cyan); }
+  .calc-remove{
+    height:44px; width:100%; border:2px solid var(--line); background:#000; color:var(--white);
+    font-size:18px; font-weight:800; cursor:pointer; line-height:1;
+  }
+  .calc-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .calc-btn{
+    background:var(--panel2); color:var(--white); border:2px solid var(--white);
+    font-family:"Rajdhani",sans-serif; font-weight:700; letter-spacing:1.5px; font-size:15px;
+    padding:9px 16px; cursor:pointer; text-transform:uppercase; box-shadow:3px 3px 0 #000; min-height:44px;
+  }
+  .calc-btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
+  .calc-btn.primary{ background:var(--cyan); color:#000; border-color:#fff; }
+  .calc-chart{ margin-top:14px; background:var(--panel); border:3px solid var(--line); box-shadow:5px 5px 0 #000; padding:16px; }
+  .calc-chart h3{ font-family:"Press Start 2P", monospace; font-size:13.5px; line-height:1.6; margin:0 0 10px; }
+  .calc-chart-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:640px){ .calc-chart-grid{ grid-template-columns:repeat(4,1fr); } }
+  @media (min-width:980px){ .calc-chart-grid{ grid-template-columns:repeat(6,1fr); } }
+  .calc-chart-item{ background:#000; border:2px solid var(--line); padding:9px 10px; text-align:center; cursor:pointer; width:100%; color:var(--white); font-family:"Rajdhani",sans-serif; }
+  .calc-chart-item .o{ font-family:"Press Start 2P", monospace; font-size:13px; display:block; }
+  .calc-chart-item .p{ font-size:14px; font-weight:700; color:var(--yellow); display:block; margin-top:4px; }
+  .calc-chart-item:active{ border-color:var(--yellow); }
+  .calc-how{ margin-top:14px; font-size:15px; font-weight:600; line-height:1.55; opacity:.95; max-width:78ch; }
+  .calc-how strong{ color:var(--cyan); }
+
   .foot{ margin-top:34px; border-top:3px solid var(--line); padding-top:12px; font-size:14.5px; font-weight:600; }
   .legend{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .legend span{ border:2px solid var(--white); padding:4px 9px; font-size:13px; font-weight:700; letter-spacing:1px; background:#000; }
@@ -285,17 +524,26 @@
 <body>
 <div class="wrap">
 
+  <!-- MENU -->
+  <nav class="menu-bar" aria-label="Dashboard menu">
+    <span class="menu-label">MENU</span>
+    <button class="menu-btn" type="button" id="menu-picks">Today's Picks</button>
+    <button class="menu-btn" type="button" id="menu-parlays">Parlay Tracker</button>
+    <button class="menu-btn primary" type="button" id="menu-calc" aria-expanded="false" aria-controls="calc-section">Calculator</button>
+  </nav>
+
   <!-- HUD -->
   <header class="hud">
     <h1>PICKS ARENA</h1>
     <div class="date-line">Friday, December 4, 2026 - Today Only</div>
     <div class="hud-stats">
-      <div class="stat"><span class="num" id="st-total">21</span><span class="lbl">Total Picks</span></div>
-      <div class="stat"><span class="num" id="st-live">0</span><span class="lbl">Live Now</span></div>
-      <div class="stat"><span class="num" id="st-winning">0</span><span class="lbl">Winning Now</span></div>
-      <div class="stat"><span class="num" id="st-won">0</span><span class="lbl">Won</span></div>
-      <div class="stat"><span class="num" id="st-lost">0</span><span class="lbl">Lost</span></div>
+      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">21</span><span class="lbl">Total Picks</span></button>
+      <button class="stat" type="button" id="stat-btn-live" data-jump="live" aria-label="Jump to live games"><span class="num" id="st-live">0</span><span class="lbl">Live Now</span></button>
+      <button class="stat" type="button" id="stat-btn-winning" data-jump="winning" aria-label="Jump to winning picks"><span class="num" id="st-winning">0</span><span class="lbl">Winning Now</span></button>
+      <button class="stat" type="button" id="stat-btn-won" data-jump="won" aria-label="Jump to won picks"><span class="num" id="st-won">0</span><span class="lbl">Won</span></button>
+      <button class="stat" type="button" id="stat-btn-lost" data-jump="lost" aria-label="Jump to lost picks"><span class="num" id="st-lost">0</span><span class="lbl">Lost</span></button>
     </div>
+    <p class="updated" id="jump-note" role="status" aria-live="polite" style="margin:10px 0 0;">Tap any number above to jump straight to its picks.</p>
     <div class="feed-row">
       <span class="feed-pill"><span class="dot" id="feed-dot"></span><span id="feed-text">Connecting to live feed</span></span>
       <button class="refresh-btn" id="refresh-btn" type="button">Refresh Scores</button>
@@ -309,8 +557,166 @@
     </div>
   </header>
 
+  <!-- ODDS TRANSLATOR + PARLAY CALCULATOR - IN THE MENU, OFF THE MAIN SCREEN -->
+  <section class="calc" id="calc-section" hidden aria-label="Odds translator and parlay calculator">
+    <div class="calc-head"><h2>ODDS TRANSLATOR</h2><span class="count">AMERICAN ODDS TO PROBABILITY</span></div>
+    <div class="calc-actions" style="margin:0 0 12px;"><button class="calc-btn" type="button" id="calc-close">Close Calculator — Back To Picks</button></div>
+    <p class="calc-sub">Translate any American odds into a real probability, <strong>with the vig taken out</strong>. The book pads both sides so they add up to more than 100%. That extra is the vig. Put in both sides of the same game and this shows you the fair, no-vig chance, the break-even chance you actually need to profit, and whether your number gives you an edge or not.</p>
+
+    <div class="calc-grid">
+      <!-- SINGLE BET -->
+      <article class="calc-card" aria-label="Single bet translator">
+        <h3>SINGLE BET TRANSLATOR</h3>
+        <p class="hint">Enter the odds on your side and the odds on the other side of the same bet. Example: your side -110, other side -110.</p>
+        <div class="calc-row2">
+          <div class="calc-field">
+            <label for="sb-odds">Your Odds (American)</label>
+            <input id="sb-odds" type="text" inputmode="text" value="-110" placeholder="-110 or +150" />
+          </div>
+          <div class="calc-field">
+            <label for="sb-opp">Other Side Odds</label>
+            <input id="sb-opp" type="text" inputmode="text" value="-110" placeholder="-110" />
+          </div>
+        </div>
+        <div class="calc-quick" aria-label="Quick odds">
+          <button type="button" data-sb-quick="-150">-150</button>
+          <button type="button" data-sb-quick="-110">-110</button>
+          <button type="button" data-sb-quick="100">+100</button>
+          <button type="button" data-sb-quick="150">+150</button>
+          <button type="button" data-sb-quick="200">+200</button>
+          <button type="button" data-sb-quick="300">+300</button>
+        </div>
+        <div class="calc-row2">
+          <div class="calc-field">
+            <label for="sb-stake">Bet Amount ($)</label>
+            <input id="sb-stake" type="number" inputmode="decimal" min="0" step="any" value="100" placeholder="100" />
+          </div>
+          <div class="calc-field">
+            <label for="sb-your">Your Real Chance (%)</label>
+            <input id="sb-your" type="text" inputmode="decimal" value="55" placeholder="e.g. 55" />
+          </div>
+        </div>
+        <p class="hint" style="margin-top:10px;">Your Real Chance is what <em>you</em> think the true chance is, from your ratings or your model. That is what gets compared to the break-even line.</p>
+
+        <div class="calc-results" aria-live="polite">
+          <div class="calc-stat"><span class="num" id="sb-raw">52.4%</span><span class="lbl">Raw Implied (With Vig)</span></div>
+          <div class="calc-stat"><span class="num gold" id="sb-vig">4.8%</span><span class="lbl">Vig In This Market</span></div>
+          <div class="calc-stat"><span class="num cyan" id="sb-fair">50.0%</span><span class="lbl">Fair Chance (Vig Removed)</span></div>
+          <div class="calc-stat"><span class="num cyan" id="sb-fairodds">+100</span><span class="lbl">Fair Odds (No Vig)</span></div>
+          <div class="calc-stat"><span class="num gold" id="sb-breakeven">52.4%</span><span class="lbl">Break-Even You Need</span></div>
+          <div class="calc-stat"><span class="num" id="sb-decimal">1.91</span><span class="lbl">Decimal Odds</span></div>
+          <div class="calc-stat"><span class="num" id="sb-profit">$90.91</span><span class="lbl">Profit If It Hits</span></div>
+          <div class="calc-stat"><span class="num" id="sb-payout">$190.91</span><span class="lbl">Total Payout</span></div>
+          <div class="calc-stat"><span class="num gold" id="sb-edge">+2.6%</span><span class="lbl">Edge vs Break-Even</span></div>
+          <div class="calc-stat"><span class="num gold" id="sb-ev">+$4.76</span><span class="lbl">Expected Value On Bet</span></div>
+        </div>
+        <div class="calc-verdict edge-yes" id="sb-verdict">
+          <span class="v-title" id="sb-verdict-title">HAS AN EDGE</span>
+          <span id="sb-verdict-text">Your 55.0% beats the 52.4% break-even line. At -110 this bet has a positive edge.</span>
+        </div>
+      </article>
+
+      <!-- PARLAY -->
+      <article class="calc-card" aria-label="Parlay calculator">
+        <h3>PARLAY CALCULATOR</h3>
+        <p class="hint">Add each leg with its odds and the other side of that same leg. Your % per leg is optional, add it on every leg to get your true parlay chance and edge.</p>
+        <div id="pl-legs"></div>
+        <div class="calc-actions">
+          <button class="calc-btn" type="button" id="pl-add">+ Add Leg</button>
+          <button class="calc-btn" type="button" id="pl-clear">Clear Legs</button>
+        </div>
+        <div class="calc-field">
+          <label for="pl-stake">Parlay Bet Amount ($)</label>
+          <input id="pl-stake" type="number" inputmode="decimal" min="0" step="any" value="100" placeholder="100" />
+        </div>
+
+        <div class="calc-results" aria-live="polite">
+          <div class="calc-stat"><span class="num gold" id="pl-combined">+595</span><span class="lbl">Parlay Odds</span></div>
+          <div class="calc-stat"><span class="num" id="pl-decimal">6.95</span><span class="lbl">Decimal Odds</span></div>
+          <div class="calc-stat"><span class="num" id="pl-raw">14.4%</span><span class="lbl">Raw Implied (With Vig)</span></div>
+          <div class="calc-stat"><span class="num cyan" id="pl-fair">12.5%</span><span class="lbl">Fair Chance (Vig Removed)</span></div>
+          <div class="calc-stat"><span class="num cyan" id="pl-fairodds">+700</span><span class="lbl">Fair Odds (No Vig)</span></div>
+          <div class="calc-stat"><span class="num gold" id="pl-yourprob">—</span><span class="lbl">Your Combined Chance</span></div>
+          <div class="calc-stat"><span class="num" id="pl-profit">$595.24</span><span class="lbl">Profit If It Hits</span></div>
+          <div class="calc-stat"><span class="num" id="pl-payout">$695.24</span><span class="lbl">Total Payout</span></div>
+          <div class="calc-stat"><span class="num gold" id="pl-edge">—</span><span class="lbl">Edge vs Break-Even</span></div>
+          <div class="calc-stat"><span class="num gold" id="pl-ev">—</span><span class="lbl">Expected Value On Bet</span></div>
+        </div>
+        <div class="calc-verdict" id="pl-verdict">
+          <span class="v-title" id="pl-verdict-title">ADD YOUR % TO CHECK EDGE</span>
+          <span id="pl-verdict-text">Fill in Your % on every leg and this will multiply them into your real parlay chance and tell you straight if the parlay has an edge at the price you are getting.</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="calc-chart" aria-label="Quick odds chart">
+      <h3>QUICK CHART — TAP AN ODDS TO LOAD IT</h3>
+      <div class="calc-chart-grid" id="calc-chart-grid"></div>
+    </div>
+
+    <p class="calc-how"><strong>How the vig removal works:</strong> Say both sides are -110. Each side translates to 52.4%, and 52.4 + 52.4 = 104.8%. No two sides of the same game can really be 104.8%, that extra 4.8% is the vig, the book's cut baked into the price. Divide each side by the total, 52.4 ÷ 104.8, and you get the fair chance: 50.0%. That fair chance is what the market really thinks. The <strong>break-even</strong> is different, that is the raw implied number, and that is what your chance has to beat to actually make money at the price you are paying. Beating the fair chance but not the break-even still loses money, the vig eats it. That gap is how sucker bets hide.</p>
+  </section>
+
+  <!-- PARLAY TRACKER - DEC 4 LIVE -->
+  <section class="parlays" id="parlay-tracker" aria-label="Parlay tracker">
+    <div class="parlays-head"><h2>PARLAY TRACKER</h2><span class="count">6 SLIPS - FRI, DEC 4, 2026</span></div>
+    <p class="pt-sub">Today's live parlays for Friday, December 4, 2026, the Parlay of the Day plus 5 slips. Every leg shows its Backtest and its Outlier link is on the card. <strong>Tap W or L on any leg to re-grade it</strong> as games go final. The parlay record, the leg record, and every card update right there.</p>
+    <div class="pt-stats" aria-label="Parlay tracker summary">
+      <div class="pt-stat"><span class="num" id="pt-stat-parlays">0-0</span><span class="lbl">Parlays</span><span class="note" id="pt-stat-parlays-note">No slips graded yet.</span></div>
+      <div class="pt-stat"><span class="num gold" id="pt-stat-legs">0-0</span><span class="lbl">Legs</span><span class="note" id="pt-stat-legs-note">No legs graded yet.</span></div>
+      <div class="pt-stat"><span class="num gold" id="pt-stat-pct">0.0%</span><span class="lbl">Leg Win Rate</span><span class="note">Share of graded legs that hit.</span></div>
+      <div class="pt-stat"><span class="num" id="pt-stat-close">0</span><span class="lbl">One Leg Away</span><span class="note">Lost slips that missed by one leg.</span></div>
+    </div>
+    <div class="pt-toolbar">
+      <button class="pt-btn primary grow" id="pt-copy-all" type="button">Copy All Parlays</button>
+      <button class="pt-btn" id="pt-toggle-add" type="button" aria-expanded="false" aria-controls="pt-add-panel">+ Add Parlay</button>
+    </div>
+    <div class="pt-filters" role="group" aria-label="Filter parlays">
+      <button class="pt-chip is-active" type="button" data-pt-filter="all">All Slips</button>
+      <button class="pt-chip" type="button" data-pt-filter="live">Live</button>
+      <button class="pt-chip" type="button" data-pt-filter="won">Won</button>
+      <button class="pt-chip" type="button" data-pt-filter="lost">Lost</button>
+    </div>
+    <section class="pt-add" id="pt-add-panel" hidden aria-label="Add a parlay">
+      <h3>ADD A PARLAY</h3>
+      <p class="hint">One leg per line. Add the backtest after a pipe if you have it, like this: Trail Blazers at Suns Over 227.5 | 71. Leave the number off and the leg still posts, it just shows no Backtest line.</p>
+      <form id="pt-add-form">
+        <div class="pt-field-row">
+          <div class="pt-field">
+            <label for="pt-f-title">Parlay Name</label>
+            <input id="pt-f-title" type="text" placeholder="NBA Totals" required maxlength="60" />
+          </div>
+          <div class="pt-field">
+            <label for="pt-f-odds">Odds</label>
+            <input id="pt-f-odds" type="text" placeholder="+450" required maxlength="10" />
+          </div>
+        </div>
+        <div class="pt-field-row">
+          <div class="pt-field">
+            <label for="pt-f-date">Date Label</label>
+            <input id="pt-f-date" type="text" placeholder="Fri, Dec 4, 2026" maxlength="30" />
+          </div>
+          <div class="pt-field">
+            <label for="pt-f-sport">Sport Tag</label>
+            <input id="pt-f-sport" type="text" placeholder="NBA" maxlength="20" />
+          </div>
+        </div>
+        <div class="pt-field">
+          <label for="pt-f-legs">Legs, One Per Line</label>
+          <textarea id="pt-f-legs" placeholder="76ers -8.5 | 68&#10;Trail Blazers at Suns Over 227.5 | 71&#10;Celtics ML" required></textarea>
+        </div>
+        <div class="pt-form-actions">
+          <button class="pt-btn primary" type="submit">Add To Tracker</button>
+          <button class="pt-btn" type="button" id="pt-cancel-add">Cancel</button>
+        </div>
+      </form>
+    </section>
+    <div class="pt-cards" id="pt-cards"></div>
+    <div class="pt-empty" id="pt-empty" hidden>No slips in this view. Switch the filter or add a new parlay to get it on the board.</div>
+  </section>
+
   <!-- NBA -->
-  <section class="sport nba">
+  <section class="sport nba" id="all-picks">
     <div class="sport-head"><h2>NBA</h2><span class="count">5 PICKS - 2 GAMES</span></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Training Room - Pregame</span>
@@ -408,7 +814,7 @@
   </section>
 
   <!-- NHL -->
-  <section class="sport nhl">
+  <section class="sport nhl" id="sport-nhl">
     <div class="sport-head"><h2>NHL</h2><span class="count">4 PICKS - 4 GAMES</span></div>
     <div class="arena rink" aria-hidden="true">
       <span class="tag">Morning Skate - Pregame</span>
@@ -482,7 +888,7 @@
   </section>
 
   <!-- NCAAB -->
-  <section class="sport ncaab">
+  <section class="sport ncaab" id="sport-ncaab">
     <div class="sport-head"><h2>COLLEGE BASKETBALL</h2><span class="count">12 PICKS - 9 GAMES</span></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Drill Session - Pregame</span>
@@ -606,6 +1012,11 @@ var prevPickStatus = {};
 
 function normName(s){ return (s||"").toLowerCase().replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim(); }
 function initials(name){ var p=name.split(" "); return (p[0][0]||"") + ((p[p.length-1]||"")[0]||""); }
+function escHtml(s){
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
 
 function buildCards(){
   GAMES.forEach(function(g){
@@ -616,20 +1027,20 @@ function buildCards(){
     var picksHtml = g.picks.map(function(p, i){
       var key = g.id + "-" + i;
       return '<div class="pick" id="pick-' + key + '">' +
-        '<div class="pick-head"><div class="pick-label">' + p.label + '</div>' +
+        '<div class="pick-head"><div class="pick-label">' + escHtml(p.label) + '</div>' +
         '<div class="badge waiting" id="badge-' + key + '">WAITING</div></div>' +
-        '<div class="meter-row"><span id="mleft-' + key + '">Tip ' + g.tip + '</span><span id="mright-' + key + '">Line ' + (p.type==="ml" ? "ML" : p.line) + '</span></div>' +
+        '<div class="meter-row"><span id="mleft-' + key + '">Tip ' + escHtml(g.tip) + '</span><span id="mright-' + key + '">Line ' + (p.type==="ml" ? "ML" : escHtml(p.line)) + '</span></div>' +
         '<div class="meter"><div class="fill" id="fill-' + key + '"></div></div>' +
         '<div class="meter-note" id="note-' + key + '">Game has not started yet.</div>' +
       '</div>';
     }).join("");
     card.innerHTML =
-      '<div class="game-top"><div class="matchup">' + g.away + ' at ' + g.home + '</div>' +
-      '<div class="gstatus" id="gstatus-' + g.id + '">Tip ' + g.tip + '</div></div>' +
-      '<div class="score-line"><span>' + g.away + '</span><span class="sc" id="score-' + g.id + '">0 - 0</span><span>' + g.home + '</span></div>' +
-      '<div class="clock-line" id="clock-' + g.id + '">Starts ' + g.tip + ' - Friday, December 4, 2026</div>' +
+      '<div class="game-top"><div class="matchup">' + escHtml(g.away) + ' at ' + escHtml(g.home) + '</div>' +
+      '<div class="gstatus" id="gstatus-' + g.id + '">Tip ' + escHtml(g.tip) + '</div></div>' +
+      '<div class="score-line"><span>' + escHtml(g.away) + '</span><span class="sc" id="score-' + g.id + '">0 - 0</span><span>' + escHtml(g.home) + '</span></div>' +
+      '<div class="clock-line" id="clock-' + g.id + '">Starts ' + escHtml(g.tip) + ' - Friday, December 4, 2026</div>' +
       '<div class="mini' + (g.rink ? " rink" : "") + '" id="mini-' + g.id + '"><span class="vs">VS</span>' +
-      '<div class="token a">' + (g.awayNum ? g.awayNum + '<small>' + (g.awayPlayer || g.away) + '</small>' : initials(g.away)) + '</div><div class="token h">' + (g.homeNum ? g.homeNum + '<small>' + (g.homePlayer || g.home) + '</small>' : initials(g.home)) + '</div><div class="ball"></div></div>' +
+      '<div class="token a">' + (g.awayNum ? escHtml(g.awayNum) + '<small>' + escHtml(g.awayPlayer || g.away) + '</small>' : escHtml(initials(g.away))) + '</div><div class="token h">' + (g.homeNum ? escHtml(g.homeNum) + '<small>' + escHtml(g.homePlayer || g.home) + '</small>' : escHtml(initials(g.home))) + '</div><div class="ball"></div></div>' +
       '<div class="picks">' + picksHtml + '</div>';
     host.appendChild(card);
   });
@@ -883,6 +1294,678 @@ buildCards();
 render();
 poll();
 document.getElementById("refresh-btn").addEventListener("click", poll);
+</script>
+<script>
+(function(){
+  "use strict";
+  var nextId = 100;
+  var parlays = [
+    { id:1, title:"Parlay of the Day", odds:"+292", date:"Fri, Dec 4, 2026", sport:"Mixed", link:"https://app.outlier.bet/picks/492d37b3-1866-43c3-9ef0-8aaa81b41fff?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", note:"Outlier slip carries the 4 NBA and NHL legs below. The 3 college legs are on the card but not on that slip, no book offers the exact card line for them.", legs:[
+      { text:"76ers at Hawks Under 233.5", backtest:73, result:"pending" },
+      { text:"Sharks at Islanders Under 7.5", backtest:77, result:"pending" },
+      { text:"Blackhawks at Blues Under 7.5", backtest:77, result:"pending" },
+      { text:"Kraken at Ducks Under 7.5", backtest:65, result:"pending" },
+      { text:"Grambling at Tennessee State Under 156.5", backtest:70, result:"pending" },
+      { text:"Connecticut at Illinois Under 166.5", backtest:70, result:"pending" },
+      { text:"Kansas State at Seton Hall Under 152.5", backtest:70, result:"pending" }
+    ]},
+    { id:2, title:"Parlay 1", odds:"+145", date:"Fri, Dec 4, 2026", sport:"Mixed", link:"https://app.outlier.bet/picks/0f642831-262f-4292-aff4-16ab699268ca?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
+      { text:"Victor Wembanyama Over 24.5", backtest:86, result:"pending" },
+      { text:"Canisius +3.5", backtest:71, result:"pending" },
+      { text:"Sabres ML", backtest:70, result:"pending" }
+    ]},
+    { id:3, title:"Parlay 2", odds:"+246", date:"Fri, Dec 4, 2026", sport:"Mixed", link:"https://app.outlier.bet/picks/c0d1c6bd-2e17-4a06-93f5-170e5f9feca9?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
+      { text:"Tyrese Maxey Over 19.5", backtest:86, result:"pending" },
+      { text:"Marist +2.5", backtest:71, result:"pending" },
+      { text:"Hawaii +10.5", backtest:71, result:"pending" },
+      { text:"Kansas State at Seton Hall Under 152.5", backtest:70, result:"pending" }
+    ]},
+    { id:4, title:"Parlay 3", odds:"+194", date:"Fri, Dec 4, 2026", sport:"Mixed", link:"https://app.outlier.bet/picks/0fe87cd2-21dc-4b82-9dd9-829ebdf541da?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
+      { text:"Nickeil Alexander-Walker Over 14.5", backtest:86, result:"pending" },
+      { text:"Illinois ML", backtest:71, result:"pending" },
+      { text:"Grambling at Tennessee State Under 156.5", backtest:70, result:"pending" }
+    ]},
+    { id:5, title:"Parlay 4", odds:"+278", date:"Fri, Dec 4, 2026", sport:"Mixed", link:"https://app.outlier.bet/picks/cbbf7834-77c4-4366-8bb0-a24d28240aa2?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
+      { text:"76ers at Hawks Under 233.5", backtest:73, result:"pending" },
+      { text:"Kraken at Ducks Under 7.5", backtest:65, result:"pending" },
+      { text:"Fairfield ML", backtest:71, result:"pending" },
+      { text:"Norfolk State ML", backtest:71, result:"pending" }
+    ]},
+    { id:6, title:"Parlay 5", odds:"+254", date:"Fri, Dec 4, 2026", sport:"Mixed", link:"https://app.outlier.bet/picks/884881ac-6690-42eb-a17d-d7998d54ff08?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
+      { text:"Sharks at Islanders Under 7.5", backtest:77, result:"pending" },
+      { text:"Blackhawks at Blues Under 7.5", backtest:77, result:"pending" },
+      { text:"Canisius ML", backtest:71, result:"pending" },
+      { text:"Seton Hall ML", backtest:71, result:"pending" }
+    ]}
+  ];
+
+  var activeFilter = "all";
+  var cardsEl = document.getElementById("pt-cards");
+  var emptyEl = document.getElementById("pt-empty");
+  var toastEl = document.createElement("div");
+  toastEl.className = "pt-toast";
+  toastEl.setAttribute("role", "status");
+  toastEl.setAttribute("aria-live", "polite");
+  document.body.appendChild(toastEl);
+  var toastTimer = null;
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+  }
+  function legCounts(p){
+    var w = 0, l = 0, pend = 0;
+    p.legs.forEach(function(leg){
+      if(leg.result === "win") w++;
+      else if(leg.result === "loss") l++;
+      else pend++;
+    });
+    return { w:w, l:l, pend:pend, total:p.legs.length };
+  }
+  function parlayStatus(p){
+    var c = legCounts(p);
+    if(c.l > 0) return "lost";
+    if(c.pend === 0 && c.w > 0) return "won";
+    return "live";
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function renderStats(){
+    var pw = 0, pl = 0, live = 0, close = 0, lw = 0, ll = 0;
+    parlays.forEach(function(p){
+      var st = parlayStatus(p);
+      var c = legCounts(p);
+      lw += c.w; ll += c.l;
+      if(st === "won") pw++;
+      else if(st === "lost"){ pl++; if(c.l === 1) close++; }
+      else live++;
+    });
+    var graded = lw + ll;
+    var pct = graded ? (lw / graded * 100) : 0;
+    var totalLegs = parlays.reduce(function(a,p){ return a + p.legs.length; }, 0);
+    document.getElementById("pt-stat-parlays").textContent = pw + "-" + pl;
+    document.getElementById("pt-stat-parlays-note").textContent =
+      live > 0 ? live + (live === 1 ? " slip still live." : " slips still live.") : "All slips on the board are final.";
+    document.getElementById("pt-stat-legs").textContent = lw + "-" + ll;
+    document.getElementById("pt-stat-legs-note").textContent = graded + " of " + totalLegs + " legs graded.";
+    document.getElementById("pt-stat-pct").textContent = pct.toFixed(1) + "%";
+    document.getElementById("pt-stat-close").textContent = String(close);
+  }
+  function parlayCopyText(p, index){
+    var lines = [];
+    lines.push(p.title + " (" + p.odds + ") - Fri, Dec 4, 2026");
+    p.legs.forEach(function(leg){
+      var line = leg.text;
+      if(leg.backtest !== null && leg.backtest !== undefined && leg.backtest !== ""){
+        line += " - Backtest " + leg.backtest + "%";
+      }
+      lines.push(line);
+    });
+    if(p.link) lines.push(p.link);
+    else lines.push("Link in bio");
+    return lines.join("\n");
+  }
+  function copyText(text, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      showToast(ok ? doneMsg : "Copy did not go through. Long press the card text to copy it.");
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(doneMsg); }, fallback);
+    } else { fallback(); }
+  }
+  function render(){
+    renderStats();
+    cardsEl.innerHTML = "";
+    var visible = 0;
+    parlays.forEach(function(p, idx){
+      var st = parlayStatus(p);
+      if(activeFilter !== "all" && activeFilter !== st) return;
+      visible++;
+      var c = legCounts(p);
+      var total = c.total || 1;
+      var wpct = (c.w / total * 100).toFixed(1);
+      var lpct = (c.l / total * 100).toFixed(1);
+      var badgeText = st === "won" ? "Won" : (st === "lost" ? "Lost" : "Live");
+      var closeBadge = (st === "lost" && c.l === 1) ? '<span class="pt-badge close">One Leg Away</span>' : "";
+      var legsHtml = p.legs.map(function(leg, li){
+        var cls = leg.result === "win" ? "is-win" : (leg.result === "loss" ? "is-loss" : "");
+        var bt = (leg.backtest !== null && leg.backtest !== undefined && leg.backtest !== "")
+          ? '<span class="pt-backtest">Backtest ' + esc(leg.backtest) + '%</span>' : "";
+        var resLabel = leg.result === "win" ? '<span class="pt-res-win">WIN</span>'
+          : (leg.result === "loss" ? '<span class="pt-res-loss">LOSS</span>' : '<span class="pt-res-pend">PENDING</span>');
+        return '<li class="pt-leg ' + cls + '">' +
+          '<div class="pt-leg-main"><div class="pt-leg-name">' + esc(leg.text) + '</div>' +
+          '<div class="pt-leg-sub">' + bt + resLabel + '</div></div>' +
+          '<div class="pt-leg-controls">' +
+            '<button type="button" class="pt-res-btn win" data-pid="' + p.id + '" data-leg="' + li + '" data-res="win" aria-pressed="' + (leg.result === "win") + '" aria-label="Mark leg as win">W</button>' +
+            '<button type="button" class="pt-res-btn loss" data-pid="' + p.id + '" data-leg="' + li + '" data-res="loss" aria-pressed="' + (leg.result === "loss") + '" aria-label="Mark leg as loss">L</button>' +
+          '</div></li>';
+      }).join("");
+      var card = document.createElement("article");
+      card.className = "pt-card";
+      card.innerHTML =
+        '<div class="pt-card-top"><div>' +
+          '<p class="pt-num">' + esc(p.title) + (p.sport ? ' - ' + esc(p.sport) : '') + '</p>' +
+          '<h3>' + esc(p.title) + '</h3>' +
+          (p.date ? '<p class="pt-date">' + esc(p.date) + '</p>' : '') +
+        '</div><span class="pt-odds">' + esc(p.odds) + '</span></div>' +
+        '<div class="pt-meta"><span class="pt-record">Legs ' + c.w + '-' + c.l + (c.pend ? ' - ' + c.pend + ' pending' : '') + '</span>' +
+          '<span class="pt-badge ' + st + '">' + badgeText + '</span>' + closeBadge + '</div>' +
+        '<div class="pt-track" role="img" aria-label="' + c.w + ' legs won, ' + c.l + ' legs lost, ' + c.pend + ' pending">' +
+          '<div class="fill-w" style="width:' + wpct + '%"></div><div class="fill-l" style="width:' + lpct + '%"></div></div>' +
+        '<p class="pt-track-legend">' + c.w + ' hit, ' + c.l + ' missed' + (c.pend ? ', ' + c.pend + ' still to grade' : '') + '</p>' +
+        '<ul class="pt-legs">' + legsHtml + '</ul>' +
+        (p.note ? '<p class="pt-track-legend">' + esc(p.note) + '</p>' : '') +
+        '<div class="pt-card-actions">' +
+          '<button type="button" class="pt-btn pt-copy-card" data-pid="' + p.id + '">Copy Card</button>' +
+          (p.link ? '<a class="pt-btn" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="' + esc(p.link) + '" target="_blank" rel="noopener">View Slip</a>' : '') +
+          '<button type="button" class="pt-btn pt-remove" data-pid="' + p.id + '">Remove Slip</button>' +
+        '</div>';
+      cardsEl.appendChild(card);
+    });
+    emptyEl.hidden = visible !== 0;
+  }
+
+  cardsEl.addEventListener("click", function(e){
+    var t = e.target;
+    var closest = t.closest ? t.closest.bind(t) : null;
+    if(!closest) return;
+    var resBtn = closest(".pt-res-btn");
+    if(resBtn){
+      var pid = parseInt(resBtn.getAttribute("data-pid"), 10);
+      var li = parseInt(resBtn.getAttribute("data-leg"), 10);
+      var res = resBtn.getAttribute("data-res");
+      var p = null;
+      parlays.forEach(function(x){ if(x.id === pid) p = x; });
+      if(p && p.legs[li]){
+        p.legs[li].result = (p.legs[li].result === res) ? "pending" : res;
+        render();
+      }
+      return;
+    }
+    var copyBtn = closest(".pt-copy-card");
+    if(copyBtn){
+      var pid2 = parseInt(copyBtn.getAttribute("data-pid"), 10);
+      var idx = -1;
+      parlays.forEach(function(x, i){ if(x.id === pid2) idx = i; });
+      if(idx >= 0) copyText(parlayCopyText(parlays[idx], idx), "Parlay card copied. Ready to paste.");
+      return;
+    }
+    var rmBtn = closest(".pt-remove");
+    if(rmBtn){
+      var pid3 = parseInt(rmBtn.getAttribute("data-pid"), 10);
+      parlays = parlays.filter(function(x){ return x.id !== pid3; });
+      render();
+      showToast("Slip removed from this session.");
+    }
+  });
+
+  var chips = document.querySelectorAll(".pt-chip");
+  for(var ci = 0; ci < chips.length; ci++){
+    chips[ci].addEventListener("click", function(){
+      for(var j = 0; j < chips.length; j++) chips[j].classList.remove("is-active");
+      this.classList.add("is-active");
+      activeFilter = this.getAttribute("data-pt-filter");
+      render();
+    });
+  }
+
+  document.getElementById("pt-copy-all").addEventListener("click", function(){
+    if(!parlays.length){ showToast("No parlays on the board to copy."); return; }
+    var blocks = parlays.map(function(p, i){ return parlayCopyText(p, i); });
+    copyText(blocks.join("\n\n"), "All " + parlays.length + " parlays copied. Ready to paste.");
+  });
+
+  var addPanel = document.getElementById("pt-add-panel");
+  var toggleBtn = document.getElementById("pt-toggle-add");
+  function setAddOpen(open){
+    addPanel.hidden = !open;
+    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open) document.getElementById("pt-f-title").focus();
+  }
+  toggleBtn.addEventListener("click", function(){ setAddOpen(addPanel.hidden); });
+  document.getElementById("pt-cancel-add").addEventListener("click", function(){ setAddOpen(false); });
+
+  document.getElementById("pt-add-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var title = document.getElementById("pt-f-title").value.trim();
+    var odds = document.getElementById("pt-f-odds").value.trim();
+    var date = document.getElementById("pt-f-date").value.trim();
+    var sport = document.getElementById("pt-f-sport").value.trim();
+    var raw = document.getElementById("pt-f-legs").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+    if(!title || !odds || !raw.length){ showToast("Add a name, odds, and at least one leg."); return; }
+    var legs = raw.map(function(line){
+      var parts = line.split("|");
+      var text = parts[0].trim();
+      var bt = null;
+      if(parts[1] !== undefined){
+        var n = parseInt(parts[1].trim(), 10);
+        if(!isNaN(n)) bt = n;
+      }
+      return { text:text, backtest:bt, result:"pending" };
+    });
+    parlays.unshift({ id:nextId++, title:title, odds:odds, date:date, sport:sport, legs:legs });
+    activeFilter = "all";
+    for(var j = 0; j < chips.length; j++) chips[j].classList.toggle("is-active", chips[j].getAttribute("data-pt-filter") === "all");
+    e.target.reset();
+    setAddOpen(false);
+    render();
+    showToast("Parlay added at the top. Grade each leg as games finish.");
+  });
+
+  render();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  function parseAmerican(v){
+    if(v === null || v === undefined) return null;
+    var s = String(v).trim().replace(/^\+/, "");
+    if(s === "" || s === "-" ) return null;
+    var n = Number(s);
+    if(isNaN(n) || n === 0) return null;
+    if(n > -100 && n < 100) return null;
+    return n;
+  }
+  function parseNum(v){
+    if(v === null || v === undefined) return null;
+    // Strip %, $ and commas so entries like "55%", "$100" or "1,000" parse.
+    // A blank or unreadable field is MISSING (null), never zero: treating an
+    // empty Your % as 0% would silently zero out the whole parlay product.
+    var s = String(v).trim().replace(/[%$,]/g, "").trim();
+    if(s === "") return null;
+    var n = Number(s);
+    return isNaN(n) ? null : n;
+  }
+  function imp(amer){ // 0..1
+    if(amer > 0) return 100 / (amer + 100);
+    var a = Math.abs(amer);
+    return a / (a + 100);
+  }
+  function decFromAmer(amer){
+    if(amer > 0) return 1 + amer / 100;
+    return 1 + 100 / Math.abs(amer);
+  }
+  function amerFromDec(d){
+    if(!d || d <= 1) return null;
+    if(d >= 2){
+      var v = Math.round((d - 1) * 100);
+      return "+" + v;
+    }
+    var v2 = Math.round(-100 / (d - 1));
+    return String(v2);
+  }
+  function fmtPct(x){ return (x * 100).toFixed(1) + "%"; }
+  function fmtSignedPct(x){ var v = x * 100; return (v >= 0 ? "+" : "") + v.toFixed(1) + "%"; }
+  function fmtMoney(x){ var sign = x < 0 ? "-$" : "$"; return sign + Math.abs(x).toFixed(2); }
+  function fmtSignedMoney(x){ return (x >= 0 ? "+$" : "-$") + Math.abs(x).toFixed(2); }
+  function fairProb(amer, oppAmer){
+    var r = imp(amer);
+    if(oppAmer === null || oppAmer === undefined) return { fair: r, vig: null, raw: r, total: null };
+    var ro = imp(oppAmer);
+    var total = r + ro;
+    return { fair: total ? r / total : r, vig: total - 1, raw: r, total: total };
+  }
+
+  /* ---------- Single bet ---------- */
+  var sbOdds = document.getElementById("sb-odds");
+  var sbOpp = document.getElementById("sb-opp");
+  var sbStakeEl = document.getElementById("sb-stake");
+  var sbYourEl = document.getElementById("sb-your");
+
+  function updateSingle(){
+    var amer = parseAmerican(sbOdds.value);
+    var opp = parseAmerican(sbOpp.value);
+    var stake = parseNum(sbStakeEl.value);
+    if(stake === null || stake < 0) stake = 0;
+    var yourRaw = parseNum(sbYourEl.value);
+    var your = (yourRaw !== null && yourRaw >= 0 && yourRaw <= 100) ? yourRaw / 100 : null;
+
+    var rawEl = document.getElementById("sb-raw");
+    var vigEl = document.getElementById("sb-vig");
+    var fairEl = document.getElementById("sb-fair");
+    var fairOddsEl = document.getElementById("sb-fairodds");
+    var beEl = document.getElementById("sb-breakeven");
+    var decEl = document.getElementById("sb-decimal");
+    var profitEl = document.getElementById("sb-profit");
+    var payoutEl = document.getElementById("sb-payout");
+    var edgeEl = document.getElementById("sb-edge");
+    var evEl = document.getElementById("sb-ev");
+    var verdict = document.getElementById("sb-verdict");
+    var vTitle = document.getElementById("sb-verdict-title");
+    var vText = document.getElementById("sb-verdict-text");
+
+    if(amer === null){
+      rawEl.textContent = "—"; vigEl.textContent = "—"; fairEl.textContent = "—"; fairOddsEl.textContent = "—";
+      beEl.textContent = "—"; decEl.textContent = "—"; profitEl.textContent = "—"; payoutEl.textContent = "—";
+      edgeEl.textContent = "—"; evEl.textContent = "—";
+      verdict.className = "calc-verdict"; vTitle.textContent = "ENTER VALID ODDS";
+      vText.textContent = "American odds have to be -100 or lower, or +100 or higher. Try -110 or +150.";
+      return;
+    }
+    var dec = decFromAmer(amer);
+    var info = fairProb(amer, opp);
+    var raw = info.raw;
+    var fair = info.fair;
+    var payout = stake * dec;
+    var profit = payout - stake;
+
+    rawEl.textContent = fmtPct(raw);
+    beEl.textContent = fmtPct(raw);
+    decEl.textContent = dec.toFixed(2);
+    profitEl.textContent = fmtMoney(profit);
+    payoutEl.textContent = fmtMoney(payout);
+
+    if(opp !== null && info.vig !== null){
+      vigEl.textContent = fmtPct(info.vig);
+      fairEl.textContent = fmtPct(fair);
+      fairOddsEl.textContent = amerFromDec(1 / fair) || "—";
+    } else {
+      vigEl.textContent = "Need other side";
+      fairEl.textContent = "Need other side";
+      fairOddsEl.textContent = "—";
+    }
+
+    if(your === null){
+      edgeEl.textContent = "—"; evEl.textContent = "—";
+      verdict.className = "calc-verdict";
+      vTitle.textContent = "ADD YOUR REAL CHANCE TO CHECK EDGE";
+      if(opp !== null){
+        vText.textContent = "Raw implied is " + fmtPct(raw) + " with the vig in. With the vig removed the fair chance is " + fmtPct(fair) + " (fair odds " + (amerFromDec(1/fair) || "—") + "). You need to beat " + fmtPct(raw) + " at this price to profit. Enter what you think the real chance is above.";
+      } else {
+        vText.textContent = "Raw implied is " + fmtPct(raw) + ". Add the other side odds to strip the vig and see the fair chance, then enter your real chance to check the edge.";
+      }
+      return;
+    }
+    var edge = your - raw;
+    var edgeVsFair = your - fair;
+    var ev = your * profit - (1 - your) * stake;
+    edgeEl.textContent = fmtSignedPct(edge);
+    evEl.textContent = fmtSignedMoney(ev) + " on " + fmtMoney(stake);
+
+    if(Math.abs(edge) < 0.001){
+      verdict.className = "calc-verdict edge-even";
+      vTitle.textContent = "BREAK-EVEN — NO EDGE";
+      vText.textContent = "Your " + fmtPct(your) + " is right on the " + fmtPct(raw) + " break-even line. No edge either way at this price.";
+    } else if(edge > 0){
+      verdict.className = "calc-verdict edge-yes";
+      vTitle.textContent = "HAS AN EDGE";
+      var fairPart = (opp !== null) ? (" That also beats the fair no-vig chance of " + fmtPct(fair) + " by " + fmtSignedPct(edgeVsFair) + ".") : "";
+      vText.textContent = "Your " + fmtPct(your) + " beats the " + fmtPct(raw) + " break-even line by " + fmtSignedPct(edge) + "." + fairPart + " Expected value is " + fmtSignedMoney(ev) + " on a " + fmtMoney(stake) + " bet.";
+    } else {
+      verdict.className = "calc-verdict edge-no";
+      vTitle.textContent = "NO EDGE — SUCKER SIDE OF THE PRICE";
+      var fairPart2 = "";
+      if(opp !== null){
+        if(edgeVsFair > 0){
+          fairPart2 = " You do beat the fair no-vig chance of " + fmtPct(fair) + ", but not by enough to cover the vig. You still need " + fmtPct(raw) + " to profit at this price, and you only have " + fmtPct(your) + ".";
+        } else {
+          fairPart2 = " You are below even the fair no-vig chance of " + fmtPct(fair) + ".";
+        }
+      }
+      vText.textContent = "Your " + fmtPct(your) + " is below the " + fmtPct(raw) + " break-even line by " + fmtSignedPct(edge) + "." + fairPart2 + " Expected value is " + fmtSignedMoney(ev) + " on a " + fmtMoney(stake) + " bet. Pass or find a better price.";
+    }
+  }
+  [sbOdds, sbOpp, sbStakeEl, sbYourEl].forEach(function(el){
+    el.addEventListener("input", updateSingle);
+    el.addEventListener("change", updateSingle);
+  });
+  document.querySelectorAll("[data-sb-quick]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      sbOdds.value = btn.getAttribute("data-sb-quick");
+      if(parseAmerican(sbOpp.value) === null) sbOpp.value = "-110";
+      updateSingle();
+      sbOdds.focus();
+    });
+  });
+
+  /* ---------- Quick chart ---------- */
+  var chartData = [-300,-200,-150,-120,-110,100,120,150,200,300,400,500];
+  var chartGrid = document.getElementById("calc-chart-grid");
+  chartData.forEach(function(o){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "calc-chart-item";
+    var label = o > 0 ? "+" + o : String(o);
+    b.innerHTML = '<span class="o">' + label + '</span><span class="p">' + fmtPct(imp(o)) + ' implied</span>';
+    b.addEventListener("click", function(){
+      sbOdds.value = String(o);
+      updateSingle();
+      document.getElementById("sb-odds").scrollIntoView({ behavior:"smooth", block:"center" });
+    });
+    chartGrid.appendChild(b);
+  });
+
+  /* ---------- Parlay ---------- */
+  var plLegsEl = document.getElementById("pl-legs");
+  var plStakeEl = document.getElementById("pl-stake");
+  var legSeq = 0;
+  var legUid = 0;
+
+  function createLeg(oddsVal, oppVal, yourVal){
+    legSeq++;
+    legUid++;
+    var uid = legUid;
+    var wrap = document.createElement("div");
+    wrap.className = "calc-leg";
+    wrap.innerHTML =
+      '<div class="leg-num">' + legSeq + '</div>' +
+      '<div><label for="pl-odds-' + uid + '">Leg Odds</label><input id="pl-odds-' + uid + '" class="pl-odds" type="text" inputmode="text" placeholder="-110" value="' + oddsVal + '" /></div>' +
+      '<div><label for="pl-opp-' + uid + '">Other Side</label><input id="pl-opp-' + uid + '" class="pl-opp" type="text" inputmode="text" placeholder="-110" value="' + oppVal + '" /></div>' +
+      '<div class="leg-your-wrap"><label for="pl-your-' + uid + '">Your % (Optional)</label><input id="pl-your-' + uid + '" class="pl-your" type="text" inputmode="decimal" placeholder="55" value="' + yourVal + '" /></div>' +
+      '<button type="button" class="calc-remove" aria-label="Remove this leg">&times;</button>';
+    wrap.querySelector(".calc-remove").addEventListener("click", function(){
+      wrap.remove(); renumberLegs(); updateParlay();
+    });
+    wrap.querySelectorAll("input").forEach(function(inp){
+      inp.addEventListener("input", updateParlay);
+      inp.addEventListener("change", updateParlay);
+    });
+    plLegsEl.appendChild(wrap);
+  }
+  function renumberLegs(){
+    var nums = plLegsEl.querySelectorAll(".leg-num");
+    nums.forEach(function(n, i){ n.textContent = String(i + 1); });
+    legSeq = nums.length;
+  }
+  function updateParlay(){
+    var rows = plLegsEl.querySelectorAll(".calc-leg");
+    var stake = parseNum(plStakeEl.value);
+    if(stake === null || stake < 0) stake = 0;
+    var combinedEl = document.getElementById("pl-combined");
+    var decEl = document.getElementById("pl-decimal");
+    var rawEl = document.getElementById("pl-raw");
+    var fairEl = document.getElementById("pl-fair");
+    var fairOddsEl = document.getElementById("pl-fairodds");
+    var yourEl = document.getElementById("pl-yourprob");
+    var profitEl = document.getElementById("pl-profit");
+    var payoutEl = document.getElementById("pl-payout");
+    var edgeEl = document.getElementById("pl-edge");
+    var evEl = document.getElementById("pl-ev");
+    var verdict = document.getElementById("pl-verdict");
+    var vTitle = document.getElementById("pl-verdict-title");
+    var vText = document.getElementById("pl-verdict-text");
+
+    if(rows.length === 0){
+      combinedEl.textContent = "—"; decEl.textContent = "—"; rawEl.textContent = "—"; fairEl.textContent = "—"; fairOddsEl.textContent = "—";
+      yourEl.textContent = "—"; profitEl.textContent = "—"; payoutEl.textContent = "—"; edgeEl.textContent = "—"; evEl.textContent = "—";
+      verdict.className = "calc-verdict"; vTitle.textContent = "ADD A LEG";
+      vText.textContent = "Add at least one leg to build the parlay price.";
+      return;
+    }
+    var decProd = 1, rawProd = 1, fairProd = 1, yourProd = 1, hasYour = true, valid = true, anyOppMissing = false;
+    rows.forEach(function(row){
+      var amer = parseAmerican(row.querySelector(".pl-odds").value);
+      if(amer === null){ valid = false; return; }
+      var opp = parseAmerican(row.querySelector(".pl-opp").value);
+      if(opp === null) anyOppMissing = true;
+      var info = fairProb(amer, opp);
+      decProd *= decFromAmer(amer);
+      rawProd *= info.raw;
+      fairProd *= info.fair;
+      var yv = parseNum(row.querySelector(".pl-your").value);
+      if(yv === null || yv < 0 || yv > 100){ hasYour = false; }
+      else { yourProd *= (yv / 100); }
+    });
+    if(!valid){
+      combinedEl.textContent = "Check odds"; decEl.textContent = "—"; rawEl.textContent = "—"; fairEl.textContent = "—"; fairOddsEl.textContent = "—";
+      yourEl.textContent = "—"; profitEl.textContent = "—"; payoutEl.textContent = "—"; edgeEl.textContent = "—"; evEl.textContent = "—";
+      verdict.className = "calc-verdict"; vTitle.textContent = "CHECK A LEG'S ODDS";
+      vText.textContent = "Every leg needs valid American odds, -100 or lower or +100 or higher.";
+      return;
+    }
+    var payout = stake * decProd;
+    var profit = payout - stake;
+    combinedEl.textContent = amerFromDec(decProd) || "—";
+    decEl.textContent = decProd.toFixed(2);
+    rawEl.textContent = fmtPct(rawProd);
+    if(anyOppMissing){
+      fairEl.textContent = "Need other sides";
+      fairOddsEl.textContent = "—";
+    } else {
+      fairEl.textContent = fmtPct(fairProd);
+      fairOddsEl.textContent = amerFromDec(1 / fairProd) || "—";
+    }
+    profitEl.textContent = fmtMoney(profit);
+    payoutEl.textContent = fmtMoney(payout);
+
+    if(!hasYour){
+      yourEl.textContent = "—"; edgeEl.textContent = "—"; evEl.textContent = "—";
+      verdict.className = "calc-verdict";
+      vTitle.textContent = "ADD YOUR % TO CHECK EDGE";
+      var fairTxt = anyOppMissing ? "Add the other side on every leg to strip the vig and see the fair parlay chance." : ("With the vig removed on every leg, the fair parlay chance is " + fmtPct(fairProd) + " (fair odds " + (amerFromDec(1/fairProd) || "—") + "). The break-even you need at this price is " + fmtPct(rawProd) + ".");
+      vText.textContent = fairTxt + " Fill in Your % on every leg and this will multiply them into your real parlay chance and tell you straight if the parlay has an edge.";
+      return;
+    }
+    var edge = yourProd - rawProd;
+    var ev = yourProd * profit - (1 - yourProd) * stake;
+    yourEl.textContent = fmtPct(yourProd);
+    edgeEl.textContent = fmtSignedPct(edge);
+    evEl.textContent = fmtSignedMoney(ev) + " on " + fmtMoney(stake);
+    if(Math.abs(edge) < 0.001){
+      verdict.className = "calc-verdict edge-even";
+      vTitle.textContent = "BREAK-EVEN — NO EDGE";
+      vText.textContent = "Your combined " + fmtPct(yourProd) + " is right on the " + fmtPct(rawProd) + " break-even line for this parlay price.";
+    } else if(edge > 0){
+      verdict.className = "calc-verdict edge-yes";
+      vTitle.textContent = "PARLAY HAS AN EDGE";
+      vText.textContent = "Your combined " + fmtPct(yourProd) + " beats the " + fmtPct(rawProd) + " break-even line by " + fmtSignedPct(edge) + ". Expected value is " + fmtSignedMoney(ev) + " on a " + fmtMoney(stake) + " bet.";
+    } else {
+      verdict.className = "calc-verdict edge-no";
+      vTitle.textContent = "PARLAY HAS NO EDGE";
+      vText.textContent = "Your combined " + fmtPct(yourProd) + " is below the " + fmtPct(rawProd) + " break-even line by " + fmtSignedPct(edge) + ". Expected value is " + fmtSignedMoney(ev) + " on a " + fmtMoney(stake) + " bet. That is the vig stacking leg after leg. Pass or cut a leg.";
+    }
+  }
+  document.getElementById("pl-add").addEventListener("click", function(){ createLeg("-110", "-110", ""); updateParlay(); });
+  document.getElementById("pl-clear").addEventListener("click", function(){ plLegsEl.innerHTML = ""; legSeq = 0; createLeg("-110", "-110", ""); updateParlay(); });
+  plStakeEl.addEventListener("input", updateParlay);
+  plStakeEl.addEventListener("change", updateParlay);
+
+  createLeg("-110", "-110", "");
+  createLeg("-110", "-110", "");
+  createLeg("-110", "-110", "");
+  updateSingle();
+  updateParlay();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  function flashAndScroll(el){
+    if(!el) return false;
+    el.scrollIntoView({ behavior:"smooth", block:"center" });
+    el.classList.remove("jump-flash");
+    void el.offsetWidth;
+    el.classList.add("jump-flash");
+    setTimeout(function(){ el.classList.remove("jump-flash"); }, 3000);
+    return true;
+  }
+  function closestOf(el, sel){
+    var n = el;
+    while(n && n !== document.body){
+      if(n.classList && n.matches && n.matches(sel)) return n;
+      n = n.parentElement;
+    }
+    return el;
+  }
+  var note = document.getElementById("jump-note");
+  function setNote(msg){ if(note) note.textContent = msg; }
+
+  /* ----- Menu ----- */
+  var calcSection = document.getElementById("calc-section");
+  var calcBtn = document.getElementById("menu-calc");
+  function setCalcOpen(open){
+    if(!calcSection) return;
+    calcSection.hidden = !open;
+    if(calcBtn) calcBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open) flashAndScroll(calcSection);
+  }
+  if(calcBtn) calcBtn.addEventListener("click", function(){
+    setCalcOpen(calcSection.hidden);
+  });
+  var calcClose = document.getElementById("calc-close");
+  if(calcClose) calcClose.addEventListener("click", function(){
+    setCalcOpen(false);
+    var hud = document.querySelector(".hud");
+    if(hud) hud.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  var menuPicks = document.getElementById("menu-picks");
+  if(menuPicks) menuPicks.addEventListener("click", function(){
+    setCalcOpen(false);
+    flashAndScroll(document.getElementById("all-picks"));
+  });
+  var menuParlays = document.getElementById("menu-parlays");
+  if(menuParlays) menuParlays.addEventListener("click", function(){
+    flashAndScroll(document.getElementById("parlay-tracker"));
+  });
+
+  /* ----- Clickable HUD stats ----- */
+  function jump(kind){
+    var target = null, emptyMsg = "";
+    if(kind === "total"){
+      target = document.getElementById("all-picks");
+      setNote("All 21 picks for Friday, December 4, 2026 are below, NBA first, then NHL and college basketball.");
+    } else if(kind === "live"){
+      var g = document.querySelector(".gstatus.live");
+      if(g) target = closestOf(g, ".game");
+      emptyMsg = "No games are live right now. Showing all picks instead, live games will jump here once they tip.";
+    } else if(kind === "winning"){
+      var bw = document.querySelector(".badge.winning");
+      if(bw) target = closestOf(bw, ".pick");
+      emptyMsg = "No pick is winning right now. Showing all picks instead.";
+    } else if(kind === "won"){
+      var bo = document.querySelector(".badge.won");
+      if(bo) target = closestOf(bo, ".pick");
+      emptyMsg = "No pick has won yet. Won picks will jump here after finals.";
+    } else if(kind === "lost"){
+      var bl = document.querySelector(".badge.lost");
+      if(bl) target = closestOf(bl, ".pick");
+      emptyMsg = "No pick has lost yet. Lost picks will jump here after finals.";
+    }
+    if(target){
+      flashAndScroll(target);
+      if(kind !== "total") setNote("Jumped to the first " + kind + " " + (kind === "live" ? "game" : "pick") + " on the board. Tap the number again for the same spot, scores keep updating live.");
+    } else {
+      flashAndScroll(document.getElementById("all-picks"));
+      if(emptyMsg) setNote(emptyMsg);
+    }
+  }
+  var btns = document.querySelectorAll("[data-jump]");
+  for(var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){ jump(this.getAttribute("data-jump")); });
+  }
+})();
 </script>
 </body>
 </html>
