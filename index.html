@@ -365,6 +365,9 @@
   .pt-res-win{ color:var(--lime); }
   .pt-res-loss{ color:var(--red); }
   .pt-res-pend{ opacity:.7; }
+  .pt-res-push{ color:var(--yellow); }
+  .pt-leg-live{ margin-top:4px; font-size:13.5px; font-weight:600; line-height:1.45; color:var(--white); opacity:.92; }
+  .pt-manual{ color:var(--cyan); letter-spacing:1px; }
   .pt-leg-controls{ flex:none; display:flex; gap:6px; }
   .pt-res-btn{
     min-width:44px; min-height:40px; padding:7px 10px; cursor:pointer;
@@ -475,7 +478,7 @@
   <!-- PARLAY TRACKER - DEC 5 LIVE -->
   <section class="parlays" id="parlay-tracker" aria-label="Parlay tracker">
     <div class="parlays-head"><h2>PARLAY TRACKER</h2><span class="count">7 SLIPS - SAT, DEC 5, 2026</span></div>
-    <p class="pt-sub">Today's live parlays for Saturday, December 5, 2026, the Parlay of the Day plus 6 slips across the NBA, NHL, and college basketball. Every leg shows its Backtest and its Outlier link is on the card. <strong>Tap W or L on any leg to re-grade it</strong> as games go final. The parlay record, the leg record, and every card update right there.</p>
+    <p class="pt-sub">Today's live parlays for Saturday, December 5, 2026, the Parlay of the Day plus 6 slips across the NBA, NHL, and college basketball. Every leg shows its Backtest and its Outlier link is on the card. <strong>Legs grade live off the score feed</strong> as games go final, and the record updates on its own. Tap W or L on any leg to set a manual grade, tap the same button again to hand that leg back to live grading.</p>
     <div class="pt-stats" aria-label="Parlay tracker summary">
       <div class="pt-stat"><span class="num" id="pt-stat-parlays">0-0</span><span class="lbl">Parlays</span><span class="note" id="pt-stat-parlays-note">No slips graded yet.</span></div>
       <div class="pt-stat"><span class="num gold" id="pt-stat-legs">0-0</span><span class="lbl">Legs</span><span class="note" id="pt-stat-legs-note">No legs graded yet.</span></div>
@@ -1363,6 +1366,7 @@ function fetchPropPoints(eventId){
         });
       });
       render();
+      if(window.refreshParlays) window.refreshParlays();
     })
     .catch(function(){});
 }
@@ -1416,6 +1420,7 @@ function poll(){
             document.getElementById("updated-text").textContent = "Could not reach the score feed. Cards show start times until it connects.";
           }
           render();
+          if(window.refreshParlays) window.refreshParlays();
           if(!okCount){ pollTimer = setTimeout(poll, LIVE_POLL_MS); }
           else { scheduleNext(); }
         }
@@ -1434,52 +1439,53 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
   var nextId = 100;
   var parlays = [
     { id:1, title:"Parlay of the Day", odds:"+225", date:"Sat, Dec 5, 2026", sport:"Mixed - DraftKings", link:"https://app.outlier.bet/picks/a3adc497-420f-45fa-96f0-53fcd7ed77e2?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
-      { text:"Celtics at Pistons Under 213.5", backtest:"73.1", result:"pending" },
-      { text:"Blue Jackets at Predators Under 7.5", backtest:"76.5", result:"pending" },
-      { text:"Flyers at Wild Under 7.5", backtest:"76.5", result:"pending" },
-      { text:"Mammoth at Kings Under 7.5", backtest:"76.5", result:"pending" }
+      { text:"Celtics at Pistons Under 213.5", backtest:"73.1", result:"pending", game:"nba-401909452", pick:{ type:"total", side:"under", line:213.5 } },
+      { text:"Blue Jackets at Predators Under 7.5", backtest:"76.5", result:"pending", game:"nhl-401892861", pick:{ type:"total", side:"under", line:7.5 } },
+      { text:"Flyers at Wild Under 7.5", backtest:"76.5", result:"pending", game:"nhl-401892868", pick:{ type:"total", side:"under", line:7.5 } },
+      { text:"Mammoth at Kings Under 7.5", backtest:"76.5", result:"pending", game:"nhl-401892869", pick:{ type:"total", side:"under", line:7.5 } }
     ]},
     { id:2, title:"Multi-Sport Parlay", odds:"+696", date:"Sat, Dec 5, 2026", sport:"Mixed - DraftKings", link:"https://app.outlier.bet/picks/6a760ea3-2a43-4380-8523-b1af7338e19a?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", note:"Pays 7.96X (+696) on DraftKings.", legs:[
-      { text:"Jayson Tatum Over 24.5", backtest:"87.4", result:"pending" },
-      { text:"Deni Avdija Over 19.5", backtest:"87.4", result:"pending" },
-      { text:"Ty Jerome Over 19.5", backtest:"87.4", result:"pending" },
-      { text:"Celtics at Pistons Under 213.5", backtest:"80.0", result:"pending" },
-      { text:"Grizzlies at Trail Blazers Under 229.5", backtest:"80.0", result:"pending" }
+      { text:"Jayson Tatum Over 24.5", backtest:"87.4", result:"pending", game:"nba-401909452", pick:{ type:"prop", player:"Jayson Tatum", teamAbbr:"BOS", line:24.5 } },
+      { text:"Deni Avdija Over 19.5", backtest:"87.4", result:"pending", game:"nba-401909453", pick:{ type:"prop", player:"Deni Avdija", teamAbbr:"POR", line:19.5 } },
+      { text:"Ty Jerome Over 19.5", backtest:"87.4", result:"pending", game:"nba-401909453", pick:{ type:"prop", player:"Ty Jerome", teamAbbr:"MEM", line:19.5 } },
+      { text:"Celtics at Pistons Under 213.5", backtest:"80.0", result:"pending", game:"nba-401909452", pick:{ type:"total", side:"under", line:213.5 } },
+      { text:"Grizzlies at Trail Blazers Under 229.5", backtest:"80.0", result:"pending", game:"nba-401909453", pick:{ type:"total", side:"under", line:229.5 } }
     ]},
     { id:3, title:"Parlay 1 - Totals (NCAAB)", odds:"+173", date:"Sat, Dec 5, 2026", sport:"NCAAB - Fanatics", link:"https://app.outlier.bet/picks/959898b8-2e15-447a-93fd-27591f991760?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
-      { text:"Montana at Utah State Under 158.5", backtest:"69.7", result:"pending" },
-      { text:"Southern Methodist at DePaul Under 152.5", backtest:"69.7", result:"pending" },
-      { text:"Northwestern at Brigham Young Under 155.5", backtest:"69.7", result:"pending" }
+      { text:"Montana at Utah State Under 158.5", backtest:"69.7", result:"pending", game:"ncaab-401922033", pick:{ type:"total", side:"under", line:158.5 } },
+      { text:"Southern Methodist at DePaul Under 152.5", backtest:"69.7", result:"pending", game:"ncaab-401909508", pick:{ type:"total", side:"under", line:152.5 } },
+      { text:"Northwestern at Brigham Young Under 155.5", backtest:"69.7", result:"pending", game:"ncaab-401920738", pick:{ type:"total", side:"under", line:155.5 } }
     ]},
     { id:4, title:"Parlay 2 - Spreads (NCAAB)", odds:"+409", date:"Sat, Dec 5, 2026", sport:"NCAAB", link:"https://app.outlier.bet/picks/391ef86b-54b7-4053-a5b5-db1be5c543c6?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
-      { text:"Northern Kentucky +1.5", backtest:"70.7", result:"pending" },
-      { text:"Southern California +1.5", backtest:"70.7", result:"pending" },
-      { text:"North Carolina A&T +1.5", backtest:"70.7", result:"pending" },
-      { text:"Stony Brook +1.5", backtest:"70.7", result:"pending" },
-      { text:"Valparaiso +11.5", backtest:"70.7", result:"pending" }
+      { text:"Northern Kentucky +1.5", backtest:"70.7", result:"pending", game:"ncaab-401919210", pick:{ type:"spread", team:"away", line:1.5 } },
+      { text:"Southern California +1.5", backtest:"70.7", result:"pending", game:"ncaab-401921880", pick:{ type:"spread", team:"away", line:1.5 } },
+      { text:"North Carolina A&T +1.5", backtest:"70.7", result:"pending", game:"ncaab-401921160", pick:{ type:"spread", team:"away", line:1.5 } },
+      { text:"Stony Brook +1.5", backtest:"70.7", result:"pending", game:"ncaab-401923308", pick:{ type:"spread", team:"away", line:1.5 } },
+      { text:"Valparaiso +11.5", backtest:"70.7", result:"pending", game:"ncaab-401926865", pick:{ type:"spread", team:"away", line:11.5 } }
     ]},
     { id:5, title:"Parlay 3 - Moneylines (NCAAB)", odds:"+350", date:"Sat, Dec 5, 2026", sport:"NCAAB", link:"https://app.outlier.bet/picks/995eff7c-dc84-44ed-9f6d-10a3717d7737?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
-      { text:"Illinois State ML", backtest:"71.6", result:"pending" },
-      { text:"UC Santa Barbara ML", backtest:"71.6", result:"pending" },
-      { text:"UT Rio Grande Valley ML", backtest:"71.6", result:"pending" },
-      { text:"Lehigh ML", backtest:"71.6", result:"pending" },
-      { text:"St. Thomas ML", backtest:"71.6", result:"pending" }
+      { text:"Illinois State ML", backtest:"71.6", result:"pending", game:"ncaab-401919739", pick:{ type:"ml", team:"away" } },
+      { text:"UC Santa Barbara ML", backtest:"71.6", result:"pending", game:"ncaab-401917380", pick:{ type:"ml", team:"home" } },
+      { text:"UT Rio Grande Valley ML", backtest:"71.6", result:"pending", game:"ncaab-401925051", pick:{ type:"ml", team:"away" } },
+      { text:"Lehigh ML", backtest:"71.6", result:"pending", game:"ncaab-401926759", pick:{ type:"ml", team:"home" } },
+      { text:"St. Thomas ML", backtest:"71.6", result:"pending", game:"ncaab-401920851", pick:{ type:"ml", team:"away" } }
     ]},
     { id:6, title:"Parlay 4 - Mixed (NCAAB)", odds:"+294", date:"Sat, Dec 5, 2026", sport:"NCAAB - Fanatics", link:"https://app.outlier.bet/picks/d3e4b503-4eba-4b50-a17f-e72e35f33aea?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
-      { text:"New Hampshire +14.5", backtest:"70.7", result:"pending" },
-      { text:"Cal State Bakersfield +7.5", backtest:"70.7", result:"pending" },
-      { text:"Santa Clara at Grand Canyon Under 170.5", backtest:"69.7", result:"pending" },
-      { text:"North Carolina A&T ML", backtest:"71.6", result:"pending" }
+      { text:"New Hampshire +14.5", backtest:"70.7", result:"pending", game:"ncaab-401923403", pick:{ type:"spread", team:"away", line:14.5 } },
+      { text:"Cal State Bakersfield +7.5", backtest:"70.7", result:"pending", game:"ncaab-401917385", pick:{ type:"spread", team:"home", line:7.5 } },
+      { text:"Santa Clara at Grand Canyon Under 170.5", backtest:"69.7", result:"pending", game:"ncaab-401911350", pick:{ type:"total", side:"under", line:170.5 } },
+      { text:"North Carolina A&T ML", backtest:"71.6", result:"pending", game:"ncaab-401921160", pick:{ type:"ml", team:"away" } }
     ]},
     { id:7, title:"Parlay 5 - Mixed (NCAAB)", odds:"+318", date:"Sat, Dec 5, 2026", sport:"NCAAB - DraftKings", link:"https://app.outlier.bet/picks/3eb08554-5b27-4840-9cb2-2406333703b5?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276", legs:[
-      { text:"North Carolina Central +4.5", backtest:"70.7", result:"pending" },
-      { text:"Coastal Carolina +2.5", backtest:"70.7", result:"pending" },
-      { text:"Eastern Washington at Northern Colorado Under 158.5", backtest:"69.7", result:"pending" },
-      { text:"Northern Illinois ML", backtest:"71.6", result:"pending" }
+      { text:"North Carolina Central +4.5", backtest:"70.7", result:"pending", game:"ncaab-401922286", pick:{ type:"spread", team:"home", line:4.5 } },
+      { text:"Coastal Carolina +2.5", backtest:"70.7", result:"pending", game:"ncaab-401925712", pick:{ type:"spread", team:"home", line:2.5 } },
+      { text:"Eastern Washington at Northern Colorado Under 158.5", backtest:"69.7", result:"pending", game:"ncaab-401913421", pick:{ type:"total", side:"under", line:158.5 } },
+      { text:"Northern Illinois ML", backtest:"71.6", result:"pending", game:"ncaab-401919208", pick:{ type:"ml", team:"home" } }
     ]}
   ];
 
   var activeFilter = "all";
+  var renderedSig = "";
   var cardsEl = document.getElementById("pt-cards");
   var emptyEl = document.getElementById("pt-empty");
   var toastEl = document.createElement("div");
@@ -1512,6 +1518,59 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
   }
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function gameById(id){
+    if(typeof GAMES === "undefined" || !id) return null;
+    for(var i = 0; i < GAMES.length; i++){ if(GAMES[i].id === id) return GAMES[i]; }
+    return null;
+  }
+  function liveLineFor(g, leg, st, r){
+    if(st.state === "pre") return "Tip " + g.tip + " - " + g.away + " at " + g.home;
+    if(leg.pick.type === "prop"){
+      return r.left + " - " + r.note;
+    }
+    if(leg.pick.type === "total"){
+      var tot = st.awayScore + st.homeScore;
+      var head = (st.state === "post" ? "Final " : "Live ") + st.awayScore + " - " + st.homeScore + " - Total " + tot;
+      if(st.state === "in" && st.clockText) head += " - " + st.clockText;
+      return head + " - " + r.note;
+    }
+    var head2 = r.left;
+    if(st.state === "in" && st.clockText) head2 += " - " + st.clockText;
+    return head2 + " - " + r.note;
+  }
+  function autoGradeLegs(){
+    if(typeof GAMES === "undefined" || typeof evalPick === "undefined") return;
+    parlays.forEach(function(p){
+      p.legs.forEach(function(leg){
+        if(!leg.game || !leg.pick) return;
+        var g = gameById(leg.game);
+        if(!g) return;
+        var st = (typeof liveState !== "undefined" && liveState[leg.game])
+          ? liveState[leg.game]
+          : { state:"pre", awayScore:0, homeScore:0, detail:"", clockText:"" };
+        var r = evalPick(g, leg.pick, st);
+        leg._live = liveLineFor(g, leg, st, r);
+        if(leg.manual) return;
+        if(st.state === "post"){
+          if(r.status === "won") leg.result = "win";
+          else if(r.status === "lost") leg.result = "loss";
+          else if(r.status === "push") leg.result = "push";
+          else leg.result = "pending";
+        } else {
+          leg.result = "pending";
+        }
+      });
+    });
+  }
+  function signature(){
+    var parts = [];
+    parlays.forEach(function(p){
+      p.legs.forEach(function(leg){
+        parts.push(leg.result + "|" + (leg._live || "") + "|" + (leg.manual ? "m" : "a"));
+      });
+    });
+    return parts.join(";;");
   }
   function renderStats(){
     var pw = 0, pl = 0, live = 0, close = 0, lw = 0, ll = 0;
@@ -1565,6 +1624,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     } else { fallback(); }
   }
   function render(){
+    autoGradeLegs();
     renderStats();
     cardsEl.innerHTML = "";
     var visible = 0;
@@ -1583,10 +1643,13 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
         var bt = (leg.backtest !== null && leg.backtest !== undefined && leg.backtest !== "")
           ? '<span class="pt-backtest">Backtest ' + esc(leg.backtest) + '%</span>' : "";
         var resLabel = leg.result === "win" ? '<span class="pt-res-win">WIN</span>'
-          : (leg.result === "loss" ? '<span class="pt-res-loss">LOSS</span>' : '<span class="pt-res-pend">PENDING</span>');
+          : (leg.result === "loss" ? '<span class="pt-res-loss">LOSS</span>'
+          : (leg.result === "push" ? '<span class="pt-res-push">PUSH</span>' : '<span class="pt-res-pend">PENDING</span>'));
+        var manualTag = leg.manual ? '<span class="pt-manual">MANUAL</span>' : "";
+        var liveHtml = leg._live ? '<div class="pt-leg-live">' + esc(leg._live) + '</div>' : "";
         return '<li class="pt-leg ' + cls + '">' +
           '<div class="pt-leg-main"><div class="pt-leg-name">' + esc(leg.text) + '</div>' +
-          '<div class="pt-leg-sub">' + bt + resLabel + '</div></div>' +
+          '<div class="pt-leg-sub">' + bt + resLabel + manualTag + '</div>' + liveHtml + '</div>' +
           '<div class="pt-leg-controls">' +
             '<button type="button" class="pt-res-btn win" data-pid="' + p.id + '" data-leg="' + li + '" data-res="win" aria-pressed="' + (leg.result === "win") + '" aria-label="Mark leg as win">W</button>' +
             '<button type="button" class="pt-res-btn loss" data-pid="' + p.id + '" data-leg="' + li + '" data-res="loss" aria-pressed="' + (leg.result === "loss") + '" aria-label="Mark leg as loss">L</button>' +
@@ -1615,6 +1678,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
       cardsEl.appendChild(card);
     });
     emptyEl.hidden = visible !== 0;
+    renderedSig = signature();
   }
 
   cardsEl.addEventListener("click", function(e){
@@ -1629,7 +1693,14 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
       var p = null;
       parlays.forEach(function(x){ if(x.id === pid) p = x; });
       if(p && p.legs[li]){
-        p.legs[li].result = (p.legs[li].result === res) ? "pending" : res;
+        var leg = p.legs[li];
+        if(leg.manual && leg.result === res){
+          leg.manual = false;
+          leg.result = "pending";
+        } else {
+          leg.manual = true;
+          leg.result = res;
+        }
         render();
       }
       return;
@@ -1703,6 +1774,12 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     render();
     showToast("Parlay added at the top. Grade each leg as games finish.");
   });
+
+  window.refreshParlays = function(){
+    var before = renderedSig;
+    autoGradeLegs();
+    if(signature() !== before) render();
+  };
 
   render();
 })();
