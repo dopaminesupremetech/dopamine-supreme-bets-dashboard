@@ -507,9 +507,9 @@
         <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-picks" id="menu-picks">Today's Picks ▾</button>
         <div class="dd-panel" id="dd-picks" hidden role="menu" aria-label="Today's picks by sport">
           <span class="dd-note">Tuesday, Dec 8 only. Today only on this board.</span>
-          <button type="button" data-scroll="all-picks" role="menuitem">NBA - 3 Picks - 2 Games</button>
+          <button type="button" data-scroll="all-picks" role="menuitem">NBA - 4 Picks - 2 Games</button>
           <button type="button" data-scroll="sport-nhl" role="menuitem">NHL - 10 Picks - 8 Games</button>
-          <button type="button" data-scroll="sport-ncaab" role="menuitem">College Basketball - 42 Picks</button>
+          <button type="button" data-scroll="sport-ncaab" role="menuitem">College Basketball - 40 Picks</button>
           <button type="button" data-scroll="parlay-tracker" role="menuitem">Today's Parlays</button>
         </div>
       </div>
@@ -537,7 +537,7 @@
     </nav>
   </div>
 
-  <div class="today-banner" role="status"><span><strong>Today only - Tue, Dec 8, 2026</strong> &nbsp;·&nbsp; 55 picks on the board</span><span>Today only</span></div>
+  <div class="today-banner" role="status"><span><strong>Today only - Tue, Dec 8, 2026</strong> &nbsp;·&nbsp; 54 picks on the board</span><span>Today only</span></div>
 
   <!-- Floating pinned Home - always on screen -->
   <button class="home-float" type="button" id="home-float-btn" aria-label="Home - back to top, always pinned here"><span class="arr" aria-hidden="true">↑</span> HOME</button>
@@ -547,7 +547,7 @@
     <h1>PICKS ARENA</h1>
     <div class="date-line">Tuesday, December 8, 2026 - Today Only</div>
     <div class="hud-stats">
-      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">55</span><span class="lbl">Total Picks</span></button>
+      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">54</span><span class="lbl">Total Picks</span></button>
       <button class="stat" type="button" id="stat-btn-live" data-jump="live" aria-label="Jump to live games"><span class="num" id="st-live">0</span><span class="lbl">Live Now</span></button>
       <button class="stat" type="button" id="stat-btn-winning" data-jump="winning" aria-label="Jump to winning picks"><span class="num" id="st-winning">0</span><span class="lbl">Winning Now</span></button>
       <button class="stat" type="button" id="stat-btn-won" data-jump="won" aria-label="Jump to won picks"><span class="num" id="st-won">0</span><span class="lbl">Won</span></button>
@@ -580,7 +580,7 @@
 
   <!-- NBA - TODAY -->
   <section class="sport nba" id="all-picks" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>NBA</h2><span class="count">3 PICKS - 2 GAMES</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide ▴</button></div>
+    <div class="sport-head"><h2>NBA</h2><span class="count">4 PICKS - 2 GAMES</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide ▴</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Training Room - Pregame</span>
       <div class="floor"></div>
@@ -753,7 +753,7 @@
 
   <!-- NCAAB -->
   <section class="sport ncaab" id="sport-ncaab" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>COLLEGE BASKETBALL</h2><span class="count">42 PICKS - 28 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-ncaab" aria-expanded="true">Hide ▴</button></div>
+    <div class="sport-head"><h2>COLLEGE BASKETBALL</h2><span class="count">40 PICKS - 28 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-ncaab" aria-expanded="true">Hide ▴</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Drill Session - Pregame</span>
       <div class="floor"></div>
@@ -892,6 +892,12 @@ var GAMES = [
   "tip": "6:00 PM CT",
   "rink": false,
   "picks": [
+   {
+    "label": "Celtics at Hawks Under 223.5",
+    "type": "total",
+    "side": "under",
+    "line": 223.5
+   },
    {
     "label": "Jayson Tatum Over 24.5",
     "type": "prop",
@@ -1385,12 +1391,6 @@ var GAMES = [
   "rink": false,
   "picks": [
    {
-    "label": "Long Beach State at San Jose State Under 151.5",
-    "type": "total",
-    "side": "under",
-    "line": 151.5
-   },
-   {
     "label": "San Jose State ML",
     "type": "ml",
     "team": "home"
@@ -1489,12 +1489,6 @@ var GAMES = [
   "tip": "7:00 PM CT",
   "rink": false,
   "picks": [
-   {
-    "label": "Jackson State at Texas Under 161.5",
-    "type": "total",
-    "side": "under",
-    "line": 161.5
-   },
    {
     "label": "Texas ML",
     "type": "ml",
@@ -2389,7 +2383,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     var target = null, emptyMsg = "";
     if(kind === "total"){
       target = document.getElementById("all-picks");
-      setNote("All 55 picks for Tuesday, December 8, 2026 are below, NBA first, then NHL, then college basketball.");
+      setNote("All 54 picks for Tuesday, December 8, 2026 are below, NBA first, then NHL, then college basketball.");
     } else if(kind === "live"){
       var g = document.querySelector(".gstatus.live");
       if(g) target = closestOf(g, ".game");
