@@ -809,8 +809,8 @@
 
   <!-- PARLAY TRACKER - DEC 7 LIVE -->
   <section class="parlays" id="parlay-tracker" style="scroll-margin-top:110px" aria-label="Parlay tracker">
-    <div class="parlays-head"><h2>PARLAY TRACKER</h2><span class="count">2 SLIPS - MON, DEC 7, 2026</span></div>
-    <p class="pt-sub">Today's parlays for Monday, December 7, 2026: the Parlay of the Day plus the Alternate Totals Parlay, across the NBA, NHL, and college basketball. <strong>Legs grade live off the score feed</strong> as games go final, and the record updates on its own. No bet placed on any slip. Parlays do not count in the official record. Tap W or L on any leg to set a manual grade, tap the same button again to hand that leg back to live grading.</p>
+    <div class="parlays-head"><h2>PARLAY TRACKER</h2><span class="count">11 SLIPS - MON, DEC 7, 2026</span></div>
+    <p class="pt-sub">Today only — Monday, December 7, 2026: all 11 max-combo parlays, all DraftKings, all 3 legs each. <strong>Legs grade live off the score feed</strong> as games go final, and the record updates on its own. No bet placed on any slip. Parlays do not count in the official record. Tap W or L on any leg to set a manual grade, tap the same button again to hand that leg back to live grading. Tap View Slip on any card to open its Outlier slip.</p>
     <div class="pt-stats" aria-label="Parlay tracker summary">
       <div class="pt-stat"><span class="num" id="pt-stat-parlays">0-0</span><span class="lbl">Parlays</span><span class="note" id="pt-stat-parlays-note">No slips graded yet.</span></div>
       <div class="pt-stat"><span class="num gold" id="pt-stat-legs">0-0</span><span class="lbl">Legs</span><span class="note" id="pt-stat-legs-note">No legs graded yet.</span></div>
@@ -1584,93 +1584,156 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
   var parlays = [
  {
   "id": 1,
-  "title": "Parlay of the Day",
-  "odds": "TBD",
+  "title": "Parlay 1",
+  "odds": "+218",
   "date": "Mon, Dec 7, 2026",
-  "sport": "Mixed",
-  "note": "Odds and the Outlier slip post after the 07:45 CT multi-sport slip job runs. No bet placed. Does not count in the official record.",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/9cbbee62-db9d-4efe-94f1-a07dd0e9fdc5?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
   "legs": [
-   {
-    "text": "Heat at Pacers Under 242.5",
-    "result": "pending",
-    "game": "nba-d7-mia-ind",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 242.5
-    }
-   },
-   {
-    "text": "William & Mary at Mississippi Under 163.5",
-    "result": "pending",
-    "game": "ncaab-d7-wm-miss",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 163.5
-    }
-   },
-   {
-    "text": "Devils at Rangers Under 7.5",
-    "result": "pending",
-    "game": "nhl-d7-nj-nyr",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 7.5
-    }
-   },
-   {
-    "text": "Blue Jackets at Lightning Over 4.5",
-    "result": "pending",
-    "game": "nhl-d7-cbj-tb",
-    "pick": {
-     "type": "total",
-     "side": "over",
-     "line": 4.5
-    }
-   }
+   { "text": "Brandon Miller Over 14.5 -349", "result": "pending", "game": "nba-d7-cha-tor", "pick": { "type": "prop", "player": "Brandon Miller", "teamAbbr": "CHA", "line": 14.5 } },
+   { "text": "Mercyhurst ML -142", "result": "pending", "game": "ncaab-d7-merc-copp", "pick": { "type": "ml", "team": "away" } },
+   { "text": "Nets at Bulls Under 236.5 -223", "result": "pending", "game": "nba-d7-bkn-chi", "pick": { "type": "total", "side": "under", "line": 236.5 } }
   ]
  },
  {
   "id": 2,
-  "title": "Alternate Totals Parlay",
-  "odds": "-106",
+  "title": "Parlay 2",
+  "odds": "+193",
   "date": "Mon, Dec 7, 2026",
-  "sport": "Totals - DraftKings",
-  "link": "https://app.outlier.bet/picks/0826d9dc-2f27-400c-ad70-14900e599139?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: DraftKings, 2 of 3 legs priced at -106. No bet placed. Does not count in the official record. The Heat at Pacers leg shows Under 243.5 here; that line was not available on the DraftKings slip, and the shared slip lists all three legs at the exact card lines.",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/0f0dee89-0b53-49d6-ab17-44ef27bb9b53?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
   "legs": [
-   {
-    "text": "William & Mary at Mississippi Under 163.5",
-    "result": "pending",
-    "game": "ncaab-d7-wm-miss",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 163.5
-    }
-   },
-   {
-    "text": "Devils at Rangers Under 7.5",
-    "result": "pending",
-    "game": "nhl-d7-nj-nyr",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 7.5
-    }
-   },
-   {
-    "text": "Heat at Pacers Under 243.5",
-    "result": "pending",
-    "game": "nba-d7-mia-ind",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 243.5
-    }
-   }
+   { "text": "Brandon Miller Over 14.5 -347", "result": "pending", "game": "nba-d7-cha-tor", "pick": { "type": "prop", "player": "Brandon Miller", "teamAbbr": "CHA", "line": 14.5 } },
+   { "text": "Texas A&M-Corpus Christi ML -175", "result": "pending", "game": "ncaab-d7-amcc-nola", "pick": { "type": "ml", "team": "away" } },
+   { "text": "Nets at Bulls Under 236.5 -223", "result": "pending", "game": "nba-d7-bkn-chi", "pick": { "type": "total", "side": "under", "line": 236.5 } }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "Parlay 3",
+  "odds": "+227",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/c1b39a2b-f91e-4f36-aa38-5979de8b8e7d?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Loyola Marymount ML -325", "result": "pending", "game": "ncaab-d7-fgcu-lmu", "pick": { "type": "ml", "team": "home" } },
+   { "text": "Mercyhurst ML -142", "result": "pending", "game": "ncaab-d7-merc-copp", "pick": { "type": "ml", "team": "away" } },
+   { "text": "Heat at Pacers Under 242.5 -213", "result": "pending", "game": "nba-d7-mia-ind", "pick": { "type": "total", "side": "under", "line": 242.5 } }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "Parlay 4",
+  "odds": "+251",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/6cf7237c-0d57-4eef-b601-81ce7807d7fe?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Loyola Marymount ML -325", "result": "pending", "game": "ncaab-d7-fgcu-lmu", "pick": { "type": "ml", "team": "home" } },
+   { "text": "Houston Christian ML -120", "result": "pending", "game": "ncaab-d7-hcu-sela", "pick": { "type": "ml", "team": "away" } },
+   { "text": "Alabama A&M at Mississippi State Under 151.5 -215", "result": "pending", "game": "ncaab-d7-aamu-msst", "pick": { "type": "total", "side": "under", "line": 151.5 } }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "Parlay 5",
+  "odds": "+198",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/e447cabb-da4b-4794-966b-7a1f24a1e590?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Devils at Rangers Under 7.5 -350", "result": "pending", "game": "nhl-d7-nj-nyr", "pick": { "type": "total", "side": "under", "line": 7.5 } },
+   { "text": "Texas A&M-Corpus Christi ML -175", "result": "pending", "game": "ncaab-d7-amcc-nola", "pick": { "type": "ml", "team": "away" } },
+   { "text": "Hornets at Raptors Under 214.5 -211", "result": "pending", "game": "nba-d7-cha-tor", "pick": { "type": "total", "side": "under", "line": 214.5 } }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "Parlay 6",
+  "odds": "+178",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/51e00162-d6e5-40d0-b6fe-55522c3c41cc?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Devils at Rangers Under 7.5 -350", "result": "pending", "game": "nhl-d7-nj-nyr", "pick": { "type": "total", "side": "under", "line": 7.5 } },
+   { "text": "Heat at Pacers Under 242.5 -213", "result": "pending", "game": "nba-d7-mia-ind", "pick": { "type": "total", "side": "under", "line": 242.5 } },
+   { "text": "Hornets at Raptors Under 214.5 -211", "result": "pending", "game": "nba-d7-cha-tor", "pick": { "type": "total", "side": "under", "line": 214.5 } }
+  ]
+ },
+ {
+  "id": 7,
+  "title": "Parlay 7",
+  "odds": "+239",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/cce993c7-a11b-4503-8d2d-5d66c465eed7?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Houston Christian +3.5 -243", "result": "pending", "game": "ncaab-d7-hcu-sela", "pick": { "type": "spread", "team": "away", "line": 3.5 } },
+   { "text": "Devils ML -148", "result": "pending", "game": "nhl-d7-nj-nyr", "pick": { "type": "ml", "team": "away" } },
+   { "text": "William & Mary at Mississippi Under 163.5 -230", "result": "pending", "game": "ncaab-d7-wm-miss", "pick": { "type": "total", "side": "under", "line": 163.5 } }
+  ]
+ },
+ {
+  "id": 8,
+  "title": "Parlay 8",
+  "odds": "+257",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/8cd0de6e-a90e-4b34-a45f-feb2f67d0699?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Houston Christian +3.5 -243", "result": "pending", "game": "ncaab-d7-hcu-sela", "pick": { "type": "spread", "team": "away", "line": 3.5 } },
+   { "text": "Warriors at Pelicans Under 237.5 -140", "result": "pending", "game": "nba-d7-gs-no", "pick": { "type": "total", "side": "under", "line": 237.5 } },
+   { "text": "East Texas A&M at Lamar Under 157.5 -210", "result": "pending", "game": "ncaab-d7-etam-lam", "pick": { "type": "total", "side": "under", "line": 157.5 } }
+  ]
+ },
+ {
+  "id": 9,
+  "title": "Parlay 9",
+  "odds": "+222",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/c4e41c9b-ad31-47bd-91d7-ceee44848eff?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Texas A&M-Corpus Christi +2.5 -295", "result": "pending", "game": "ncaab-d7-amcc-nola", "pick": { "type": "spread", "team": "away", "line": 2.5 } },
+   { "text": "William & Mary at Mississippi Under 163.5 -230", "result": "pending", "game": "ncaab-d7-wm-miss", "pick": { "type": "total", "side": "under", "line": 163.5 } },
+   { "text": "Devils ML -148", "result": "pending", "game": "nhl-d7-nj-nyr", "pick": { "type": "ml", "team": "away" } }
+  ]
+ },
+ {
+  "id": 10,
+  "title": "Parlay 10",
+  "odds": "+207",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/69c30048-b22d-40ec-a5f7-4639e528dc2c?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Texas A&M-Corpus Christi +2.5 -295", "result": "pending", "game": "ncaab-d7-amcc-nola", "pick": { "type": "spread", "team": "away", "line": 2.5 } },
+   { "text": "East Texas A&M at Lamar Under 157.5 -210", "result": "pending", "game": "ncaab-d7-etam-lam", "pick": { "type": "total", "side": "under", "line": 157.5 } },
+   { "text": "Pennsylvania at Lafayette Under 156.5 -180", "result": "pending", "game": "ncaab-d7-penn-laf", "pick": { "type": "total", "side": "under", "line": 156.5 } }
+  ]
+ },
+ {
+  "id": 11,
+  "title": "Parlay 11",
+  "odds": "+242",
+  "date": "Mon, Dec 7, 2026",
+  "sport": "Max Combo - DraftKings",
+  "link": "https://app.outlier.bet/picks/c3229f1d-04fe-4221-ac98-69e867da5aa3?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. No bet placed. Does not count in the official record.",
+  "legs": [
+   { "text": "Alabama A&M at Mississippi State Under 151.5 -215", "result": "pending", "game": "ncaab-d7-aamu-msst", "pick": { "type": "total", "side": "under", "line": 151.5 } },
+   { "text": "Pennsylvania at Lafayette Under 156.5 -180", "result": "pending", "game": "ncaab-d7-penn-laf", "pick": { "type": "total", "side": "under", "line": 156.5 } },
+   { "text": "Texas A&M-Corpus Christi at New Orleans Under 152.5 -200", "result": "pending", "game": "ncaab-d7-amcc-nola", "pick": { "type": "total", "side": "under", "line": 152.5 } }
   ]
  }
 ];
