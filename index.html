@@ -40,7 +40,7 @@
     line-height:1.35;
   }
   button{ min-height:2.75rem; }
-  .wrap{ max-width:1180px; margin:0 auto; padding:14px 14px 60px; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:14px 14px 110px; }
 
   /* ---------- HUD ---------- */
   .hud{
@@ -417,6 +417,73 @@
   .jump-flash{ animation:jumpflash .7s steps(2) 4; }
   @keyframes jumpflash{ 50%{ outline:4px solid var(--yellow); outline-offset:3px; } }
 
+  /* ---------- Sticky nav + dropdowns + pinned home ---------- */
+  .sticky-nav{
+    position:sticky; top:0; z-index:120;
+    background:var(--bg); padding:8px 0 6px; margin:-14px -2px 10px;
+  }
+  .sticky-nav .menu-bar{ margin-bottom:0; box-shadow:0 6px 0 rgba(0,0,0,.45); }
+  .home-btn-top{
+    background:var(--pink); color:#fff; border:2px solid #fff;
+    font-family:"Rajdhani",sans-serif; font-weight:800; letter-spacing:1.5px; font-size:15px;
+    padding:9px 14px; cursor:pointer; text-transform:uppercase; box-shadow:3px 3px 0 #000;
+    flex:0 0 auto;
+  }
+  .home-btn-top:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
+  .dd{ position:relative; flex:1 1 150px; }
+  .dd .menu-btn{ width:100%; }
+  .dd-panel{
+    position:absolute; top:calc(100% + 8px); left:0; min-width:min(260px, 86vw); width:100%;
+    background:#000; border:3px solid #fff; box-shadow:5px 5px 0 #000; z-index:140;
+    padding:8px; display:grid; gap:7px;
+  }
+  .dd-panel[hidden]{ display:none !important; }
+  .dd:last-of-type .dd-panel{ left:auto; right:0; }
+  @media (max-width:520px){ .dd-panel{ min-width:0; } }
+  .dd-panel button{
+    text-align:left; background:var(--panel2); color:#fff; border:2px solid var(--line);
+    padding:11px 12px; font-family:"Rajdhani",sans-serif; font-weight:700; letter-spacing:1px;
+    font-size:15px; cursor:pointer; text-transform:uppercase; min-height:46px;
+  }
+  .dd-panel button:active, .dd-panel button:hover{ background:var(--cyan); color:#000; border-color:#fff; }
+  .dd-panel .dd-note{ font-size:13px; font-weight:600; opacity:.85; padding:2px 4px; line-height:1.4; text-transform:none; letter-spacing:.3px; }
+  .home-float{
+    position:fixed; right:14px; z-index:115;
+    bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:var(--pink); color:#fff; border:3px solid #fff;
+    font-family:"Press Start 2P", monospace; font-size:12px; line-height:1.4;
+    padding:13px 14px; cursor:pointer; box-shadow:4px 4px 0 #000;
+    display:flex; align-items:center; gap:8px; text-transform:uppercase;
+  }
+  .home-float:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 #000; }
+  .home-float .arr{ font-family:"Rajdhani",sans-serif; font-size:20px; line-height:1; font-weight:800; }
+  @media (max-width:520px){ .home-float{ right:10px; padding:12px 12px; font-size:11px; } .dd{ flex:1 1 46%; } }
+  /* Yesterday / history collapsed by default */
+  .history-details{
+    margin-top:26px; border:3px solid var(--line); background:var(--panel); box-shadow:5px 5px 0 #000;
+  }
+  .history-summary{
+    cursor:pointer; list-style:none; padding:16px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between;
+  }
+  .history-summary::-webkit-details-marker{ display:none; }
+  .history-summary .hs-title{ font-family:"Press Start 2P", monospace; font-size:13px; line-height:1.6; }
+  .history-summary .hs-sub{ font-size:14px; font-weight:700; letter-spacing:1px; text-transform:uppercase; opacity:.9; }
+  .history-summary .hs-pill{ background:var(--yellow); color:#000; border:2px solid #fff; padding:5px 9px; font-weight:800; font-size:13px; letter-spacing:1px; }
+  .history-details .history-body{ border-top:3px solid var(--line); padding:0 12px 14px; }
+  .history-details .parlays{ margin-top:14px; }
+  /* Sport collapse toggles */
+  .collapse-btn{
+    margin-left:auto; background:#000; color:#fff; border:2px solid #fff; padding:8px 12px;
+    font-family:"Rajdhani",sans-serif; font-weight:800; letter-spacing:1.5px; font-size:13px; text-transform:uppercase; cursor:pointer; min-height:40px;
+  }
+  .sport.is-collapsed .arena, .sport.is-collapsed .games{ display:none; }
+  .today-banner{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+    background:#000; border:2px solid var(--lime); padding:10px 12px; margin-bottom:14px;
+    font-weight:700; letter-spacing:1px; font-size:15px; text-transform:uppercase;
+  }
+  .today-banner strong{ color:var(--lime); }
+
   .foot{ margin-top:34px; border-top:3px solid var(--line); padding-top:12px; font-size:14.5px; font-weight:600; }
   .legend{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .legend span{ border:2px solid var(--white); padding:4px 9px; font-size:13px; font-weight:700; letter-spacing:1px; background:#000; }
@@ -429,12 +496,51 @@
 <body>
 <div class="wrap">
 
-  <!-- MENU -->
-  <nav class="menu-bar" aria-label="Dashboard menu">
-    <span class="menu-label">MENU</span>
-    <button class="menu-btn" type="button" id="menu-picks">Today's Picks</button>
-    <button class="menu-btn" type="button" id="menu-parlays">Parlay Tracker</button>
-  </nav>
+  <!-- STICKY MENU + PINNED HOME -->
+  <div class="sticky-nav" id="top">
+    <nav class="menu-bar" aria-label="Dashboard menu">
+      <button class="home-btn-top" type="button" id="home-top-btn" aria-label="Home - back to top">⌂ HOME</button>
+      <span class="menu-label">TODAY</span>
+
+      <div class="dd">
+        <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-picks" id="menu-picks">Today's Picks ▾</button>
+        <div class="dd-panel" id="dd-picks" hidden role="menu" aria-label="Today's picks by sport">
+          <span class="dd-note">Monday, Dec 7 only. Yesterday is tucked away at the bottom.</span>
+          <button type="button" data-scroll="all-picks" role="menuitem">NBA — 7 Picks · 4 Games</button>
+          <button type="button" data-scroll="sport-nhl" role="menuitem">NHL — 5 Picks · 4 Games</button>
+          <button type="button" data-scroll="sport-ncaab" role="menuitem">College Basketball — 14 Picks</button>
+          <button type="button" data-scroll="parlay-tracker" role="menuitem">Today's Parlays</button>
+        </div>
+      </div>
+
+      <div class="dd">
+        <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-jump">Jump To ▾</button>
+        <div class="dd-panel" id="dd-jump" hidden role="menu" aria-label="Jump to pick status">
+          <button type="button" data-jump-menu="live" role="menuitem">Live Now</button>
+          <button type="button" data-jump-menu="winning" role="menuitem">Winning Now</button>
+          <button type="button" data-jump-menu="won" role="menuitem">Won</button>
+          <button type="button" data-jump-menu="lost" role="menuitem">Lost</button>
+          <button type="button" data-jump-menu="total" role="menuitem">All Today's Picks</button>
+        </div>
+      </div>
+
+      <div class="dd">
+        <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-more">More ▾</button>
+        <div class="dd-panel" id="dd-more" hidden role="menu" aria-label="More sections">
+          <button type="button" data-scroll="parlay-tracker" role="menuitem">Parlay Tracker</button>
+          <button type="button" data-scroll="records-box" role="menuitem">Season Records</button>
+          <button type="button" data-scroll="yesterday-results" role="menuitem">Yesterday — Dec 6 (Hidden)</button>
+        </div>
+      </div>
+
+      <button class="menu-btn primary" type="button" id="menu-parlays">Parlays</button>
+    </nav>
+  </div>
+
+  <div class="today-banner" role="status"><span><strong>Today only — Mon, Dec 7, 2026</strong> &nbsp;·&nbsp; 26 picks on the board</span><span>Yesterday hidden below ▾</span></div>
+
+  <!-- Floating pinned Home - always on screen -->
+  <button class="home-float" type="button" id="home-float-btn" aria-label="Home - back to top, always pinned here"><span class="arr" aria-hidden="true">↑</span> HOME</button>
 
   <!-- HUD -->
   <header class="hud">
@@ -460,11 +566,9 @@
       <span>WON / LOST = final</span>
     </div>
   </header>
-  <!-- RESULTS - DEC 6 -->
-  <section class="parlays" aria-label="Latest results">
-    <div class="parlays-head" style="border-color:var(--lime)"><h2>LAST NIGHT</h2><span class="count">SUN, DEC 6 - 42-24 (63.6%) - 67 LINES, 1 VOID</span></div>
-    <p class="pt-sub">Sunday, December 6, 2026 results. Yesterday we went 42-24 (63.6%), with 1 void.</p>
-    <div class="pt-stats" aria-label="Record summary">
+  <!-- TODAY'S SPORTS START HERE - yesterday is moved to a closed dropdown at the bottom so today is all you see first -->
+  <div id="records-box" aria-label="Season records summary" style="scroll-margin-top:110px">
+    <div class="pt-stats" aria-label="Record summary" style="margin-bottom:6px">
       <div class="pt-stat"><span class="num gold">777-357</span><span class="lbl">Season Record</span><span class="note">68.5% through Dec 6 finals.</span></div>
       <div class="pt-stat"><span class="num">493-221</span><span class="lbl">NBA Season</span><span class="note">69.0%. Dec 6: 14-6 (70.0%).</span></div>
       <div class="pt-stat"><span class="num">47-14</span><span class="lbl">NHL Season</span><span class="note">77.0%. Dec 6: 5-0 (100.0%).</span></div>
@@ -472,15 +576,12 @@
       <div class="pt-stat"><span class="num">15-6</span><span class="lbl">College Football Season</span><span class="note">71.4%. Dec 6: no picks.</span></div>
       <div class="pt-stat"><span class="num">9-8</span><span class="lbl">NFL Season</span><span class="note">52.9%. Dec 6: 4-2 (66.7%).</span></div>
     </div>
-    <div class="games">
-      <article class="game"><div class="game-top"><div class="matchup">WINS - 21</div><div class="gstatus final">FINAL</div></div><div class="picks"><div class="pick"><div class="pick-head"><div class="pick-label">Rockets ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Lakers ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Lakers at Thunder Under 230.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Kings at Nuggets Under 235.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Magic at Cavaliers Under 229.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Clippers at Timberwolves Under 223.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Lakers +3.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Jalen Brunson Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Donovan Mitchell Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Darius Acuff Jr. Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Anthony Davis Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Franz Wagner Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Nikola Jokic Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Alperen Sengun Over 14.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Oilers ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Senators at Canadiens Under 7.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Oilers at Blackhawks Under 7.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Jets at Ducks Under 7.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Predators at Blues Over 4.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Chargers at Buccaneers Under 47.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Panthers at Vikings Under 50.5</div><div class="badge won">WON</div></div></div></div></article><article class="game"><div class="game-top"><div class="matchup">WINS - 21</div><div class="gstatus final">FINAL</div></div><div class="picks"><div class="pick"><div class="pick-head"><div class="pick-label">Texans at Steelers Under 42.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Vikings -1</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Davidson ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Niagara ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">North Texas ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Texas A&amp;M ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Murray State ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Vanderbilt ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Maryland at Ohio State Under 160.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Le Moyne at Clemson Under 152.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Wake Forest at Massachusetts Under 151.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Longwood at James Madison Under 163.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Vanderbilt at California Under 157.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Eastern Kentucky at Auburn Under 158.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Davidson +4.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Saint Peter&#39;s +7.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Niagara +1.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Louisiana +10.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Louisiana Tech +8.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Tennessee +1.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Central Connecticut State +10.5</div><div class="badge won">WON</div></div></div></div></article><article class="game"><div class="game-top"><div class="matchup">LOSSES - 24</div><div class="gstatus final">FINAL</div></div><div class="picks"><div class="pick"><div class="pick-head"><div class="pick-label">Suns at Rockets Under 226.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Bucks at Jazz Under 236.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Wizards at Knicks Under 224.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Knicks -4.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Luka Doncic Over 29.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Jamal Murray Over 19.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Packers at Saints Under 49.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Bills ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Ohio State ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Indiana State ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Princeton ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Sacred Heart ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">James Madison ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">North Alabama at Charlotte Under 151.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Davidson at College of Charleston Under 154.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Siena at Quinnipiac Under 170.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Navy at Air Force Under 154.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Southeast Missouri State at Saint Louis Under 167.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Butler at North Carolina Under 162.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">North Dakota State at Washington State Under 154.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Kansas at Missouri Under 158.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">NC State at Tennessee Under 152.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Princeton +4.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Quinnipiac +9.5</div><div class="badge lost">LOST</div></div></div></div></article><article class="game"><div class="game-top"><div class="matchup">VOID - 1</div><div class="gstatus final">FINAL</div></div><div class="picks"><div class="pick"><div class="pick-head"><div class="pick-label">Jaden McDaniels Over 14.5 (DNP, illness)</div><div class="badge push">VOID</div></div></div></div></article>
-    </div>
-  </section>
+  </div>
 
-
-  <!-- NBA -->
+  <!-- NBA - TODAY -->
+  <section class="sport nba" id="all-picks" style="scroll-margin-top:110px">
   <section class="sport nba" id="all-picks">
-    <div class="sport-head"><h2>NBA</h2><span class="count">7 PICKS - 4 GAMES</span></div>
+    <div class="sport-head"><h2>NBA</h2><span class="count">7 PICKS - 4 GAMES</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide ▴</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Training Room - Pregame</span>
       <div class="floor"></div>
@@ -577,8 +678,8 @@
   </section>
 
   <!-- NHL -->
-  <section class="sport nhl" id="sport-nhl">
-    <div class="sport-head"><h2>NHL</h2><span class="count">5 PICKS - 4 GAMES</span></div>
+  <section class="sport nhl" id="sport-nhl" style="scroll-margin-top:110px">
+    <div class="sport-head"><h2>NHL</h2><span class="count">5 PICKS - 4 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-nhl" aria-expanded="true">Hide ▴</button></div>
     <div class="arena rink" aria-hidden="true">
       <span class="tag">Morning Skate - Pregame</span>
       <div class="floor"></div>
@@ -651,8 +752,8 @@
   </section>
 
   <!-- NCAAB -->
-  <section class="sport ncaab" id="sport-ncaab">
-    <div class="sport-head"><h2>COLLEGE BASKETBALL</h2><span class="count">14 PICKS - 10 GAMES</span></div>
+  <section class="sport ncaab" id="sport-ncaab" style="scroll-margin-top:110px">
+    <div class="sport-head"><h2>COLLEGE BASKETBALL</h2><span class="count">14 PICKS - 10 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-ncaab" aria-expanded="true">Hide ▴</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Drill Session - Pregame</span>
       <div class="floor"></div>
@@ -707,7 +808,7 @@
   </section>
 
   <!-- PARLAY TRACKER - DEC 7 LIVE -->
-  <section class="parlays" id="parlay-tracker" aria-label="Parlay tracker">
+  <section class="parlays" id="parlay-tracker" style="scroll-margin-top:110px" aria-label="Parlay tracker">
     <div class="parlays-head"><h2>PARLAY TRACKER</h2><span class="count">2 SLIPS - MON, DEC 7, 2026</span></div>
     <p class="pt-sub">Today's parlays for Monday, December 7, 2026: the Parlay of the Day plus the Alternate Totals Parlay, across the NBA, NHL, and college basketball. <strong>Legs grade live off the score feed</strong> as games go final, and the record updates on its own. No bet placed on any slip. Parlays do not count in the official record. Tap W or L on any leg to set a manual grade, tap the same button again to hand that leg back to live grading.</p>
     <div class="pt-stats" aria-label="Parlay tracker summary">
@@ -765,7 +866,20 @@
   </section>
 
 
-  <footer class="foot">
+  <!-- Yesterday hidden in a dropdown - not shown until you open it -->
+  <details class="history-details" id="yesterday-results" style="scroll-margin-top:110px">
+    <summary class="history-summary"><span class="hs-title">YESTERDAY — SUN, DEC 6</span><span class="hs-sub">42-24 (63.6%) · Hidden so today stays first</span><span class="hs-pill">TAP TO OPEN ▾</span></summary>
+    <div class="history-body">
+    <p class="pt-sub" style="margin-top:12px">Sunday, December 6, 2026 results. Yesterday we went 42-24 (63.6%), with 1 void. This whole block stays closed until you tap it — the board opens on today only.</p>
+    <div class="games">
+      <article class="game"><div class="game-top"><div class="matchup">WINS - 21</div><div class="gstatus final">FINAL</div></div><div class="picks"><div class="pick"><div class="pick-head"><div class="pick-label">Rockets ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Lakers ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Lakers at Thunder Under 230.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Kings at Nuggets Under 235.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Magic at Cavaliers Under 229.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Clippers at Timberwolves Under 223.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Lakers +3.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Jalen Brunson Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Donovan Mitchell Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Darius Acuff Jr. Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Anthony Davis Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Franz Wagner Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Nikola Jokic Over 19.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Alperen Sengun Over 14.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Oilers ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Senators at Canadiens Under 7.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Oilers at Blackhawks Under 7.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Jets at Ducks Under 7.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Predators at Blues Over 4.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Chargers at Buccaneers Under 47.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Panthers at Vikings Under 50.5</div><div class="badge won">WON</div></div></div></div></article><article class="game"><div class="game-top"><div class="matchup">WINS - 21</div><div class="gstatus final">FINAL</div></div><div class="picks"><div class="pick"><div class="pick-head"><div class="pick-label">Texans at Steelers Under 42.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Vikings -1</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Davidson ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Niagara ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">North Texas ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Texas A&amp;M ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Murray State ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Vanderbilt ML</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Maryland at Ohio State Under 160.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Le Moyne at Clemson Under 152.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Wake Forest at Massachusetts Under 151.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Longwood at James Madison Under 163.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Vanderbilt at California Under 157.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Eastern Kentucky at Auburn Under 158.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Davidson +4.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Saint Peter&#39;s +7.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Niagara +1.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Louisiana +10.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Louisiana Tech +8.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Tennessee +1.5</div><div class="badge won">WON</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Central Connecticut State +10.5</div><div class="badge won">WON</div></div></div></div></article><article class="game"><div class="game-top"><div class="matchup">LOSSES - 24</div><div class="gstatus final">FINAL</div></div><div class="picks"><div class="pick"><div class="pick-head"><div class="pick-label">Suns at Rockets Under 226.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Bucks at Jazz Under 236.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Wizards at Knicks Under 224.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Knicks -4.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Luka Doncic Over 29.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Jamal Murray Over 19.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Packers at Saints Under 49.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Bills ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Ohio State ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Indiana State ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Princeton ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Sacred Heart ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">James Madison ML</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">North Alabama at Charlotte Under 151.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Davidson at College of Charleston Under 154.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Siena at Quinnipiac Under 170.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Navy at Air Force Under 154.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Southeast Missouri State at Saint Louis Under 167.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Butler at North Carolina Under 162.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">North Dakota State at Washington State Under 154.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Kansas at Missouri Under 158.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">NC State at Tennessee Under 152.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Princeton +4.5</div><div class="badge lost">LOST</div></div></div><div class="pick"><div class="pick-head"><div class="pick-label">Quinnipiac +9.5</div><div class="badge lost">LOST</div></div></div></div></article><article class="game"><div class="game-top"><div class="matchup">VOID - 1</div><div class="gstatus final">FINAL</div></div><div class="picks"><div class="pick"><div class="pick-head"><div class="pick-label">Jaden McDaniels Over 14.5 (DNP, illness)</div><div class="badge push">VOID</div></div></div></div></article>
+    </div>
+    </div>
+  </details>
+
+
+
+    <footer class="foot">
     Lines are the exact picks for Monday, December 7, 2026, with scores from the ESPN scoreboard feed. While a game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, cards show the tip time. After the final, picks show WON or LOST right away. Player points for props come from the ESPN game box score. If the feed cannot be reached, the cards keep showing start times until it connects.
   </footer>
 </div>
@@ -1885,11 +1999,9 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
   var note = document.getElementById("jump-note");
   function setNote(msg){ if(note) note.textContent = msg; }
 
-  /* ----- Menu ----- */
-  var menuPicks = document.getElementById("menu-picks");
-  if(menuPicks) menuPicks.addEventListener("click", function(){
-    flashAndScroll(document.getElementById("all-picks"));
-  });
+  /* ----- Menu (menu-picks is now a dropdown toggle, handled in the nav script below) ----- */
+  window.__flashAndScroll = flashAndScroll;
+  window.__jumpToKind = null; /* set below after jump() is defined */
   var menuParlays = document.getElementById("menu-parlays");
   if(menuParlays) menuParlays.addEventListener("click", function(){
     flashAndScroll(document.getElementById("parlay-tracker"));
@@ -1926,10 +2038,86 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
       if(emptyMsg) setNote(emptyMsg);
     }
   }
+  window.__jumpToKind = jump;
   var btns = document.querySelectorAll("[data-jump]");
   for(var i = 0; i < btns.length; i++){
     btns[i].addEventListener("click", function(){ jump(this.getAttribute("data-jump")); });
   }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  function goHome(){
+    window.scrollTo({ top:0, behavior:"smooth" });
+    var topEl = document.getElementById("top");
+    if(topEl){ topEl.scrollIntoView({ behavior:"smooth", block:"start" }); }
+  }
+  var ht = document.getElementById("home-top-btn");
+  if(ht) ht.addEventListener("click", goHome);
+  var hf = document.getElementById("home-float-btn");
+  if(hf) hf.addEventListener("click", goHome);
+
+  /* Dropdowns */
+  var ddBtns = document.querySelectorAll(".dd-btn");
+  function closeAll(exceptId){
+    ddBtns.forEach(function(b){
+      var pid = b.getAttribute("data-dd");
+      var panel = document.getElementById(pid);
+      if(panel && pid !== exceptId){ panel.hidden = true; b.setAttribute("aria-expanded","false"); }
+    });
+  }
+  ddBtns.forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var pid = btn.getAttribute("data-dd");
+      var panel = document.getElementById(pid);
+      if(!panel) return;
+      var willOpen = panel.hidden;
+      closeAll(pid);
+      panel.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  });
+  document.addEventListener("click", function(e){
+    if(!e.target.closest || !e.target.closest(".dd")) closeAll(null);
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeAll(null); });
+
+  /* Dropdown panel actions */
+  function scrollToId(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    /* If target is inside the closed yesterday dropdown, open it first */
+    var det = document.getElementById("yesterday-results");
+    if(det && det.contains(el) || id === "yesterday-results"){ if(det) det.open = true; }
+    closeAll(null);
+    setTimeout(function(){
+      el.scrollIntoView({ behavior:"smooth", block:"start" });
+      if(window.__flashAndScroll) window.__flashAndScroll(el);
+    }, 30);
+  }
+  document.querySelectorAll("[data-scroll]").forEach(function(b){
+    b.addEventListener("click", function(){ scrollToId(b.getAttribute("data-scroll")); });
+  });
+  document.querySelectorAll("[data-jump-menu]").forEach(function(b){
+    b.addEventListener("click", function(){
+      closeAll(null);
+      if(window.__jumpToKind) window.__jumpToKind(b.getAttribute("data-jump-menu"));
+    });
+  });
+
+  /* Sport collapse toggles (extra dropdown-style show/hide) */
+  document.querySelectorAll("[data-collapse]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sec = document.getElementById(btn.getAttribute("data-collapse"));
+      if(!sec) return;
+      var collapsed = sec.classList.toggle("is-collapsed");
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.textContent = collapsed ? "Show ▾" : "Hide ▴";
+    });
+  });
 })();
 </script>
 </body>
