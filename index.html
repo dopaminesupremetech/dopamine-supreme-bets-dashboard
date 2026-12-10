@@ -483,11 +483,69 @@
     background:#000; border:2px solid var(--lime); padding:10px 12px; margin-bottom:14px;
     font-weight:700; letter-spacing:1px; font-size:15px; text-transform:uppercase;
   }
-  .today-banner strong{ color:var(--lime); }
+  .today-banner strong{ color:var(--white); }
 
   .foot{ margin-top:34px; border-top:3px solid var(--line); padding-top:12px; font-size:14.5px; font-weight:600; }
   .legend{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .legend span{ border:2px solid var(--white); padding:4px 9px; font-size:13px; font-weight:700; letter-spacing:1px; background:#000; }
+
+
+  /* ---------- Status dropdown sections (one open at a time) ---------- */
+  .dd-section{ margin-top:22px; border:3px solid var(--line); background:var(--panel); box-shadow:5px 5px 0 #000; }
+  .dd-section.is-open{ border-color:var(--cyan); }
+  .ddsec-head{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap; width:100%;
+    background:#000; color:#fff; border:0; border-bottom:3px solid var(--line);
+    padding:14px; cursor:pointer; text-align:left; min-height:56px;
+    font-family:"Rajdhani",sans-serif;
+  }
+  .dd-section.is-open .ddsec-head{ border-bottom-color:var(--cyan); }
+  .ddsec-title{ font-family:"Press Start 2P", monospace; font-size:clamp(14px,3.6vw,22px); line-height:1.5; text-shadow:2px 2px 0 rgba(0,0,0,.6); color:#fff; }
+  .ddsec-head .count{ background:var(--panel2); border:2px solid #fff; padding:4px 10px; font-weight:700; letter-spacing:2px; font-size:14px; color:#fff; }
+  .ddsec-arrow{ margin-left:auto; font-size:20px; font-weight:800; color:#fff; }
+  .ddsec-body{ display:none; padding:14px 12px 16px; }
+  .dd-section.is-open .ddsec-body{ display:block; }
+  .empty-note{ background:#000; border:2px dashed var(--line); padding:16px; font-weight:700; font-size:17px; letter-spacing:.5px; margin:4px 0; color:#fff; }
+
+  /* ---------- Max-combo parlay cards ---------- */
+  .mc-grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:820px){ .mc-grid{ grid-template-columns:1fr 1fr; } }
+  .mc-card{ background:#000; border:3px solid var(--yellow); box-shadow:5px 5px 0 #000; padding:12px; }
+  .mc-head{ display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .mc-title{ font-family:"Press Start 2P", monospace; font-size:13px; color:#fff; }
+  .mc-odds{ font-family:"Press Start 2P", monospace; font-size:15px; color:var(--yellow); }
+  .mc-legs{ list-style:none; margin:10px 0; padding:0; display:grid; gap:6px; }
+  .mc-legs li{ display:flex; justify-content:space-between; gap:10px; background:var(--panel2); border:2px solid var(--line); padding:8px 10px; font-weight:700; font-size:16px; color:#fff; }
+  .mc-price{ white-space:nowrap; font-weight:800; color:#fff; }
+  .mc-link{ display:block; text-align:center; background:var(--pink); color:#fff; border:2px solid #fff; padding:10px; font-weight:800; letter-spacing:2px; text-decoration:none; text-transform:uppercase; box-shadow:3px 3px 0 #000; margin-top:4px; }
+  .mc-copy{ display:block; width:100%; margin-top:8px; background:var(--panel2); color:#fff; border:2px solid #fff; padding:9px; font-weight:800; letter-spacing:2px; cursor:pointer; text-transform:uppercase; font-family:"Rajdhani",sans-serif; font-size:15px; }
+
+  /* ---------- Winners Party celebration area ---------- */
+  .party{ position:relative; overflow:hidden; margin-top:18px; border:3px solid var(--yellow); background:linear-gradient(180deg,#2a0a2e,#0e1430 70%); box-shadow:0 0 0 3px #000, 0 0 26px rgba(255,214,10,.35); }
+  .party-inner{ position:relative; z-index:3; padding:16px 14px 18px; }
+  .party-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .party-head h2{ font-family:"Press Start 2P", monospace; font-size:clamp(15px,4vw,24px); margin:0; line-height:1.5; text-shadow:3px 3px 0 var(--pink); color:#fff; }
+  .party-count{ background:#000; border:2px solid var(--yellow); color:#fff; padding:4px 10px; font-weight:800; letter-spacing:2px; font-size:14px; }
+  .party-sub{ font-weight:700; font-size:16px; margin:8px 0 0; color:#fff; }
+  .party-stage{ display:flex; justify-content:space-around; align-items:flex-end; gap:6px; padding:14px 4px 0; min-height:120px; }
+  .party-stage svg{ overflow:visible; }
+  .confetti{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+  .confetti span{ position:absolute; top:-16px; width:9px; height:14px; opacity:.95; animation:confetti-fall linear infinite; }
+  @keyframes confetti-fall{ 0%{ transform:translateY(-16px) rotate(0deg); } 100%{ transform:translateY(480px) rotate(720deg); } }
+  .anim-dance{ animation:dance .7s ease-in-out infinite alternate; transform-origin:50% 90%; }
+  .anim-dance2{ animation:dance .55s ease-in-out infinite alternate-reverse; transform-origin:50% 90%; }
+  @keyframes dance{ from{ transform:rotate(-7deg) translateY(0); } to{ transform:rotate(7deg) translateY(-10px); } }
+  .anim-pop{ animation:pop 2.2s ease-in-out infinite; transform-origin:50% 100%; }
+  @keyframes pop{ 0%,55%{ transform:translateY(0) rotate(0); } 65%{ transform:translateY(-8px) rotate(-4deg); } 75%,100%{ transform:translateY(0) rotate(0); } }
+  .anim-cork{ animation:cork 2.2s ease-in-out infinite; }
+  @keyframes cork{ 0%,55%{ transform:translate(0,0); opacity:1; } 70%{ transform:translate(14px,-26px) rotate(24deg); opacity:1; } 85%,100%{ transform:translate(22px,-40px) rotate(40deg); opacity:0; } }
+  .bubble{ animation:bubble-up 1.8s ease-in infinite; opacity:0; }
+  @keyframes bubble-up{ 0%{ transform:translateY(0); opacity:0; } 25%{ opacity:1; } 100%{ transform:translateY(-34px); opacity:0; } }
+  .party-wins{ display:grid; gap:8px; margin-top:12px; }
+  .win-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#000; border:2px solid var(--yellow); padding:9px 11px; font-weight:700; color:#fff; }
+  .win-row .win-game{ letter-spacing:.5px; }
+  .win-row .win-line{ opacity:.95; }
+  .win-row .badge{ margin-left:auto; }
 
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
@@ -504,12 +562,14 @@
       <span class="menu-label">TODAY</span>
 
       <div class="dd">
-        <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-picks" id="menu-picks">Today's Picks ▾</button>
-        <div class="dd-panel" id="dd-picks" hidden role="menu" aria-label="Today's picks by sport">
-          <span class="dd-note">Wednesday, Dec 9 only. Today only on this board.</span>
-          <button type="button" data-scroll="all-picks" role="menuitem">NHL - 2 Picks - 2 Games</button>
-          <button type="button" data-scroll="sport-ncaab" role="menuitem">College Basketball - 40 Picks</button>
-          <button type="button" data-scroll="parlay-tracker" role="menuitem">Today's Parlays</button>
+        <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-picks" id="menu-picks">Sections ▾</button>
+        <div class="dd-panel" id="dd-picks" hidden role="menu" aria-label="Today's sections">
+          <span class="dd-note">Thursday, Dec 10 only. Today only on this board.</span>
+          <button type="button" data-scroll="sec-upcoming" role="menuitem">Upcoming - 30 Games</button>
+          <button type="button" data-scroll="sec-playing" role="menuitem">Playing - Live Games</button>
+          <button type="button" data-scroll="sec-wins" role="menuitem">Wins</button>
+          <button type="button" data-scroll="sec-lost" role="menuitem">Lost</button>
+          <button type="button" data-scroll="sec-parlays" role="menuitem">Parlays - 14 Slips</button>
         </div>
       </div>
 
@@ -517,17 +577,17 @@
         <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-jump">Jump To ▾</button>
         <div class="dd-panel" id="dd-jump" hidden role="menu" aria-label="Jump to pick status">
           <button type="button" data-jump-menu="live" role="menuitem">Live Now</button>
-          <button type="button" data-jump-menu="winning" role="menuitem">Winning Now</button>
           <button type="button" data-jump-menu="won" role="menuitem">Won</button>
           <button type="button" data-jump-menu="lost" role="menuitem">Lost</button>
-          <button type="button" data-jump-menu="total" role="menuitem">All Today's Picks</button>
+          <button type="button" data-jump-menu="total" role="menuitem">All Today's Games</button>
         </div>
       </div>
 
       <div class="dd">
         <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-more">More ▾</button>
         <div class="dd-panel" id="dd-more" hidden role="menu" aria-label="More sections">
-          <button type="button" data-scroll="parlay-tracker" role="menuitem">Parlay Tracker</button>
+          <button type="button" data-scroll="sec-parlays" role="menuitem">Parlays</button>
+          <button type="button" data-scroll="celebration" role="menuitem">Winners Party</button>
           <button type="button" data-scroll="records-box" role="menuitem">Season Records</button>
         </div>
       </div>
@@ -536,7 +596,7 @@
     </nav>
   </div>
 
-  <div class="today-banner" role="status"><span><strong>Today only - Wed, Dec 9, 2026</strong> &nbsp;·&nbsp; 42 picks on the board</span><span>Today only</span></div>
+  <div class="today-banner" role="status"><span><strong>Today only - Thu, Dec 10, 2026</strong> &nbsp;·&nbsp; 30 games - 55 picks on the board</span><span>Today only</span></div>
 
   <!-- Floating pinned Home - always on screen -->
   <button class="home-float" type="button" id="home-float-btn" aria-label="Home - back to top, always pinned here"><span class="arr" aria-hidden="true">↑</span> HOME</button>
@@ -544,11 +604,11 @@
   <!-- HUD -->
   <header class="hud">
     <h1>PICKS ARENA</h1>
-    <div class="date-line">Wednesday, December 9, 2026 - Today Only</div>
+    <div class="date-line">Thursday, December 10, 2026 - Today Only</div>
     <div class="hud-stats">
-      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">42</span><span class="lbl">Total Picks</span></button>
+      <button class="stat" type="button" id="stat-btn-games" data-jump="games" aria-label="Jump to today's games"><span class="num" id="st-games">30</span><span class="lbl">Games</span></button>
+      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">55</span><span class="lbl">Total Picks</span></button>
       <button class="stat" type="button" id="stat-btn-live" data-jump="live" aria-label="Jump to live games"><span class="num" id="st-live">0</span><span class="lbl">Live Now</span></button>
-      <button class="stat" type="button" id="stat-btn-winning" data-jump="winning" aria-label="Jump to winning picks"><span class="num" id="st-winning">0</span><span class="lbl">Winning Now</span></button>
       <button class="stat" type="button" id="stat-btn-won" data-jump="won" aria-label="Jump to won picks"><span class="num" id="st-won">0</span><span class="lbl">Won</span></button>
       <button class="stat" type="button" id="stat-btn-lost" data-jump="lost" aria-label="Jump to lost picks"><span class="num" id="st-lost">0</span><span class="lbl">Lost</span></button>
     </div>
@@ -565,214 +625,287 @@
       <span>WON / LOST = final</span>
     </div>
   </header>
+
+  <!-- WINNERS PARTY - celebration area for the lines that win -->
+  <section class="party" id="celebration" aria-label="Winners party" style="scroll-margin-top:110px">
+    <div class="confetti" aria-hidden="true"><span style="left:1%; background:#22d3ee; animation-duration:4s; animation-delay:0.0s;"></span><span style="left:38%; background:#ff2e88; animation-duration:5s; animation-delay:0.7s;"></span><span style="left:75%; background:#ffd60a; animation-duration:6s; animation-delay:1.4s;"></span><span style="left:15%; background:#39ff6a; animation-duration:7s; animation-delay:2.1s;"></span><span style="left:52%; background:#ff8c1a; animation-duration:8s; animation-delay:2.8s;"></span><span style="left:89%; background:#ffffff; animation-duration:9s; animation-delay:3.5s;"></span><span style="left:29%; background:#22d3ee; animation-duration:4s; animation-delay:4.2s;"></span><span style="left:66%; background:#ff2e88; animation-duration:5s; animation-delay:4.9s;"></span><span style="left:6%; background:#ffd60a; animation-duration:6s; animation-delay:0.0s;"></span><span style="left:43%; background:#39ff6a; animation-duration:7s; animation-delay:0.7s;"></span><span style="left:80%; background:#ff8c1a; animation-duration:8s; animation-delay:1.4s;"></span><span style="left:20%; background:#ffffff; animation-duration:9s; animation-delay:2.1s;"></span><span style="left:57%; background:#22d3ee; animation-duration:4s; animation-delay:2.8s;"></span><span style="left:94%; background:#ff2e88; animation-duration:5s; animation-delay:3.5s;"></span><span style="left:34%; background:#ffd60a; animation-duration:6s; animation-delay:4.2s;"></span><span style="left:71%; background:#39ff6a; animation-duration:7s; animation-delay:4.9s;"></span><span style="left:11%; background:#ff8c1a; animation-duration:8s; animation-delay:0.0s;"></span><span style="left:48%; background:#ffffff; animation-duration:9s; animation-delay:0.7s;"></span><span style="left:85%; background:#22d3ee; animation-duration:4s; animation-delay:1.4s;"></span><span style="left:25%; background:#ff2e88; animation-duration:5s; animation-delay:2.1s;"></span><span style="left:62%; background:#ffd60a; animation-duration:6s; animation-delay:2.8s;"></span><span style="left:2%; background:#39ff6a; animation-duration:7s; animation-delay:3.5s;"></span><span style="left:39%; background:#ff8c1a; animation-duration:8s; animation-delay:4.2s;"></span><span style="left:76%; background:#ffffff; animation-duration:9s; animation-delay:4.9s;"></span></div>
+    <div class="party-inner">
+      <div class="party-head"><h2>WINNERS PARTY</h2><span class="party-count" id="party-count">0 WINS SO FAR</span></div>
+      <p class="party-sub">Every line that wins pops champagne right here. Popping bottles, dancing, partying after the win.</p>
+      <div class="party-stage" aria-hidden="true">
+        <svg class="anim-pop" width="62" height="118" viewBox="0 0 70 130" aria-hidden="true">
+  <g class="anim-cork"><rect x="29" y="4" width="12" height="12" rx="2" fill="#d9a066" stroke="#fff" stroke-width="1.5"/></g>
+  <circle class="bubble" cx="35" cy="2" r="3" fill="#fff" style="animation-delay:.2s"/>
+  <circle class="bubble" cx="27" cy="6" r="2.4" fill="#aee7ff" style="animation-delay:.9s"/>
+  <circle class="bubble" cx="44" cy="4" r="2" fill="#ffd60a" style="animation-delay:1.4s"/>
+  <rect x="28" y="14" width="14" height="12" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
+  <rect x="28" y="24" width="14" height="22" fill="#0d5c2e" stroke="#fff" stroke-width="1.5"/>
+  <path d="M28 46 Q14 54 14 72 L14 118 Q14 126 22 126 L48 126 Q56 126 56 118 L56 72 Q56 54 42 46 Z" fill="#0d5c2e" stroke="#fff" stroke-width="2"/>
+  <rect x="20" y="76" width="30" height="26" rx="2" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
+  <text x="35" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#000" font-family="Rajdhani, sans-serif">POP!</text>
+</svg>
+        <svg class="anim-dance" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
+  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
+  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
+  <rect x="31" y="30" width="18" height="34" rx="7" fill="#ff2e88" stroke="#fff" stroke-width="2"/>
+  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
+  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
+</svg>
+        <svg class="anim-dance2" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
+  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
+  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
+  <rect x="31" y="30" width="18" height="34" rx="7" fill="#22d3ee" stroke="#fff" stroke-width="2"/>
+  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
+  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
+</svg>
+        <svg class="anim-dance" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
+  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
+  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
+  <rect x="31" y="30" width="18" height="34" rx="7" fill="#ffd60a" stroke="#fff" stroke-width="2"/>
+  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
+  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
+</svg>
+        <svg class="anim-pop" width="62" height="118" viewBox="0 0 70 130" aria-hidden="true">
+  <g class="anim-cork"><rect x="29" y="4" width="12" height="12" rx="2" fill="#d9a066" stroke="#fff" stroke-width="1.5"/></g>
+  <circle class="bubble" cx="35" cy="2" r="3" fill="#fff" style="animation-delay:.2s"/>
+  <circle class="bubble" cx="27" cy="6" r="2.4" fill="#aee7ff" style="animation-delay:.9s"/>
+  <circle class="bubble" cx="44" cy="4" r="2" fill="#ffd60a" style="animation-delay:1.4s"/>
+  <rect x="28" y="14" width="14" height="12" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
+  <rect x="28" y="24" width="14" height="22" fill="#0d5c2e" stroke="#fff" stroke-width="1.5"/>
+  <path d="M28 46 Q14 54 14 72 L14 118 Q14 126 22 126 L48 126 Q56 126 56 118 L56 72 Q56 54 42 46 Z" fill="#0d5c2e" stroke="#fff" stroke-width="2"/>
+  <rect x="20" y="76" width="30" height="26" rx="2" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
+  <text x="35" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#000" font-family="Rajdhani, sans-serif">POP!</text>
+</svg>
+      </div>
+      <div id="party-wins" class="party-wins">
+        <p class="empty-note">No wins yet. The party starts after tipoff.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- TODAY'S SPORTS START HERE - today only, no past days on this board -->
   <div id="records-box" aria-label="Season records summary" style="scroll-margin-top:110px">
     <div class="pt-stats" aria-label="Record summary" style="margin-bottom:6px">
-      <div class="pt-stat"><span class="num gold">832-382</span><span class="lbl">Season Record</span><span class="note">68.5% through Dec 8 finals.</span></div>
+      <div class="pt-stat"><span class="num gold">863-393</span><span class="lbl">Season Record</span><span class="note">68.7% through Dec 9 finals.</span></div>
       <div class="pt-stat"><span class="num">500-225</span><span class="lbl">NBA Season</span><span class="note">69.0% through Dec 8 finals.</span></div>
-      <div class="pt-stat"><span class="num">58-18</span><span class="lbl">NHL Season</span><span class="note">76.3% through Dec 8 finals.</span></div>
-      <div class="pt-stat"><span class="num">250-125</span><span class="lbl">College Basketball Season</span><span class="note">66.7% through Dec 8 finals.</span></div>
+      <div class="pt-stat"><span class="num">59-19</span><span class="lbl">NHL Season</span><span class="note">75.6% through Dec 9 finals.</span></div>
+      <div class="pt-stat"><span class="num">280-135</span><span class="lbl">College Basketball Season</span><span class="note">67.5% through Dec 9 finals.</span></div>
       <div class="pt-stat"><span class="num">15-6</span><span class="lbl">College Football Season</span><span class="note">71.4% through Dec 8 finals.</span></div>
       <div class="pt-stat"><span class="num">9-8</span><span class="lbl">NFL Season</span><span class="note">52.9% through Dec 8 finals.</span></div>
     </div>
   </div>
 
 
-  <!-- NHL -->
-  <section class="sport nhl" id="all-picks" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>NHL</h2><span class="count">2 PICKS - 2 GAMES</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide ▴</button></div>
-    <div class="arena rink" aria-hidden="true">
-      <span class="tag">Morning Skate - Pregame</span>
-      <div class="floor"></div>
-      <div class="crew">
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Macklin Celebrini wearing Sharks jersey number 71">
-            <g class="anim-skate">
-              <ellipse cx="44" cy="16" rx="9" ry="10" fill="#e8b88a"/>
-              <path d="M33 12 Q44 0 55 12 L55 8 Q44 -2 33 8Z" fill="#006d75" stroke="#fff" stroke-width="1"/>
-              <circle cx="41" cy="16" r="1.2" fill="#000"/><circle cx="48" cy="16" r="1.2" fill="#000"/>
-              <rect x="28" y="28" width="34" height="36" rx="5" fill="#006d75" stroke="#fff" stroke-width="1.5"/>
-              <text x="45" y="53" font-size="18" class="jersey-num">71</text>
-              <rect x="66" y="28" width="16" height="20" rx="3" fill="#006d75" stroke="#fff" stroke-width="1"/><text x="74" y="43" font-size="10" class="jersey-num">71</text>
-              <rect x="31" y="64" width="28" height="18" fill="#111"/><rect x="32" y="82" width="7" height="20" fill="#111" transform="rotate(12 35 82)"/><rect x="50" y="82" width="7" height="20" fill="#111" transform="rotate(-12 53 82)"/>
-              <rect x="54" y="34" width="26" height="4" fill="#8a5a2b" transform="rotate(24 54 34)"/>
-            </g>
-          </svg>
-          <span class="name">Macklin Celebrini</span><span class="jnum">Sharks #71</span><span class="act">Skating</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Mathew Barzal wearing Islanders jersey number 13">
-            <g class="anim-skate2">
-              <ellipse cx="48" cy="16" rx="9" ry="10" fill="#d9a06a"/>
-              <path d="M37 12 Q48 0 59 12 L59 8 Q48 -2 37 8Z" fill="#00539b" stroke="#f47d30" stroke-width="1.2"/>
-              <circle cx="45" cy="16" r="1.2" fill="#000"/><circle cx="52" cy="16" r="1.2" fill="#000"/>
-              <rect x="31" y="28" width="34" height="36" rx="5" fill="#00539b" stroke="#f47d30" stroke-width="1.5"/>
-              <text x="48" y="53" font-size="18" class="jersey-num">13</text>
-              <rect x="69" y="28" width="16" height="20" rx="3" fill="#00539b" stroke="#fff" stroke-width="1"/><text x="77" y="43" font-size="10" class="jersey-num">13</text>
-              <rect x="34" y="64" width="28" height="18" fill="#fff"/><rect x="35" y="82" width="7" height="20" fill="#111" transform="rotate(-10 38 82)"/><rect x="53" y="82" width="7" height="20" fill="#111" transform="rotate(10 56 82)"/>
-              <rect x="18" y="34" width="26" height="4" fill="#8a5a2b" transform="rotate(-24 44 34)"/>
-            </g>
-            <circle class="anim-puck" cx="14" cy="88" r="4.5" fill="#111" stroke="#fff" stroke-width="1.5"/>
-          </svg>
-          <span class="name">Mathew Barzal</span><span class="jnum">Islanders #13</span><span class="act">Shooting Pucks</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Connor Bedard wearing Blackhawks jersey number 98">
-            <g class="anim-skate" style="animation-delay:.6s">
-              <ellipse cx="44" cy="16" rx="9" ry="10" fill="#f0c297"/>
-              <path d="M33 12 Q44 0 55 12 L55 8 Q44 -2 33 8Z" fill="#ce1141" stroke="#fff" stroke-width="1"/>
-              <circle cx="41" cy="16" r="1.2" fill="#000"/><circle cx="48" cy="16" r="1.2" fill="#000"/>
-              <rect x="28" y="28" width="34" height="36" rx="5" fill="#ce1141" stroke="#fff" stroke-width="1.5"/>
-              <text x="45" y="53" font-size="18" class="jersey-num">98</text>
-              <rect x="66" y="28" width="16" height="20" rx="3" fill="#ce1141" stroke="#fff" stroke-width="1"/><text x="74" y="43" font-size="10" class="jersey-num">98</text>
-              <rect x="31" y="64" width="28" height="18" fill="#111"/><rect x="32" y="82" width="7" height="20" fill="#111" transform="rotate(12 35 82)"/><rect x="50" y="82" width="7" height="20" fill="#111" transform="rotate(-12 53 82)"/>
-              <rect x="54" y="34" width="26" height="4" fill="#8a5a2b" transform="rotate(24 54 34)"/>
-            </g>
-          </svg>
-          <span class="name">Connor Bedard</span><span class="jnum">Blackhawks #98</span><span class="act">Breakout Drill</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Tage Thompson wearing Sabres jersey number 72">
-            <g class="anim-skate2" style="animation-delay:.4s">
-              <ellipse cx="48" cy="16" rx="9" ry="10" fill="#e8b88a"/>
-              <path d="M37 12 Q48 0 59 12 L59 8 Q48 -2 37 8Z" fill="#00205b" stroke="#ffd60a" stroke-width="1.2"/>
-              <circle cx="45" cy="16" r="1.2" fill="#000"/><circle cx="52" cy="16" r="1.2" fill="#000"/>
-              <rect x="30" y="28" width="36" height="36" rx="5" fill="#00205b" stroke="#ffd60a" stroke-width="1.5"/>
-              <text x="48" y="53" font-size="18" class="jersey-num">72</text>
-              <rect x="70" y="28" width="16" height="20" rx="3" fill="#00205b" stroke="#fff" stroke-width="1"/><text x="78" y="43" font-size="10" class="jersey-num">72</text>
-              <rect x="33" y="64" width="30" height="18" fill="#111"/><rect x="34" y="82" width="7" height="20" fill="#111" transform="rotate(-12 37 82)"/><rect x="54" y="82" width="7" height="20" fill="#111" transform="rotate(12 57 82)"/>
-              <rect x="18" y="34" width="26" height="4" fill="#8a5a2b" transform="rotate(-24 44 34)"/>
-            </g>
-            <circle class="anim-puck" cx="14" cy="88" r="4.5" fill="#111" stroke="#fff" stroke-width="1.5" style="animation-delay:.5s"/>
-          </svg>
-          <span class="name">Tage Thompson</span><span class="jnum">Sabres #72</span><span class="act">Shooting Pucks</span>
-        </div>
+  <!-- STATUS SECTIONS - today only, each its own drop-down, one open at a time -->
+  <section class="dd-section is-open" id="sec-upcoming" style="scroll-margin-top:110px">
+    <button class="ddsec-head" type="button" data-ddsec="sec-upcoming" aria-expanded="true">
+      <span class="ddsec-title">UPCOMING</span>
+      <span class="count" id="count-upcoming">30 GAMES</span>
+      <span class="ddsec-arrow" aria-hidden="true">▴</span>
+    </button>
+    <div class="ddsec-body">
+      <div class="games" id="games-upcoming"></div>
+    </div>
+  </section>
+
+  <section class="dd-section" id="sec-playing" style="scroll-margin-top:110px">
+    <button class="ddsec-head" type="button" data-ddsec="sec-playing" aria-expanded="false">
+      <span class="ddsec-title">PLAYING</span>
+      <span class="count" id="count-playing">0 LIVE</span>
+      <span class="ddsec-arrow" aria-hidden="true">▾</span>
+    </button>
+    <div class="ddsec-body">
+      <p class="empty-note" id="empty-playing">No games playing yet. First tip 6:00 PM CT.</p>
+      <div class="games" id="games-playing"></div>
+    </div>
+  </section>
+
+  <section class="dd-section" id="sec-wins" style="scroll-margin-top:110px">
+    <button class="ddsec-head" type="button" data-ddsec="sec-wins" aria-expanded="false">
+      <span class="ddsec-title">WINS</span>
+      <span class="count" id="count-wins">0 WINS</span>
+      <span class="ddsec-arrow" aria-hidden="true">▾</span>
+    </button>
+    <div class="ddsec-body">
+      <p class="empty-note" id="empty-wins">No wins yet, check back after tipoff.</p>
+      <div class="games" id="games-wins"></div>
+    </div>
+  </section>
+
+  <section class="dd-section" id="sec-lost" style="scroll-margin-top:110px">
+    <button class="ddsec-head" type="button" data-ddsec="sec-lost" aria-expanded="false">
+      <span class="ddsec-title">LOST</span>
+      <span class="count" id="count-lost">0 LOST</span>
+      <span class="ddsec-arrow" aria-hidden="true">▾</span>
+    </button>
+    <div class="ddsec-body">
+      <p class="empty-note" id="empty-lost">No losses yet. Nothing lost so far.</p>
+      <div class="games" id="games-lost"></div>
+    </div>
+  </section>
+
+  <section class="dd-section" id="sec-parlays" style="scroll-margin-top:110px">
+    <button class="ddsec-head" type="button" data-ddsec="sec-parlays" aria-expanded="false">
+      <span class="ddsec-title">PARLAYS</span>
+      <span class="count" id="count-parlays">14 SLIPS</span>
+      <span class="ddsec-arrow" aria-hidden="true">▾</span>
+    </button>
+    <div class="ddsec-body">
+      <p class="pt-sub">Today only - Thursday, December 10, 2026: the 14 max-combo parlays, 3 legs each, +150 to +300, all DraftKings. No bet placed on any slip. Parlays do not count in the official record.</p>
+      <button class="mc-copy" id="mc-copy-all" type="button" style="margin-bottom:12px;">COPY ALL 14 PARLAYS</button>
+      <div class="mc-grid">
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 1</span><span class="mc-odds">+169</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Trail Blazers at Mavericks Under 232.5</span><span class="mc-price">-203</span></li>
+            <li><span class="mc-leg-label">Blackhawks at Jets Under 7.5</span><span class="mc-price">-335</span></li>
+            <li><span class="mc-leg-label">Merrimack +1.5</span><span class="mc-price">-258</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/5089679e-74c4-4bcb-8a97-6f5c33c51178?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 2</span><span class="mc-odds">+195</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Lamar at Portland Under 168.5</span><span class="mc-price">-215</span></li>
+            <li><span class="mc-leg-label">Nicholls State at Rice Under 153.5</span><span class="mc-price">-200</span></li>
+            <li><span class="mc-leg-label">Delaware +8.5</span><span class="mc-price">-292</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/ac8f4b34-c2fb-401f-849e-c84f8bd9e7e6?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 3</span><span class="mc-odds">+199</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Loyola (IL) at Howard Under 151.5</span><span class="mc-price">-215</span></li>
+            <li><span class="mc-leg-label">Nicholls State at Rice Under 153.5</span><span class="mc-price">-200</span></li>
+            <li><span class="mc-leg-label">Iowa State +4.5</span><span class="mc-price">-277</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/2e2ddfd9-f3f5-455d-bbe9-472008d18946?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 4</span><span class="mc-odds">+181</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Tyrese Maxey Over 19.5 Points</span><span class="mc-price">-220</span></li>
+            <li><span class="mc-leg-label">Brandon Miller Over 14.5 Points</span><span class="mc-price">-305</span></li>
+            <li><span class="mc-leg-label">Pacers +1.5</span><span class="mc-price">-219</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/3d5d1700-8af4-4d4f-b9d4-a82df67785dd?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 5</span><span class="mc-odds">+185</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Jamal Murray Over 19.5 Points</span><span class="mc-price">-229</span></li>
+            <li><span class="mc-leg-label">Trail Blazers +7.5</span><span class="mc-price">-250</span></li>
+            <li><span class="mc-leg-label">LeBron James Over 14.5 Points</span><span class="mc-price">-241</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/6bcbf606-641a-458d-a97b-bb860fbdf97e?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 6</span><span class="mc-odds">+161</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Nikola Jokic Over 19.5 Points</span><span class="mc-price">-345</span></li>
+            <li><span class="mc-leg-label">Pacers +1.5</span><span class="mc-price">-232</span></li>
+            <li><span class="mc-leg-label">LeBron James Over 14.5 Points</span><span class="mc-price">-241</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/4b71700c-0fee-4a18-977f-55dc83ab200f?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 7</span><span class="mc-odds">+152</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Deni Avdija Over 19.5 Points</span><span class="mc-price">-390</span></li>
+            <li><span class="mc-leg-label">Iowa State +4.5</span><span class="mc-price">-277</span></li>
+            <li><span class="mc-leg-label">Ducks at Canadiens Under 7.5</span><span class="mc-price">-210</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/fdf27e5f-77d5-44c2-9d6e-2424b0d9bbae?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 8</span><span class="mc-odds">+167</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Cooper Flagg Over 19.5 Points</span><span class="mc-price">-368</span></li>
+            <li><span class="mc-leg-label">Merrimack +1.5</span><span class="mc-price">-264</span></li>
+            <li><span class="mc-leg-label">Capitals ML</span><span class="mc-price">-192</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/35a2b9b5-f205-46fa-9698-2e9fe87fb733?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 9</span><span class="mc-odds">+176</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Alperen Sengun Over 14.5 Points</span><span class="mc-price">-468</span></li>
+            <li><span class="mc-leg-label">Delaware +8.5</span><span class="mc-price">-299</span></li>
+            <li><span class="mc-leg-label">Wild ML</span><span class="mc-price">-142</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/e39095ac-7b60-441f-b72f-ed33000df348?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 10</span><span class="mc-odds">+272</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Canadiens ML</span><span class="mc-price">-162</span></li>
+            <li><span class="mc-leg-label">Wild ML</span><span class="mc-price">-142</span></li>
+            <li><span class="mc-leg-label">Predators ML</span><span class="mc-price">-285</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/b4bf4d99-84d9-45e9-87da-22d963681b34?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 11</span><span class="mc-odds">+183</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Blackhawks at Jets Under 7.5</span><span class="mc-price">-340</span></li>
+            <li><span class="mc-leg-label">Trail Blazers at Mavericks Under 232.5</span><span class="mc-price">-203</span></li>
+            <li><span class="mc-leg-label">Lamar at Portland Under 168.5</span><span class="mc-price">-215</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/9ce81e6e-9985-434f-84cb-0402f2388837?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 12</span><span class="mc-odds">+249</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">William &amp; Mary at Delaware Under 160.5</span><span class="mc-price">-180</span></li>
+            <li><span class="mc-leg-label">Ducks at Canadiens Under 7.5</span><span class="mc-price">-210</span></li>
+            <li><span class="mc-leg-label">Capitals ML</span><span class="mc-price">-192</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/0479cfb3-0344-4f0e-94dc-ecf94928f663?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 13</span><span class="mc-odds">+202</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Predators at Canucks Under 7.5</span><span class="mc-price">-260</span></li>
+            <li><span class="mc-leg-label">William &amp; Mary at Delaware Under 160.5</span><span class="mc-price">-180</span></li>
+            <li><span class="mc-leg-label">Trail Blazers +7.5</span><span class="mc-price">-250</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/71a8efd5-f6ce-48a9-ad4d-b5b699c9b841?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
+        <article class="mc-card">
+          <div class="mc-head"><span class="mc-title">PARLAY 14</span><span class="mc-odds">+166</span></div>
+          <ul class="mc-legs">
+            <li><span class="mc-leg-label">Predators at Canucks Under 7.5</span><span class="mc-price">-260</span></li>
+            <li><span class="mc-leg-label">Tyrese Maxey Over 19.5 Points</span><span class="mc-price">-226</span></li>
+            <li><span class="mc-leg-label">Brandon Miller Over 14.5 Points</span><span class="mc-price">-303</span></li>
+          </ul>
+          <a class="mc-link" href="https://app.outlier.bet/picks/cd984697-8d19-42f8-b029-0142ac2966f5?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
+          <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
+        </article>
       </div>
     </div>
-    <div class="games" id="games-nhl"></div>
   </section>
-
-  <!-- NCAAB -->
-  <section class="sport ncaab" id="sport-ncaab" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>COLLEGE BASKETBALL</h2><span class="count">40 PICKS - 30 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-ncaab" aria-expanded="true">Hide ▴</button></div>
-    <div class="arena" aria-hidden="true">
-      <span class="tag">Drill Session - Pregame</span>
-      <div class="floor"></div>
-      <div class="crew">
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Huskies player in full navy uniform running drills">
-            <g class="anim-run">
-              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#6b3a17"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
-              <rect x="30" y="30" width="36" height="35" rx="5" fill="#0a1931" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="11" class="jersey-num">HUSKIES</text>
-              <rect x="33" y="65" width="30" height="13" fill="#0a1931"/><rect x="34" y="78" width="8" height="22" fill="#6b3a17" transform="rotate(14 38 78)"/><rect x="54" y="78" width="8" height="22" fill="#6b3a17" transform="rotate(-18 58 78)"/>
-              <rect x="31" y="100" width="13" height="5" fill="#fff"/><rect x="52" y="100" width="13" height="5" fill="#fff"/>
-            </g>
-          </svg>
-          <span class="name">Huskies</span><span class="act">Suicide Drills</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Fighting Illini player in orange uniform passing">
-            <ellipse cx="34" cy="16" rx="9" ry="10" fill="#e8b88a"/><path d="M25 11 Q27 3 35 3 Q43 4 42 12 Q38 7 33 7 Q28 7 25 11Z" fill="#3a2410"/>
-            <rect x="18" y="28" width="32" height="34" rx="5" fill="#ff552e" stroke="#fff" stroke-width="1.5"/><text x="34" y="49" font-size="9" class="jersey-num">ILLINI</text>
-            <rect x="21" y="62" width="26" height="12" fill="#13294b"/><rect x="23" y="74" width="7" height="22" fill="#e8b88a"/><rect x="38" y="74" width="7" height="22" fill="#e8b88a"/>
-            <ellipse cx="64" cy="16" rx="9" ry="10" fill="#8a4a1f"/><path d="M55 11 Q57 2 65 3 Q72 4 72 12 Q68 7 63 7 Q58 7 55 11Z" fill="#0a0a0a"/>
-            <rect x="50" y="28" width="32" height="34" rx="5" fill="#13294b" stroke="#fff" stroke-width="1.5"/><text x="66" y="49" font-size="9" class="jersey-num">ILLINI</text>
-            <circle class="anim-pass" cx="48" cy="38" r="7" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/>
-          </svg>
-          <span class="name">Fighting Illini</span><span class="act">Passing Drills</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Wildcats player in purple uniform shooting free throws">
-            <rect x="68" y="4" width="24" height="4" fill="#ddd"/><rect x="88" y="4" width="3" height="16" fill="#ddd"/>
-            <ellipse cx="34" cy="15" rx="9" ry="11" fill="#5c2e12"/><path d="M25 10 Q27 1 35 2 Q43 3 43 11 Q38 6 33 6 Q28 6 25 10Z" fill="#0a0a0a"/>
-            <rect x="20" y="27" width="30" height="38" rx="4" fill="#401f68" stroke="#fff" stroke-width="1.5"/><text x="35" y="50" font-size="8" class="jersey-num">WILDCATS</text>
-            <rect x="23" y="65" width="24" height="12" fill="#401f68"/><rect x="25" y="77" width="7" height="26" fill="#5c2e12"/><rect x="38" y="77" width="7" height="26" fill="#5c2e12"/>
-            <g class="anim-arm"><rect x="46" y="31" width="17" height="5" fill="#5c2e12"/></g>
-            <circle class="anim-shoot-ball" cx="66" cy="26" r="6.5" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2" style="animation-delay:.7s"/>
-          </svg>
-          <span class="name">Wildcats</span><span class="act">Free Throws</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Pirates player in blue uniform with headband">
-            <g class="anim-bob">
-              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#c68642"/><rect x="37" y="6" width="22" height="6" rx="3" fill="#fff"/>
-              <rect x="30" y="30" width="36" height="35" rx="5" fill="#004488" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="10" class="jersey-num">PIRATES</text>
-              <rect x="33" y="65" width="30" height="13" fill="#fff"/><rect x="35" y="78" width="8" height="23" fill="#c68642"/><rect x="53" y="78" width="8" height="23" fill="#c68642"/>
-              <rect x="32" y="99" width="13" height="5" fill="#fff"/><rect x="51" y="99" width="13" height="5" fill="#004488"/>
-            </g>
-          </svg>
-          <span class="name">Pirates</span><span class="act">Headband - Ready</span>
-        </div>
-      </div>
-    </div>
-    <div class="games" id="games-ncaab"></div>
-  </section>
-
-  <!-- PARLAY TRACKER - DEC 9 -->
-  <section class="parlays" id="parlay-tracker" style="scroll-margin-top:110px" aria-label="Parlay tracker">
-    <div class="parlays-head"><h2>PARLAY TRACKER</h2><span class="count">4 SLIPS - WED, DEC 9, 2026</span><button class="collapse-btn" type="button" data-collapse="parlay-tracker" aria-expanded="true">Hide ▴</button></div>
-    <p class="pt-sub">Today only - Wednesday, December 9, 2026: three Alternate Totals slips plus the Parlay of the Day slot. Two slips are being rebuilt after the morning scan, so their buttons stay off until the new slips land. <strong>Legs grade live off the score feed</strong> as games go final. No bet placed on any slip. Parlays do not count in the official record. Tap W or L on any leg to set a manual grade, tap the same button again to hand that leg back to live grading.</p>
-    <div class="pt-stats" aria-label="Parlay tracker summary">
-      <div class="pt-stat"><span class="num" id="pt-stat-parlays">0-0</span><span class="lbl">Parlays</span><span class="note" id="pt-stat-parlays-note">No slips graded yet.</span></div>
-      <div class="pt-stat"><span class="num gold" id="pt-stat-legs">0-0</span><span class="lbl">Legs</span><span class="note" id="pt-stat-legs-note">No legs graded yet.</span></div>
-      <div class="pt-stat"><span class="num gold" id="pt-stat-pct">0.0%</span><span class="lbl">Leg Win Rate</span><span class="note">Share of graded legs that hit.</span></div>
-      <div class="pt-stat"><span class="num" id="pt-stat-close">0</span><span class="lbl">One Leg Away</span><span class="note">Lost slips that missed by one leg.</span></div>
-    </div>
-    <div class="pt-toolbar">
-      <button class="pt-btn primary grow" id="pt-copy-all" type="button">Copy All Parlays</button>
-      <button class="pt-btn" id="pt-toggle-add" type="button" aria-expanded="false" aria-controls="pt-add-panel">+ Add Parlay</button>
-    </div>
-    <div class="pt-filters" role="group" aria-label="Filter parlays">
-      <button class="pt-chip is-active" type="button" data-pt-filter="all">All Slips</button>
-      <button class="pt-chip" type="button" data-pt-filter="live">Live</button>
-      <button class="pt-chip" type="button" data-pt-filter="won">Won</button>
-      <button class="pt-chip" type="button" data-pt-filter="lost">Lost</button>
-    </div>
-    <section class="pt-add" id="pt-add-panel" hidden aria-label="Add a parlay">
-      <h3>ADD A PARLAY</h3>
-      <p class="hint">One leg per line. Add the backtest after a pipe if you have it, like this: Trail Blazers at Suns Over 227.5 | 71. Leave the number off and the leg still posts, it just shows no Backtest line.</p>
-      <form id="pt-add-form">
-        <div class="pt-field-row">
-          <div class="pt-field">
-            <label for="pt-f-title">Parlay Name</label>
-            <input id="pt-f-title" type="text" placeholder="NBA Totals" required maxlength="60" />
-          </div>
-          <div class="pt-field">
-            <label for="pt-f-odds">Odds</label>
-            <input id="pt-f-odds" type="text" placeholder="+450" required maxlength="10" />
-          </div>
-        </div>
-        <div class="pt-field-row">
-          <div class="pt-field">
-            <label for="pt-f-date">Date Label</label>
-            <input id="pt-f-date" type="text" placeholder="Wed, Dec 9, 2026" maxlength="30" />
-          </div>
-          <div class="pt-field">
-            <label for="pt-f-sport">Sport Tag</label>
-            <input id="pt-f-sport" type="text" placeholder="NBA" maxlength="20" />
-          </div>
-        </div>
-        <div class="pt-field">
-          <label for="pt-f-legs">Legs, One Per Line</label>
-          <textarea id="pt-f-legs" placeholder="76ers -8.5 | 68&#10;Trail Blazers at Suns Over 227.5 | 71&#10;Celtics ML" required></textarea>
-        </div>
-        <div class="pt-form-actions">
-          <button class="pt-btn primary" type="submit">Add To Tracker</button>
-          <button class="pt-btn" type="button" id="pt-cancel-add">Cancel</button>
-        </div>
-      </form>
-    </section>
-    <div class="pt-cards" id="pt-cards"></div>
-    <div class="pt-empty" id="pt-empty" hidden>No slips in this view. Switch the filter or add a new parlay to get it on the board.</div>
-  </section>
-
-
-
-
-
 
     <footer class="foot">
-    Lines are the exact picks for Wednesday, December 9, 2026, with scores from the ESPN scoreboard feed. While a game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, cards show the tip time. After the final, picks show WON or LOST right away. If the feed cannot be reached, the cards keep showing start times until it connects.
+    Lines are the exact picks for Thursday, December 10, 2026, with scores from the ESPN scoreboard feed. While a game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, cards show the tip time. After the final, picks show WON or LOST right away. If the feed cannot be reached, the cards keep showing start times until it connects.
   </footer>
 </div>
 
@@ -783,672 +916,727 @@ var pollTimer = null;
 
 var GAMES = [
  {
-  "id": "nhl-d9-det-njd",
-  "sport": "nhl",
+  "away": "Knicks",
+  "awayAbbr": "NYK",
   "eventId": "",
-  "away": "Red Wings",
-  "home": "Devils",
+  "home": "Hornets",
+  "homeAbbr": "CHA",
+  "id": "nba-d10-nyk-cha",
+  "picks": [
+   {
+    "label": "Knicks at Hornets Under 214.5",
+    "line": 214.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "Karl-Anthony Towns Over 14.5",
+    "line": 14.5,
+    "player": "Karl-Anthony Towns",
+    "side": "over",
+    "type": "prop"
+   },
+   {
+    "label": "Brandon Miller Over 14.5",
+    "line": 14.5,
+    "player": "Brandon Miller",
+    "side": "over",
+    "type": "prop"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "6:00 PM"
+ },
+ {
+  "away": "Bulls",
+  "awayAbbr": "CHI",
+  "eventId": "",
+  "home": "Magic",
+  "homeAbbr": "ORL",
+  "id": "nba-d10-chi-orl",
+  "picks": [
+   {
+    "label": "Bulls at Magic Under 227.5",
+    "line": 227.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "Franz Wagner Over 19.5",
+    "line": 19.5,
+    "player": "Franz Wagner",
+    "side": "over",
+    "type": "prop"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "6:00 PM"
+ },
+ {
+  "away": "Pacers",
+  "awayAbbr": "IND",
+  "eventId": "",
+  "home": "Wizards",
+  "homeAbbr": "WAS",
+  "id": "nba-d10-ind-was",
+  "picks": [
+   {
+    "label": "Pacers at Wizards Under 238.5",
+    "line": 238.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "Pacers +1.5",
+    "line": 1.5,
+    "team": "away",
+    "type": "spread"
+   },
+   {
+    "label": "Pacers ML",
+    "team": "away",
+    "type": "ml"
+   },
+   {
+    "label": "Anthony Davis Over 19.5",
+    "line": 19.5,
+    "player": "Anthony Davis",
+    "side": "over",
+    "type": "prop"
+   },
+   {
+    "label": "Tyrese Haliburton Over 14.5",
+    "line": 14.5,
+    "player": "Tyrese Haliburton",
+    "side": "over",
+    "type": "prop"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "6:00 PM"
+ },
+ {
+  "away": "Pistons",
   "awayAbbr": "DET",
-  "homeAbbr": "NJD",
-  "tip": "TBD",
-  "rink": true,
+  "eventId": "",
+  "home": "76ers",
+  "homeAbbr": "PHI",
+  "id": "nba-d10-det-phi",
   "picks": [
    {
-    "label": "Red Wings at Devils Over 4.5",
-    "type": "total",
+    "label": "Tyrese Maxey Over 19.5",
+    "line": 19.5,
+    "player": "Tyrese Maxey",
     "side": "over",
-    "line": 4.5
+    "type": "prop"
+   },
+   {
+    "label": "LeBron James Over 14.5",
+    "line": 14.5,
+    "player": "LeBron James",
+    "side": "over",
+    "type": "prop"
    }
-  ]
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "6:00 PM"
  },
  {
-  "id": "nhl-d9-tor-dal",
-  "sport": "nhl",
+  "away": "Pelicans",
+  "awayAbbr": "NOP",
   "eventId": "",
-  "away": "Maple Leafs",
-  "home": "Stars",
+  "home": "Nets",
+  "homeAbbr": "BKN",
+  "id": "nba-d10-nop-bkn",
+  "picks": [
+   {
+    "label": "Pelicans at Nets Under 237.5",
+    "line": 237.5,
+    "side": "under",
+    "type": "total"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "6:30 PM"
+ },
+ {
+  "away": "Cavaliers",
+  "awayAbbr": "CLE",
+  "eventId": "",
+  "home": "Heat",
+  "homeAbbr": "MIA",
+  "id": "nba-d10-cle-mia",
+  "picks": [
+   {
+    "label": "Cavaliers at Heat Under 241.5",
+    "line": 241.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "Heat ML",
+    "team": "home",
+    "type": "ml"
+   },
+   {
+    "label": "Donovan Mitchell Over 19.5",
+    "line": 19.5,
+    "player": "Donovan Mitchell",
+    "side": "over",
+    "type": "prop"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "6:30 PM"
+ },
+ {
+  "away": "Raptors",
   "awayAbbr": "TOR",
-  "homeAbbr": "DAL",
-  "tip": "TBD",
-  "rink": true,
+  "eventId": "",
+  "home": "Bucks",
+  "homeAbbr": "MIL",
+  "id": "nba-d10-tor-mil",
   "picks": [
    {
-    "label": "Maple Leafs at Stars Over 4.5",
-    "type": "total",
+    "label": "Tyler Herro Over 14.5",
+    "line": 14.5,
+    "player": "Tyler Herro",
     "side": "over",
-    "line": 4.5
+    "type": "prop"
    }
-  ]
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "7:00 PM"
  },
  {
-  "id": "ncaab-d9-wsu-web",
-  "sport": "ncaab",
+  "away": "Trail Blazers",
+  "awayAbbr": "POR",
   "eventId": "",
-  "away": "Washington State",
-  "home": "Weber State",
-  "awayAbbr": "WSU",
-  "homeAbbr": "WEB",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Mavericks",
+  "homeAbbr": "DAL",
+  "id": "nba-d10-por-dal",
   "picks": [
    {
-    "label": "Washington State at Weber State Under 165.5",
-    "type": "total",
+    "label": "Trail Blazers at Mavericks Under 232.5",
+    "line": 232.5,
     "side": "under",
-    "line": 165.5
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-shsu-den",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Sam Houston",
-  "home": "Denver",
-  "awayAbbr": "SHSU",
-  "homeAbbr": "DEN",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Sam Houston at Denver Under 154.5",
-    "type": "total",
-    "side": "under",
-    "line": 154.5
+    "type": "total"
    },
    {
-    "label": "Sam Houston ML",
-    "type": "ml",
-    "team": "away"
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-mich-rutg",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Michigan",
-  "home": "Rutgers",
-  "awayAbbr": "MICH",
-  "homeAbbr": "RUTG",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Michigan at Rutgers Under 168.5",
-    "type": "total",
-    "side": "under",
-    "line": 168.5
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-rid-gtwn",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Rider",
-  "home": "Georgetown",
-  "awayAbbr": "RID",
-  "homeAbbr": "GTWN",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Rider at Georgetown Under 153.5",
-    "type": "total",
-    "side": "under",
-    "line": 153.5
+    "label": "Trail Blazers +7.5",
+    "line": 7.5,
+    "team": "away",
+    "type": "spread"
    },
    {
-    "label": "Georgetown ML",
-    "type": "ml",
-    "team": "home"
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-cit-gt",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "The Citadel",
-  "home": "Georgia Tech",
-  "awayAbbr": "CIT",
-  "homeAbbr": "GT",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "The Citadel at Georgia Tech Under 160.5",
-    "type": "total",
-    "side": "under",
-    "line": 160.5
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-sbu-sie",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "St. Bonaventure",
-  "home": "Siena",
-  "awayAbbr": "SBU",
-  "homeAbbr": "SIE",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "St. Bonaventure at Siena Under 166.5",
-    "type": "total",
-    "side": "under",
-    "line": 166.5
+    "label": "Deni Avdija Over 19.5",
+    "line": 19.5,
+    "player": "Deni Avdija",
+    "side": "over",
+    "type": "prop"
    },
    {
-    "label": "St. Bonaventure +3.5",
-    "type": "spread",
-    "team": "away",
-    "line": 3.5
+    "label": "Cooper Flagg Over 19.5",
+    "line": 19.5,
+    "player": "Cooper Flagg",
+    "side": "over",
+    "type": "prop"
    }
-  ]
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "7:00 PM"
  },
  {
-  "id": "ncaab-d9-pfw-xav",
-  "sport": "ncaab",
+  "away": "Nuggets",
+  "awayAbbr": "DEN",
   "eventId": "",
-  "away": "Purdue Fort Wayne",
-  "home": "Xavier",
-  "awayAbbr": "PFW",
-  "homeAbbr": "XAV",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Warriors",
+  "homeAbbr": "GSW",
+  "id": "nba-d10-den-gsw",
   "picks": [
    {
-    "label": "Purdue Fort Wayne at Xavier Under 160.5",
-    "type": "total",
+    "label": "Nuggets at Warriors Under 237.5",
+    "line": 237.5,
     "side": "under",
-    "line": 160.5
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-semo-siu",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Southeast Missouri State",
-  "home": "Southern Illinois",
-  "awayAbbr": "SEMO",
-  "homeAbbr": "SIU",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Southeast Missouri State at Southern Illinois Under 162.5",
-    "type": "total",
-    "side": "under",
-    "line": 162.5
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-usu-byu",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Utah State",
-  "home": "Brigham Young",
-  "awayAbbr": "USU",
-  "homeAbbr": "BYU",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Utah State at Brigham Young Under 170.5",
-    "type": "total",
-    "side": "under",
-    "line": 170.5
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-uapb-mur",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Arkansas-Pine Bluff",
-  "home": "Murray State",
-  "awayAbbr": "UAPB",
-  "homeAbbr": "MUR",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Arkansas-Pine Bluff at Murray State Under 167.5",
-    "type": "total",
-    "side": "under",
-    "line": 167.5
+    "type": "total"
    },
    {
-    "label": "Murray State ML",
-    "type": "ml",
-    "team": "home"
+    "label": "Nikola Jokic Over 19.5",
+    "line": 19.5,
+    "player": "Nikola Jokic",
+    "side": "over",
+    "type": "prop"
+   },
+   {
+    "label": "Steph Curry Over 19.5",
+    "line": 19.5,
+    "player": "Steph Curry",
+    "side": "over",
+    "type": "prop"
+   },
+   {
+    "label": "Jamal Murray Over 19.5",
+    "line": 19.5,
+    "player": "Jamal Murray",
+    "side": "over",
+    "type": "prop"
    }
-  ]
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "9:00 PM"
  },
  {
-  "id": "ncaab-d9-csun-fres",
-  "sport": "ncaab",
+  "away": "Timberwolves",
+  "awayAbbr": "MIN",
   "eventId": "",
-  "away": "Cal State Northridge",
-  "home": "Fresno State",
-  "awayAbbr": "CSUN",
-  "homeAbbr": "FRES",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Kings",
+  "homeAbbr": "SAC",
+  "id": "nba-d10-min-sac",
   "picks": [
    {
-    "label": "Cal State Northridge at Fresno State Under 170.5",
-    "type": "total",
+    "label": "Timberwolves at Kings Under 222.5",
+    "line": 222.5,
     "side": "under",
-    "line": 170.5
-   },
-   {
-    "label": "Cal State Northridge +8.5",
-    "type": "spread",
-    "team": "away",
-    "line": 8.5
+    "type": "total"
    }
-  ]
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "9:00 PM"
  },
  {
-  "id": "ncaab-d9-uml-shu",
-  "sport": "ncaab",
+  "away": "Rockets",
+  "awayAbbr": "HOU",
   "eventId": "",
-  "away": "UMass Lowell",
-  "home": "Sacred Heart",
-  "awayAbbr": "UML",
-  "homeAbbr": "SHU",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Clippers",
+  "homeAbbr": "LAC",
+  "id": "nba-d10-hou-lac",
   "picks": [
    {
-    "label": "UMass Lowell at Sacred Heart Under 155.5",
-    "type": "total",
+    "label": "Rockets ML",
+    "team": "away",
+    "type": "ml"
+   },
+   {
+    "label": "Alperen Sengun Over 14.5",
+    "line": 14.5,
+    "player": "Alperen Sengun",
+    "side": "over",
+    "type": "prop"
+   },
+   {
+    "label": "Darius Garland Over 14.5",
+    "line": 14.5,
+    "player": "Darius Garland",
+    "side": "over",
+    "type": "prop"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "9:30 PM"
+ },
+ {
+  "away": "Ducks",
+  "awayAbbr": "ANA",
+  "eventId": "",
+  "home": "Canadiens",
+  "homeAbbr": "MTL",
+  "id": "nhl-d10-ana-mtl",
+  "picks": [
+   {
+    "label": "Ducks at Canadiens Under 7.5",
+    "line": 7.5,
     "side": "under",
-    "line": 155.5
+    "type": "total"
    },
    {
-    "label": "UMass Lowell +3.5",
-    "type": "spread",
-    "team": "away",
-    "line": 3.5
+    "label": "Canadiens ML",
+    "team": "home",
+    "type": "ml"
    }
-  ]
+  ],
+  "rink": true,
+  "sport": "nhl",
+  "tip": "6:00 PM"
  },
  {
-  "id": "ncaab-d9-pvam-pepp",
-  "sport": "ncaab",
+  "away": "Blackhawks",
+  "awayAbbr": "CHI",
   "eventId": "",
-  "away": "Prairie View A&M",
-  "home": "Pepperdine",
-  "awayAbbr": "PVAM",
-  "homeAbbr": "PEPP",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Jets",
+  "homeAbbr": "WPG",
+  "id": "nhl-d10-chi-wpg",
   "picks": [
    {
-    "label": "Prairie View A&M at Pepperdine Under 151.5",
-    "type": "total",
+    "label": "Blackhawks at Jets Under 7.5",
+    "line": 7.5,
     "side": "under",
-    "line": 151.5
-   },
-   {
-    "label": "Pepperdine ML",
-    "type": "ml",
-    "team": "home"
+    "type": "total"
    }
-  ]
+  ],
+  "rink": true,
+  "sport": "nhl",
+  "tip": "6:00 PM"
  },
  {
-  "id": "ncaab-d9-que-bay",
-  "sport": "ncaab",
+  "away": "Golden Knights",
+  "awayAbbr": "VGK",
   "eventId": "",
-  "away": "Queens (NC)",
-  "home": "Baylor",
-  "awayAbbr": "QUE",
-  "homeAbbr": "BAY",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Senators",
+  "homeAbbr": "OTT",
+  "id": "nhl-d10-vgk-ott",
   "picks": [
    {
-    "label": "Queens (NC) at Baylor Under 170.5",
-    "type": "total",
+    "label": "Golden Knights at Senators Over 4.5",
+    "line": 4.5,
+    "side": "over",
+    "type": "total"
+   }
+  ],
+  "rink": true,
+  "sport": "nhl",
+  "tip": "6:00 PM"
+ },
+ {
+  "away": "Bruins",
+  "awayAbbr": "BOS",
+  "eventId": "",
+  "home": "Lightning",
+  "homeAbbr": "TBL",
+  "id": "nhl-d10-bos-tbl",
+  "picks": [
+   {
+    "label": "Bruins at Lightning Over 4.5",
+    "line": 4.5,
+    "side": "over",
+    "type": "total"
+   }
+  ],
+  "rink": true,
+  "sport": "nhl",
+  "tip": "6:00 PM"
+ },
+ {
+  "away": "Flames",
+  "awayAbbr": "CGY",
+  "eventId": "",
+  "home": "Islanders",
+  "homeAbbr": "NYI",
+  "id": "nhl-d10-cgy-nyi",
+  "picks": [
+   {
+    "label": "Flames at Islanders Under 7.5",
+    "line": 7.5,
     "side": "under",
-    "line": 170.5
+    "type": "total"
    }
-  ]
+  ],
+  "rink": true,
+  "sport": "nhl",
+  "tip": "6:00 PM"
  },
  {
-  "id": "ncaab-d9-uta-sfa",
-  "sport": "ncaab",
+  "away": "Wild",
+  "awayAbbr": "MIN",
   "eventId": "",
-  "away": "UT Arlington",
-  "home": "Stephen F. Austin",
-  "awayAbbr": "UTA",
-  "homeAbbr": "SFA",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Blue Jackets",
+  "homeAbbr": "CBJ",
+  "id": "nhl-d10-min-cbj",
   "picks": [
    {
-    "label": "UT Arlington at Stephen F. Austin Under 155.5",
-    "type": "total",
+    "label": "Wild at Blue Jackets Over 4.5",
+    "line": 4.5,
+    "side": "over",
+    "type": "total"
+   },
+   {
+    "label": "Wild ML",
+    "team": "away",
+    "type": "ml"
+   }
+  ],
+  "rink": true,
+  "sport": "nhl",
+  "tip": "6:00 PM"
+ },
+ {
+  "away": "Predators",
+  "awayAbbr": "NSH",
+  "eventId": "",
+  "home": "Canucks",
+  "homeAbbr": "VAN",
+  "id": "nhl-d10-nsh-van",
+  "picks": [
+   {
+    "label": "Predators at Canucks Under 7.5",
+    "line": 7.5,
     "side": "under",
-    "line": 155.5
-   }
-  ]
- },
- {
-  "id": "ncaab-d9-kc",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Kansas City",
-  "home": "Kansas City",
-  "awayAbbr": "KC",
-  "homeAbbr": "KC",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Kansas City ML",
-    "type": "ml",
-    "team": "away"
-   }
-  ],
-  "solo": true
- },
- {
-  "id": "ncaab-d9-kenn",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Kennesaw State",
-  "home": "Kennesaw State",
-  "awayAbbr": "KENN",
-  "homeAbbr": "KENN",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Kennesaw State ML",
-    "type": "ml",
-    "team": "away"
+    "type": "total"
    },
    {
-    "label": "Kennesaw State +4.5",
-    "type": "spread",
+    "label": "Predators ML",
     "team": "away",
-    "line": 4.5
+    "type": "ml"
    }
   ],
-  "solo": true
+  "rink": true,
+  "sport": "nhl",
+  "tip": "8:00 PM"
  },
  {
-  "id": "ncaab-d9-ecu",
-  "sport": "ncaab",
+  "away": "Capitals",
+  "awayAbbr": "WSH",
   "eventId": "",
-  "away": "East Carolina",
-  "home": "East Carolina",
-  "awayAbbr": "ECU",
-  "homeAbbr": "ECU",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Kraken",
+  "homeAbbr": "SEA",
+  "id": "nhl-d10-wsh-sea",
   "picks": [
    {
-    "label": "East Carolina ML",
-    "type": "ml",
-    "team": "away"
+    "label": "Capitals ML",
+    "team": "away",
+    "type": "ml"
    }
   ],
-  "solo": true
+  "rink": true,
+  "sport": "nhl",
+  "tip": "8:30 PM"
  },
  {
-  "id": "ncaab-d9-kent",
-  "sport": "ncaab",
+  "away": "Lamar",
+  "awayAbbr": "LAM",
   "eventId": "",
-  "away": "Kent State",
-  "home": "Kent State",
-  "awayAbbr": "KENT",
-  "homeAbbr": "KENT",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Portland",
+  "homeAbbr": "PORT",
+  "id": "ncaab-d10-lam-port",
   "picks": [
    {
-    "label": "Kent State ML",
-    "type": "ml",
-    "team": "away"
+    "label": "Lamar at Portland Under 168.5",
+    "line": 168.5,
+    "side": "under",
+    "type": "total"
    },
    {
-    "label": "Kent State +1.5",
-    "type": "spread",
+    "label": "Lamar ML",
     "team": "away",
-    "line": 1.5
+    "type": "ml"
    }
   ],
-  "solo": true
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
  },
  {
-  "id": "ncaab-d9-utm",
-  "sport": "ncaab",
+  "away": "Long Beach State",
+  "awayAbbr": "LBSU",
   "eventId": "",
-  "away": "Tennessee-Martin",
-  "home": "Tennessee-Martin",
-  "awayAbbr": "UTM",
-  "homeAbbr": "UTM",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Illinois State",
+  "homeAbbr": "ILST",
+  "id": "ncaab-d10-lbsu-ilst",
   "picks": [
    {
-    "label": "Tennessee-Martin ML",
-    "type": "ml",
-    "team": "away"
+    "label": "Illinois State ML",
+    "team": "home",
+    "type": "ml"
    }
   ],
-  "solo": true
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
  },
  {
-  "id": "ncaab-d9-dav",
-  "sport": "ncaab",
+  "away": "Vermont",
+  "awayAbbr": "UVM",
   "eventId": "",
-  "away": "Davidson",
-  "home": "Davidson",
-  "awayAbbr": "DAV",
-  "homeAbbr": "DAV",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Merrimack",
+  "homeAbbr": "MER",
+  "id": "ncaab-d10-ver-mer",
   "picks": [
    {
-    "label": "Davidson ML",
-    "type": "ml",
-    "team": "away"
-   }
-  ],
-  "solo": true
- },
- {
-  "id": "ncaab-d9-msu",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Michigan State",
-  "home": "Michigan State",
-  "awayAbbr": "MSU",
-  "homeAbbr": "MSU",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Michigan State ML",
-    "type": "ml",
-    "team": "away"
+    "label": "Merrimack ML",
+    "team": "home",
+    "type": "ml"
    },
    {
-    "label": "Michigan State +1.5",
-    "type": "spread",
+    "label": "Merrimack +1.5",
+    "line": 1.5,
+    "team": "home",
+    "type": "spread"
+   }
+  ],
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
+ },
+ {
+  "away": "William & Mary",
+  "awayAbbr": "WM",
+  "eventId": "",
+  "home": "Delaware",
+  "homeAbbr": "DEL",
+  "id": "ncaab-d10-wm-del",
+  "picks": [
+   {
+    "label": "William & Mary at Delaware Under 160.5",
+    "line": 160.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "Delaware +8.5",
+    "line": 8.5,
+    "team": "home",
+    "type": "spread"
+   }
+  ],
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
+ },
+ {
+  "away": "Bryant",
+  "awayAbbr": "BRY",
+  "eventId": "",
+  "home": "Fordham",
+  "homeAbbr": "FOR",
+  "id": "ncaab-d10-bry-for",
+  "picks": [
+   {
+    "label": "Fordham ML",
+    "team": "home",
+    "type": "ml"
+   }
+  ],
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
+ },
+ {
+  "away": "Iowa State",
+  "awayAbbr": "ISU",
+  "eventId": "",
+  "home": "Iowa",
+  "homeAbbr": "IOWA",
+  "id": "ncaab-d10-isu-iowa",
+  "picks": [
+   {
+    "label": "Iowa State +4.5",
+    "line": 4.5,
     "team": "away",
-    "line": 1.5
+    "type": "spread"
    }
   ],
-  "solo": true
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
  },
  {
-  "id": "ncaab-d9-duq",
-  "sport": "ncaab",
+  "away": "Southern Mississippi",
+  "awayAbbr": "USM",
   "eventId": "",
-  "away": "Duquesne",
-  "home": "Duquesne",
-  "awayAbbr": "DUQ",
-  "homeAbbr": "DUQ",
-  "tip": "TBD",
-  "rink": false,
+  "home": "McNeese",
+  "homeAbbr": "MCN",
+  "id": "ncaab-d10-usm-mcn",
   "picks": [
    {
-    "label": "Duquesne ML",
-    "type": "ml",
-    "team": "away"
+    "label": "Southern Mississippi at McNeese Under 158.5",
+    "line": 158.5,
+    "side": "under",
+    "type": "total"
    }
   ],
-  "solo": true
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
  },
  {
-  "id": "ncaab-d9-gw",
-  "sport": "ncaab",
+  "away": "Loyola (IL)",
+  "awayAbbr": "LOY",
   "eventId": "",
-  "away": "George Washington",
-  "home": "George Washington",
-  "awayAbbr": "GW",
-  "homeAbbr": "GW",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Howard",
+  "homeAbbr": "HOW",
+  "id": "ncaab-d10-loy-how",
   "picks": [
    {
-    "label": "George Washington ML",
-    "type": "ml",
-    "team": "away"
+    "label": "Loyola (IL) at Howard Under 151.5",
+    "line": 151.5,
+    "side": "under",
+    "type": "total"
    }
   ],
-  "solo": true
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
  },
  {
-  "id": "ncaab-d9-usf",
-  "sport": "ncaab",
+  "away": "Nicholls State",
+  "awayAbbr": "NICH",
   "eventId": "",
-  "away": "South Florida",
-  "home": "South Florida",
-  "awayAbbr": "USF",
-  "homeAbbr": "USF",
-  "tip": "TBD",
-  "rink": false,
+  "home": "Rice",
+  "homeAbbr": "RICE",
+  "id": "ncaab-d10-nich-rice",
   "picks": [
    {
-    "label": "South Florida ML",
-    "type": "ml",
-    "team": "away"
+    "label": "Nicholls State at Rice Under 153.5",
+    "line": 153.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "Rice ML",
+    "team": "home",
+    "type": "ml"
    }
   ],
-  "solo": true
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
  },
  {
-  "id": "ncaab-d9-nh",
-  "sport": "ncaab",
+  "away": "UNC Asheville",
+  "awayAbbr": "UNA",
   "eventId": "",
-  "away": "New Haven",
-  "home": "New Haven",
-  "awayAbbr": "NH",
-  "homeAbbr": "NH",
-  "tip": "TBD",
-  "rink": false,
+  "home": "St. Thomas",
+  "homeAbbr": "STT",
+  "id": "ncaab-d10-una-stt",
   "picks": [
    {
-    "label": "New Haven ML",
-    "type": "ml",
-    "team": "away"
+    "label": "UNC Asheville at St. Thomas Under 157.5",
+    "line": 157.5,
+    "side": "under",
+    "type": "total"
    }
   ],
-  "solo": true
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "TBD"
  },
  {
-  "id": "ncaab-d9-gaso",
-  "sport": "ncaab",
+  "away": "Southeastern Louisiana",
+  "awayAbbr": "SELA",
   "eventId": "",
-  "away": "Georgia Southern",
-  "home": "Georgia Southern",
-  "awayAbbr": "GASO",
-  "homeAbbr": "GASO",
-  "tip": "TBD",
-  "rink": false,
+  "home": "California",
+  "homeAbbr": "CAL",
+  "id": "ncaab-d10-sela-cal",
   "picks": [
    {
-    "label": "Georgia Southern +11.5",
-    "type": "spread",
-    "team": "away",
-    "line": 11.5
+    "label": "California ML",
+    "team": "home",
+    "type": "ml"
    }
   ],
-  "solo": true
- },
- {
-  "id": "ncaab-d9-siue",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "SIU Edwardsville",
-  "home": "SIU Edwardsville",
-  "awayAbbr": "SIUE",
-  "homeAbbr": "SIUE",
-  "tip": "TBD",
   "rink": false,
-  "picks": [
-   {
-    "label": "SIU Edwardsville +3.5",
-    "type": "spread",
-    "team": "away",
-    "line": 3.5
-   }
-  ],
-  "solo": true
- },
- {
-  "id": "ncaab-d9-ncat",
   "sport": "ncaab",
-  "eventId": "",
-  "away": "North Carolina A&T",
-  "home": "North Carolina A&T",
-  "awayAbbr": "NCAT",
-  "homeAbbr": "NCAT",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "North Carolina A&T +11.5",
-    "type": "spread",
-    "team": "away",
-    "line": 11.5
-   }
-  ],
-  "solo": true
- },
- {
-  "id": "ncaab-d9-emu",
-  "sport": "ncaab",
-  "eventId": "",
-  "away": "Eastern Michigan",
-  "home": "Eastern Michigan",
-  "awayAbbr": "EMU",
-  "homeAbbr": "EMU",
-  "tip": "TBD",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Eastern Michigan +9.5",
-    "type": "spread",
-    "team": "away",
-    "line": 9.5
-   }
-  ],
-  "solo": true
+  "tip": "TBD"
  }
 ];
 
@@ -1467,7 +1655,7 @@ function escHtml(s){
 
 function buildCards(){
   GAMES.forEach(function(g){
-    var host = document.getElementById("games-" + g.sport);
+    var host = document.getElementById("games-upcoming");
     var card = document.createElement("article");
     card.className = "game";
     card.id = "game-" + g.id;
@@ -1485,7 +1673,7 @@ function buildCards(){
       '<div class="game-top"><div class="matchup">' + (g.solo ? escHtml(g.away) : escHtml(g.away) + ' at ' + escHtml(g.home)) + '</div>' +
       '<div class="gstatus" id="gstatus-' + g.id + '">Tip ' + escHtml(g.tip) + '</div></div>' +
       '<div class="score-line"><span>' + escHtml(g.away) + '</span><span class="sc" id="score-' + g.id + '">0 - 0</span><span>' + (g.solo ? 'Opponent TBD' : escHtml(g.home)) + '</span></div>' +
-      '<div class="clock-line" id="clock-' + g.id + '">Starts ' + escHtml(g.tip) + ' - Wednesday, December 9, 2026</div>' +
+      '<div class="clock-line" id="clock-' + g.id + '">Starts ' + escHtml(g.tip) + ' - Thursday, December 10, 2026</div>' +
       (g.projNote ? '<div class="clock-line">' + escHtml(g.projNote) + '</div>' : '') +
       '<div class="mini' + (g.rink ? " rink" : "") + '" id="mini-' + g.id + '"><span class="vs">VS</span>' +
       '<div class="token a">' + (g.awayNum ? escHtml(g.awayNum) + '<small>' + escHtml(g.awayPlayer || g.away) + '</small>' : escHtml(initials(g.away))) + '</div><div class="token h">' + (g.homeNum ? escHtml(g.homeNum) + '<small>' + escHtml(g.homePlayer || g.home) + '</small>' : escHtml(initials(g.home))) + '</div><div class="ball"></div></div>' +
@@ -1577,7 +1765,13 @@ function evalPick(g, p, st){
 }
 
 function render(){
-  var liveCount = 0, winningCount = 0, wonCount = 0, lostCount = 0;
+  var liveCount = 0, wonCount = 0, lostCount = 0;
+  var upEl = document.getElementById("games-upcoming");
+  var plEl = document.getElementById("games-playing");
+  var wnEl = document.getElementById("games-wins");
+  var lsEl = document.getElementById("games-lost");
+  var upN = 0, plN = 0, wnN = 0, lsN = 0;
+  var partyRows = [];
   GAMES.forEach(function(g){
     var st = liveState[g.id] || { state:"pre", awayScore:0, homeScore:0, detail:"" };
     if(st.state === "in") liveCount++;
@@ -1588,7 +1782,7 @@ function render(){
     if(st.state === "pre"){
       gs.textContent = "Tip " + g.tip; gs.className = "gstatus";
       sc.textContent = "0 - 0";
-      ck.textContent = "Starts " + g.tip + " - Wednesday, December 9, 2026";
+      ck.textContent = "Starts " + g.tip + " - Thursday, December 10, 2026";
       mini.classList.remove("is-live");
     } else if(st.state === "in"){
       gs.textContent = st.clockText ? ("LIVE - " + st.clockText) : "LIVE"; gs.className = "gstatus live";
@@ -1601,14 +1795,14 @@ function render(){
       ck.textContent = st.detail || "Final";
       mini.classList.remove("is-live");
     }
+    var anyLost = false;
     g.picks.forEach(function(p, i){
       var key = g.id + "-" + i;
       var r = evalPick(g, p, st);
       setBadge(key, r.badgeText, r.badgeCls);
       setMeter(key, r.pct, r.fillCls, r.left, r.right, r.note);
-      if(r.status === "winning") winningCount++;
-      if(r.status === "won") wonCount++;
-      if(r.status === "lost") lostCount++;
+      if(r.status === "won"){ wonCount++; partyRows.push({ game: g.away + " at " + g.home, line: p.label }); }
+      if(r.status === "lost"){ lostCount++; anyLost = true; }
       var prev = prevPickStatus[key];
       if(prev && prev !== r.status && (r.status === "won" || r.status === "lost")){
         var el = document.getElementById("pick-" + key);
@@ -1616,12 +1810,49 @@ function render(){
       }
       prevPickStatus[key] = r.status;
     });
+    var card = document.getElementById("game-" + g.id);
+    if(card){
+      if(st.state === "pre"){ upEl.appendChild(card); upN++; }
+      else if(st.state === "in"){ plEl.appendChild(card); plN++; }
+      else if(anyLost){ lsEl.appendChild(card); lsN++; }
+      else { wnEl.appendChild(card); wnN++; }
+    }
   });
+  setSectionCount("count-upcoming", upN, "GAME", "GAMES");
+  setSectionCount("count-playing", plN, "LIVE", "LIVE");
+  setSectionCount("count-wins", wnN, "WIN", "WINS");
+  setSectionCount("count-lost", lsN, "LOST", "LOST");
+  toggleEmpty("empty-playing", plN);
+  toggleEmpty("empty-wins", wnN);
+  toggleEmpty("empty-lost", lsN);
   document.getElementById("st-live").textContent = liveCount;
-  document.getElementById("st-winning").textContent = winningCount;
   document.getElementById("st-won").textContent = wonCount;
   document.getElementById("st-lost").textContent = lostCount;
+  renderParty(partyRows);
 }
+
+function setSectionCount(id, n, one, many){
+  var el = document.getElementById(id);
+  if(el) el.textContent = n + " " + (n === 1 ? one : many);
+}
+function toggleEmpty(id, n){
+  var el = document.getElementById(id);
+  if(el) el.style.display = n ? "none" : "";
+}
+function renderParty(rows){
+  var box = document.getElementById("party-wins");
+  var cnt = document.getElementById("party-count");
+  if(!box) return;
+  if(cnt) cnt.textContent = rows.length + (rows.length === 1 ? " WIN SO FAR" : " WINS SO FAR");
+  if(!rows.length){
+    box.innerHTML = '<p class="empty-note">No wins yet. The party starts after tipoff.</p>';
+    return;
+  }
+  box.innerHTML = rows.map(function(r){
+    return '<div class="win-row"><span class="win-game">' + escHtml(r.game) + '</span><span class="win-line">' + escHtml(r.line) + '</span><span class="badge won">WON</span></div>';
+  }).join("");
+}
+
 
 function matchEvent(g, events){
   if(g.solo) return null;
@@ -1696,8 +1927,9 @@ function fetchPropPoints(eventId){
 }
 
 var FEEDS = [
-   { sport:"nhl", url:"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261209" },
-  { sport:"ncaab", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261209&groups=50&limit=300" }
+   { sport:"nba", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210" },
+   { sport:"nhl", url:"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261210" },
+  { sport:"ncaab", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261210&groups=50&limit=300" }
 ];
 
 function anyLive(){
@@ -1756,403 +1988,72 @@ poll();
 document.getElementById("refresh-btn").addEventListener("click", poll);
 </script>
 <script>
+/* Status sections accordion + parlay copy buttons */
 (function(){
   "use strict";
-  var nextId = 100;
-  var parlays = [
- {
-  "id": 1,
-  "title": "ALTERNATE TOTALS SLIP 1: 3 UNDERS TEASED 6 - WED DEC 9",
-  "odds": "TBD",
-  "date": "Wed, Dec 9, 2026",
-  "sport": "Novig",
-  "link": "https://app.outlier.bet/picks/9e1ba4a1-fd71-4337-b193-ff5a14047fbb?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: Novig. Three teased unders. No bet placed. Does not count in the official record.",
-  "legs": [
-   {
-    "text": "Washington State at Weber State Under 165.5",
-    "result": "pending",
-    "game": "ncaab-d9-wsu-web",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 165.5
-    }
-   },
-   {
-    "text": "Sam Houston at Denver Under 154.5",
-    "result": "pending",
-    "game": "ncaab-d9-shsu-den",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 154.5
-    }
-   },
-   {
-    "text": "Rider at Georgetown Under 153.5",
-    "result": "pending",
-    "game": "ncaab-d9-rid-gtwn",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 153.5
-    }
-   }
-  ]
- },
- {
-  "id": 2,
-  "title": "ALTERNATE TOTALS SLIP 2: 1 UNDER TEASED 6 - WED DEC 9 (REBUILDING)",
-  "odds": "TBD",
-  "date": "Wed, Dec 9, 2026",
-  "sport": "Novig",
-  "link": "#",
-  "note": "Book: Novig. This slip is rebuilding. The Tennessee-Martin at North Alabama Under 152.5 leg was removed in the morning scan, and the old link still shows that dead leg, so the button stays off until the slip is rebuilt. No bet placed. Does not count in the official record.",
-  "legs": [
-   {
-    "text": "St. Bonaventure at Siena Under 166.5",
-    "result": "pending",
-    "game": "ncaab-d9-sbu-sie",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 166.5
-    }
-   }
-  ]
- },
- {
-  "id": 3,
-  "title": "ALTERNATE TOTALS SLIP 3: 1 UNDER TEASED 6 - WED DEC 9 (RE-LINED IN MORNING SCAN)",
-  "odds": "TBD",
-  "date": "Wed, Dec 9, 2026",
-  "sport": "DraftKings",
-  "link": "#",
-  "note": "Book: DraftKings. This slip is re-lining. The leg moved from Under 161.5 to Under 162.5 in the morning scan, and the old link shows the wrong line, so the button stays off until the slip is rebuilt. No bet placed. Does not count in the official record.",
-  "legs": [
-   {
-    "text": "Southeast Missouri State at Southern Illinois Under 162.5",
-    "result": "pending",
-    "game": "ncaab-d9-semo-siu",
-    "pick": {
-     "type": "total",
-     "side": "under",
-     "line": 162.5
-    }
-   }
-  ]
- },
- {
-  "id": 4,
-  "title": "PARLAY OF THE DAY",
-  "odds": "TBD",
-  "date": "Wed, Dec 9, 2026",
-  "sport": "Multi-Sport",
-  "link": "#",
-  "note": "No Parlay of the Day slip exists yet for Dec 9. The multi-sport parlay job runs 07:45 CT; check back.",
-  "legs": []
- }
-];
-
-  var activeFilter = "all";
-  var renderedSig = "";
-  var cardsEl = document.getElementById("pt-cards");
-  var emptyEl = document.getElementById("pt-empty");
-  var toastEl = document.createElement("div");
-  toastEl.className = "pt-toast";
-  toastEl.setAttribute("role", "status");
-  toastEl.setAttribute("aria-live", "polite");
-  document.body.appendChild(toastEl);
-  var toastTimer = null;
-
-  function showToast(msg){
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    if(toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
-  }
-  function legCounts(p){
-    var w = 0, l = 0, pend = 0;
-    p.legs.forEach(function(leg){
-      if(leg.result === "win") w++;
-      else if(leg.result === "loss") l++;
-      else pend++;
-    });
-    return { w:w, l:l, pend:pend, total:p.legs.length };
-  }
-  function parlayStatus(p){
-    var c = legCounts(p);
-    if(c.l > 0) return "lost";
-    if(c.pend === 0 && c.w > 0) return "won";
-    return "live";
-  }
-  function esc(s){
-    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  }
-  function gameById(id){
-    if(typeof GAMES === "undefined" || !id) return null;
-    for(var i = 0; i < GAMES.length; i++){ if(GAMES[i].id === id) return GAMES[i]; }
-    return null;
-  }
-  function liveLineFor(g, leg, st, r){
-    if(st.state === "pre") return "Tip " + g.tip + " - " + g.away + " at " + g.home;
-    if(leg.pick.type === "prop"){
-      return r.left + " - " + r.note;
-    }
-    if(leg.pick.type === "total"){
-      var tot = st.awayScore + st.homeScore;
-      var head = (st.state === "post" ? "Final " : "Live ") + st.awayScore + " - " + st.homeScore + " - Total " + tot;
-      if(st.state === "in" && st.clockText) head += " - " + st.clockText;
-      return head + " - " + r.note;
-    }
-    var head2 = r.left;
-    if(st.state === "in" && st.clockText) head2 += " - " + st.clockText;
-    return head2 + " - " + r.note;
-  }
-  function autoGradeLegs(){
-    if(typeof GAMES === "undefined" || typeof evalPick === "undefined") return;
-    parlays.forEach(function(p){
-      p.legs.forEach(function(leg){
-        if(!leg.game || !leg.pick) return;
-        var g = gameById(leg.game);
-        if(!g) return;
-        var st = (typeof liveState !== "undefined" && liveState[leg.game])
-          ? liveState[leg.game]
-          : { state:"pre", awayScore:0, homeScore:0, detail:"", clockText:"" };
-        var r = evalPick(g, leg.pick, st);
-        leg._live = liveLineFor(g, leg, st, r);
-        if(leg.manual) return;
-        if(st.state === "post"){
-          if(r.status === "won") leg.result = "win";
-          else if(r.status === "lost") leg.result = "loss";
-          else if(r.status === "push") leg.result = "push";
-          else leg.result = "pending";
-        } else {
-          leg.result = "pending";
-        }
-      });
-    });
-  }
-  function signature(){
-    var parts = [];
-    parlays.forEach(function(p){
-      p.legs.forEach(function(leg){
-        parts.push(leg.result + "|" + (leg._live || "") + "|" + (leg.manual ? "m" : "a"));
-      });
-    });
-    return parts.join(";;");
-  }
-  function renderStats(){
-    var pw = 0, pl = 0, live = 0, close = 0, lw = 0, ll = 0;
-    parlays.forEach(function(p){
-      var st = parlayStatus(p);
-      var c = legCounts(p);
-      lw += c.w; ll += c.l;
-      if(st === "won") pw++;
-      else if(st === "lost"){ pl++; if(c.l === 1) close++; }
-      else live++;
-    });
-    var graded = lw + ll;
-    var pct = graded ? (lw / graded * 100) : 0;
-    var totalLegs = parlays.reduce(function(a,p){ return a + p.legs.length; }, 0);
-    document.getElementById("pt-stat-parlays").textContent = pw + "-" + pl;
-    document.getElementById("pt-stat-parlays-note").textContent =
-      live > 0 ? live + (live === 1 ? " slip still live." : " slips still live.") : "All slips on the board are final.";
-    document.getElementById("pt-stat-legs").textContent = lw + "-" + ll;
-    document.getElementById("pt-stat-legs-note").textContent = graded + " of " + totalLegs + " legs graded.";
-    document.getElementById("pt-stat-pct").textContent = pct.toFixed(1) + "%";
-    document.getElementById("pt-stat-close").textContent = String(close);
-  }
-  function parlayCopyText(p, index){
-    var lines = [];
-    lines.push(p.title + " (" + p.odds + ") - " + (p.date || "Wed, Dec 9, 2026"));
-    p.legs.forEach(function(leg){
-      var line = leg.text;
-      if(leg.backtest !== null && leg.backtest !== undefined && leg.backtest !== ""){
-        line += " - Backtest " + leg.backtest + "%";
+  window.__openSection = function(id){
+    var target = null;
+    document.querySelectorAll(".dd-section").forEach(function(sec){
+      var open = sec.id === id;
+      sec.classList.toggle("is-open", open);
+      var btn = sec.querySelector("[data-ddsec]");
+      if(btn){
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        var ar = btn.querySelector(".ddsec-arrow");
+        if(ar) ar.textContent = open ? "▴" : "▾";
       }
-      lines.push(line);
+      if(open) target = sec;
     });
-    if(p.link) lines.push(p.link);
-    else lines.push("Link in bio");
+    return target;
+  };
+  function cardCopyText(card){
+    var title = card.querySelector(".mc-title");
+    var odds = card.querySelector(".mc-odds");
+    var lines = [];
+    lines.push((title ? title.textContent : "Parlay") + " " + (odds ? odds.textContent : ""));
+    card.querySelectorAll(".mc-legs li").forEach(function(li){
+      var lab = li.querySelector(".mc-leg-label");
+      var pr = li.querySelector(".mc-price");
+      lines.push((lab ? lab.textContent : li.textContent) + (pr ? " " + pr.textContent : ""));
+    });
+    var link = card.querySelector(".mc-link");
+    if(link && link.href) lines.push(link.href);
     return lines.join("\n");
   }
-  function copyText(text, doneMsg){
+  function copyText(text, btn){
+    function done(){
+      if(!btn) return;
+      var old = btn.textContent;
+      btn.textContent = "COPIED!";
+      setTimeout(function(){ btn.textContent = old; }, 2000);
+    }
     function fallback(){
       var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus(); ta.select();
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
       var ok = false;
       try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
       document.body.removeChild(ta);
-      showToast(ok ? doneMsg : "Copy did not go through. Long press the card text to copy it.");
+      if(ok) done();
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ showToast(doneMsg); }, fallback);
+      navigator.clipboard.writeText(text).then(done, fallback);
     } else { fallback(); }
   }
-  function render(){
-    autoGradeLegs();
-    renderStats();
-    cardsEl.innerHTML = "";
-    var visible = 0;
-    parlays.forEach(function(p, idx){
-      var st = parlayStatus(p);
-      if(activeFilter !== "all" && activeFilter !== st) return;
-      visible++;
-      var c = legCounts(p);
-      var total = c.total || 1;
-      var wpct = (c.w / total * 100).toFixed(1);
-      var lpct = (c.l / total * 100).toFixed(1);
-      var badgeText = st === "won" ? "Won" : (st === "lost" ? "Lost" : "Live");
-      var closeBadge = (st === "lost" && c.l === 1) ? '<span class="pt-badge close">One Leg Away</span>' : "";
-      var legsHtml = p.legs.map(function(leg, li){
-        var cls = leg.result === "win" ? "is-win" : (leg.result === "loss" ? "is-loss" : "");
-        var bt = (leg.backtest !== null && leg.backtest !== undefined && leg.backtest !== "")
-          ? '<span class="pt-backtest">Backtest ' + esc(leg.backtest) + '%</span>' : "";
-        var resLabel = leg.result === "win" ? '<span class="pt-res-win">WIN</span>'
-          : (leg.result === "loss" ? '<span class="pt-res-loss">LOSS</span>'
-          : (leg.result === "push" ? '<span class="pt-res-push">PUSH</span>' : '<span class="pt-res-pend">PENDING</span>'));
-        var manualTag = leg.manual ? '<span class="pt-manual">MANUAL</span>' : "";
-        var liveHtml = leg._live ? '<div class="pt-leg-live">' + esc(leg._live) + '</div>' : "";
-        return '<li class="pt-leg ' + cls + '">' +
-          '<div class="pt-leg-main"><div class="pt-leg-name">' + esc(leg.text) + '</div>' +
-          '<div class="pt-leg-sub">' + bt + resLabel + manualTag + '</div>' + liveHtml + '</div>' +
-          '<div class="pt-leg-controls">' +
-            '<button type="button" class="pt-res-btn win" data-pid="' + p.id + '" data-leg="' + li + '" data-res="win" aria-pressed="' + (leg.result === "win") + '" aria-label="Mark leg as win">W</button>' +
-            '<button type="button" class="pt-res-btn loss" data-pid="' + p.id + '" data-leg="' + li + '" data-res="loss" aria-pressed="' + (leg.result === "loss") + '" aria-label="Mark leg as loss">L</button>' +
-          '</div></li>';
-      }).join("");
-      var card = document.createElement("article");
-      card.className = "pt-card";
-      card.innerHTML =
-        '<div class="pt-card-top"><div>' +
-          '<p class="pt-num">' + esc(p.title) + (p.sport ? ' - ' + esc(p.sport) : '') + '</p>' +
-          '<h3>' + esc(p.title) + '</h3>' +
-          (p.date ? '<p class="pt-date">' + esc(p.date) + '</p>' : '') +
-        '</div><span class="pt-odds">' + esc(p.odds) + '</span></div>' +
-        '<div class="pt-meta"><span class="pt-record">Legs ' + c.w + '-' + c.l + (c.pend ? ' - ' + c.pend + ' pending' : '') + '</span>' +
-          '<span class="pt-badge ' + st + '">' + badgeText + '</span>' + closeBadge + '</div>' +
-        '<div class="pt-track" role="img" aria-label="' + c.w + ' legs won, ' + c.l + ' legs lost, ' + c.pend + ' pending">' +
-          '<div class="fill-w" style="width:' + wpct + '%"></div><div class="fill-l" style="width:' + lpct + '%"></div></div>' +
-        '<p class="pt-track-legend">' + c.w + ' hit, ' + c.l + ' missed' + (c.pend ? ', ' + c.pend + ' still to grade' : '') + '</p>' +
-        '<ul class="pt-legs">' + legsHtml + '</ul>' +
-        (p.note ? '<p class="pt-track-legend">' + esc(p.note) + '</p>' : '') +
-        '<div class="pt-card-actions">' +
-          '<button type="button" class="pt-btn pt-copy-card" data-pid="' + p.id + '">Copy Card</button>' +
-          (p.link ? '<a class="pt-btn" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="' + esc(p.link) + '" target="_blank" rel="noopener">View Slip</a>' : '') +
-          '<button type="button" class="pt-btn pt-remove" data-pid="' + p.id + '">Remove Slip</button>' +
-        '</div>';
-      cardsEl.appendChild(card);
-    });
-    emptyEl.hidden = visible !== 0;
-    renderedSig = signature();
-  }
-
-  cardsEl.addEventListener("click", function(e){
-    var t = e.target;
-    var closest = t.closest ? t.closest.bind(t) : null;
-    if(!closest) return;
-    var resBtn = closest(".pt-res-btn");
-    if(resBtn){
-      var pid = parseInt(resBtn.getAttribute("data-pid"), 10);
-      var li = parseInt(resBtn.getAttribute("data-leg"), 10);
-      var res = resBtn.getAttribute("data-res");
-      var p = null;
-      parlays.forEach(function(x){ if(x.id === pid) p = x; });
-      if(p && p.legs[li]){
-        var leg = p.legs[li];
-        if(leg.manual && leg.result === res){
-          leg.manual = false;
-          leg.result = "pending";
-        } else {
-          leg.manual = true;
-          leg.result = res;
-        }
-        render();
-      }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("[data-copy-card]") : null;
+    if(b){
+      var card = b.closest(".mc-card");
+      if(card) copyText(cardCopyText(card), b);
       return;
     }
-    var copyBtn = closest(".pt-copy-card");
-    if(copyBtn){
-      var pid2 = parseInt(copyBtn.getAttribute("data-pid"), 10);
-      var idx = -1;
-      parlays.forEach(function(x, i){ if(x.id === pid2) idx = i; });
-      if(idx >= 0) copyText(parlayCopyText(parlays[idx], idx), "Parlay card copied. Ready to paste.");
-      return;
-    }
-    var rmBtn = closest(".pt-remove");
-    if(rmBtn){
-      var pid3 = parseInt(rmBtn.getAttribute("data-pid"), 10);
-      parlays = parlays.filter(function(x){ return x.id !== pid3; });
-      render();
-      showToast("Slip removed from this session.");
+    var all = e.target && e.target.closest ? e.target.closest("#mc-copy-all") : null;
+    if(all){
+      var texts = [];
+      document.querySelectorAll(".mc-card").forEach(function(card){ texts.push(cardCopyText(card)); });
+      copyText(texts.join("\n\n"), all);
     }
   });
-
-  var chips = document.querySelectorAll(".pt-chip");
-  for(var ci = 0; ci < chips.length; ci++){
-    chips[ci].addEventListener("click", function(){
-      for(var j = 0; j < chips.length; j++) chips[j].classList.remove("is-active");
-      this.classList.add("is-active");
-      activeFilter = this.getAttribute("data-pt-filter");
-      render();
-    });
-  }
-
-  document.getElementById("pt-copy-all").addEventListener("click", function(){
-    if(!parlays.length){ showToast("No parlays on the board to copy."); return; }
-    var blocks = parlays.map(function(p, i){ return parlayCopyText(p, i); });
-    copyText(blocks.join("\n\n"), "All " + parlays.length + " parlays copied. Ready to paste.");
-  });
-
-  var addPanel = document.getElementById("pt-add-panel");
-  var toggleBtn = document.getElementById("pt-toggle-add");
-  function setAddOpen(open){
-    addPanel.hidden = !open;
-    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if(open) document.getElementById("pt-f-title").focus();
-  }
-  toggleBtn.addEventListener("click", function(){ setAddOpen(addPanel.hidden); });
-  document.getElementById("pt-cancel-add").addEventListener("click", function(){ setAddOpen(false); });
-
-  document.getElementById("pt-add-form").addEventListener("submit", function(e){
-    e.preventDefault();
-    var title = document.getElementById("pt-f-title").value.trim();
-    var odds = document.getElementById("pt-f-odds").value.trim();
-    var date = document.getElementById("pt-f-date").value.trim();
-    var sport = document.getElementById("pt-f-sport").value.trim();
-    var raw = document.getElementById("pt-f-legs").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
-    if(!title || !odds || !raw.length){ showToast("Add a name, odds, and at least one leg."); return; }
-    var legs = raw.map(function(line){
-      var parts = line.split("|");
-      var text = parts[0].trim();
-      var bt = null;
-      if(parts[1] !== undefined){
-        var n = parseInt(parts[1].trim(), 10);
-        if(!isNaN(n)) bt = n;
-      }
-      return { text:text, backtest:bt, result:"pending" };
-    });
-    parlays.unshift({ id:nextId++, title:title, odds:odds, date:date, sport:sport, legs:legs });
-    activeFilter = "all";
-    for(var j = 0; j < chips.length; j++) chips[j].classList.toggle("is-active", chips[j].getAttribute("data-pt-filter") === "all");
-    e.target.reset();
-    setAddOpen(false);
-    render();
-    showToast("Parlay added at the top. Grade each leg as games finish.");
-  });
-
-  window.refreshParlays = function(){
-    var before = renderedSig;
-    autoGradeLegs();
-    if(signature() !== before) render();
-  };
-
-  render();
 })();
 </script>
 
@@ -2184,39 +2085,27 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
   window.__jumpToKind = null; /* set below after jump() is defined */
   var menuParlays = document.getElementById("menu-parlays");
   if(menuParlays) menuParlays.addEventListener("click", function(){
-    flashAndScroll(document.getElementById("parlay-tracker"));
+    var sec = window.__openSection ? window.__openSection("sec-parlays") : document.getElementById("sec-parlays");
+    if(sec) flashAndScroll(sec);
   });
 
   /* ----- Clickable HUD stats ----- */
   function jump(kind){
-    var target = null, emptyMsg = "";
-    if(kind === "total"){
-      target = document.getElementById("all-picks");
-      setNote("All 42 picks for Wednesday, December 9, 2026 are below, NHL first, then college basketball. No NBA games today.");
+    var target = null;
+    if(kind === "total" || kind === "games"){
+      target = window.__openSection ? window.__openSection("sec-upcoming") : document.getElementById("sec-upcoming");
+      setNote("30 games, 55 picks for Thursday, December 10, 2026. All today, no past games on this board.");
     } else if(kind === "live"){
-      var g = document.querySelector(".gstatus.live");
-      if(g) target = closestOf(g, ".game");
-      emptyMsg = "No games are live right now. Showing all picks instead, live games will jump here once they tip.";
-    } else if(kind === "winning"){
-      var bw = document.querySelector(".badge.winning");
-      if(bw) target = closestOf(bw, ".pick");
-      emptyMsg = "No pick is winning right now. Showing all picks instead.";
+      target = window.__openSection ? window.__openSection("sec-playing") : document.getElementById("sec-playing");
+      setNote(document.querySelectorAll("#games-playing .game").length ? "Live games, updating every 30 seconds." : "No games are live right now. First tip 6:00 PM CT.");
     } else if(kind === "won"){
-      var bo = document.querySelector(".badge.won");
-      if(bo) target = closestOf(bo, ".pick");
-      emptyMsg = "No pick has won yet. Won picks will jump here after finals.";
+      target = window.__openSection ? window.__openSection("sec-wins") : document.getElementById("sec-wins");
+      setNote(document.querySelectorAll("#games-wins .game").length ? "Games that won. Every pick on the card won." : "No wins yet. Won games will show here after finals.");
     } else if(kind === "lost"){
-      var bl = document.querySelector(".badge.lost");
-      if(bl) target = closestOf(bl, ".pick");
-      emptyMsg = "No pick has lost yet. Lost picks will jump here after finals.";
+      target = window.__openSection ? window.__openSection("sec-lost") : document.getElementById("sec-lost");
+      setNote(document.querySelectorAll("#games-lost .game").length ? "Games with a lost pick." : "No losses yet. Nothing lost so far.");
     }
-    if(target){
-      flashAndScroll(target);
-      if(kind !== "total") setNote("Jumped to the first " + kind + " " + (kind === "live" ? "game" : "pick") + " on the board. Tap the number again for the same spot, scores keep updating live.");
-    } else {
-      flashAndScroll(document.getElementById("all-picks"));
-      if(emptyMsg) setNote(emptyMsg);
-    }
+    if(target) flashAndScroll(target);
   }
   window.__jumpToKind = jump;
   var btns = document.querySelectorAll("[data-jump]");
@@ -2270,6 +2159,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     var el = document.getElementById(id);
     if(!el) return;
     closeAll(null);
+    if(el.classList && el.classList.contains("dd-section") && window.__openSection) window.__openSection(id);
     setTimeout(function(){
       el.scrollIntoView({ behavior:"smooth", block:"start" });
       if(window.__flashAndScroll) window.__flashAndScroll(el);
@@ -2285,14 +2175,20 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     });
   });
 
-  /* Sport collapse toggles (extra dropdown-style show/hide) */
-  document.querySelectorAll("[data-collapse]").forEach(function(btn){
+  /* Status section dropdowns: tapping a header opens only that section */
+  document.querySelectorAll("[data-ddsec]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var sec = document.getElementById(btn.getAttribute("data-collapse"));
+      var id = btn.getAttribute("data-ddsec");
+      var sec = document.getElementById(id);
       if(!sec) return;
-      var collapsed = sec.classList.toggle("is-collapsed");
-      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      btn.textContent = collapsed ? "Show ▾" : "Hide ▴";
+      if(sec.classList.contains("is-open")){
+        sec.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+        var ar = btn.querySelector(".ddsec-arrow");
+        if(ar) ar.textContent = "▾";
+      } else if(window.__openSection){
+        window.__openSection(id);
+      }
     });
   });
 })();
