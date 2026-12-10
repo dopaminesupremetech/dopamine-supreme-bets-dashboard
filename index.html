@@ -550,6 +550,24 @@
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
   }
+
+  /* ---------- Live parlay tracking ---------- */
+  .mc-summary{ background:#000; border:2px solid var(--yellow); padding:9px 11px; font-weight:800; letter-spacing:2px; font-size:15px; color:#fff; margin:0 0 12px; text-transform:uppercase; }
+  .mc-head .mc-odds{ margin-left:auto; }
+  .mc-legs li{ align-items:center; }
+  .mc-legs li .mc-leg-status{ margin-left:auto; }
+  .mc-card.is-won{ border-color:var(--lime); }
+  .mc-card.is-lost{ border-color:#666; }
+  /* ---------- Winners Party as its own bottom tab ---------- */
+  .dd-section.party{ border-color:var(--yellow); background:linear-gradient(180deg,#2a0a2e,#0e1430 70%); }
+  .dd-section.party.is-open{ border-color:var(--yellow); }
+  .dd-section.party.is-open .ddsec-head{ border-bottom-color:var(--yellow); }
+  .dd-section.party .ddsec-body{ padding:0; }
+  .party-highlights{ margin-top:16px; }
+  .party-highlights h3{ font-family:"Press Start 2P", monospace; font-size:13px; margin:0 0 8px; color:#fff; letter-spacing:1px; }
+  .hl-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:#000; border:2px solid var(--cyan); padding:9px 11px; font-weight:700; color:#fff; margin-bottom:8px; }
+  .hl-row .hl-name{ font-size:18px; }
+  .hl-row .hl-text{ opacity:.95; }
 </style>
 </head>
 <body>
@@ -570,6 +588,7 @@
           <button type="button" data-scroll="sec-wins" role="menuitem">Wins</button>
           <button type="button" data-scroll="sec-lost" role="menuitem">Lost</button>
           <button type="button" data-scroll="sec-parlays" role="menuitem">Parlays - 14 Slips</button>
+          <button type="button" data-scroll="sec-party" role="menuitem">Winners Party</button>
         </div>
       </div>
 
@@ -587,7 +606,7 @@
         <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-more">More ▾</button>
         <div class="dd-panel" id="dd-more" hidden role="menu" aria-label="More sections">
           <button type="button" data-scroll="sec-parlays" role="menuitem">Parlays</button>
-          <button type="button" data-scroll="celebration" role="menuitem">Winners Party</button>
+          <button type="button" data-scroll="sec-party" role="menuitem">Winners Party</button>
           <button type="button" data-scroll="records-box" role="menuitem">Season Records</button>
         </div>
       </div>
@@ -623,71 +642,11 @@
       <span>WINNING = pick ahead right now</span>
       <span>LOSING = pick behind right now</span>
       <span>WON / LOST = final</span>
+      <span>PARLAYS: WON / LOST = final, LIVE = still going</span>
     </div>
   </header>
 
-  <!-- WINNERS PARTY - celebration area for the lines that win -->
-  <section class="party" id="celebration" aria-label="Winners party" style="scroll-margin-top:110px">
-    <div class="confetti" aria-hidden="true"><span style="left:1%; background:#22d3ee; animation-duration:4s; animation-delay:0.0s;"></span><span style="left:38%; background:#ff2e88; animation-duration:5s; animation-delay:0.7s;"></span><span style="left:75%; background:#ffd60a; animation-duration:6s; animation-delay:1.4s;"></span><span style="left:15%; background:#39ff6a; animation-duration:7s; animation-delay:2.1s;"></span><span style="left:52%; background:#ff8c1a; animation-duration:8s; animation-delay:2.8s;"></span><span style="left:89%; background:#ffffff; animation-duration:9s; animation-delay:3.5s;"></span><span style="left:29%; background:#22d3ee; animation-duration:4s; animation-delay:4.2s;"></span><span style="left:66%; background:#ff2e88; animation-duration:5s; animation-delay:4.9s;"></span><span style="left:6%; background:#ffd60a; animation-duration:6s; animation-delay:0.0s;"></span><span style="left:43%; background:#39ff6a; animation-duration:7s; animation-delay:0.7s;"></span><span style="left:80%; background:#ff8c1a; animation-duration:8s; animation-delay:1.4s;"></span><span style="left:20%; background:#ffffff; animation-duration:9s; animation-delay:2.1s;"></span><span style="left:57%; background:#22d3ee; animation-duration:4s; animation-delay:2.8s;"></span><span style="left:94%; background:#ff2e88; animation-duration:5s; animation-delay:3.5s;"></span><span style="left:34%; background:#ffd60a; animation-duration:6s; animation-delay:4.2s;"></span><span style="left:71%; background:#39ff6a; animation-duration:7s; animation-delay:4.9s;"></span><span style="left:11%; background:#ff8c1a; animation-duration:8s; animation-delay:0.0s;"></span><span style="left:48%; background:#ffffff; animation-duration:9s; animation-delay:0.7s;"></span><span style="left:85%; background:#22d3ee; animation-duration:4s; animation-delay:1.4s;"></span><span style="left:25%; background:#ff2e88; animation-duration:5s; animation-delay:2.1s;"></span><span style="left:62%; background:#ffd60a; animation-duration:6s; animation-delay:2.8s;"></span><span style="left:2%; background:#39ff6a; animation-duration:7s; animation-delay:3.5s;"></span><span style="left:39%; background:#ff8c1a; animation-duration:8s; animation-delay:4.2s;"></span><span style="left:76%; background:#ffffff; animation-duration:9s; animation-delay:4.9s;"></span></div>
-    <div class="party-inner">
-      <div class="party-head"><h2>WINNERS PARTY</h2><span class="party-count" id="party-count">0 WINS SO FAR</span></div>
-      <p class="party-sub">Every line that wins pops champagne right here. Popping bottles, dancing, partying after the win.</p>
-      <div class="party-stage" aria-hidden="true">
-        <svg class="anim-pop" width="62" height="118" viewBox="0 0 70 130" aria-hidden="true">
-  <g class="anim-cork"><rect x="29" y="4" width="12" height="12" rx="2" fill="#d9a066" stroke="#fff" stroke-width="1.5"/></g>
-  <circle class="bubble" cx="35" cy="2" r="3" fill="#fff" style="animation-delay:.2s"/>
-  <circle class="bubble" cx="27" cy="6" r="2.4" fill="#aee7ff" style="animation-delay:.9s"/>
-  <circle class="bubble" cx="44" cy="4" r="2" fill="#ffd60a" style="animation-delay:1.4s"/>
-  <rect x="28" y="14" width="14" height="12" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
-  <rect x="28" y="24" width="14" height="22" fill="#0d5c2e" stroke="#fff" stroke-width="1.5"/>
-  <path d="M28 46 Q14 54 14 72 L14 118 Q14 126 22 126 L48 126 Q56 126 56 118 L56 72 Q56 54 42 46 Z" fill="#0d5c2e" stroke="#fff" stroke-width="2"/>
-  <rect x="20" y="76" width="30" height="26" rx="2" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
-  <text x="35" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#000" font-family="Rajdhani, sans-serif">POP!</text>
-</svg>
-        <svg class="anim-dance" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
-  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
-  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
-  <rect x="31" y="30" width="18" height="34" rx="7" fill="#ff2e88" stroke="#fff" stroke-width="2"/>
-  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
-  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
-  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
-  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
-</svg>
-        <svg class="anim-dance2" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
-  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
-  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
-  <rect x="31" y="30" width="18" height="34" rx="7" fill="#22d3ee" stroke="#fff" stroke-width="2"/>
-  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
-  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
-  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
-  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
-</svg>
-        <svg class="anim-dance" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
-  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
-  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
-  <rect x="31" y="30" width="18" height="34" rx="7" fill="#ffd60a" stroke="#fff" stroke-width="2"/>
-  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
-  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
-  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
-  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
-</svg>
-        <svg class="anim-pop" width="62" height="118" viewBox="0 0 70 130" aria-hidden="true">
-  <g class="anim-cork"><rect x="29" y="4" width="12" height="12" rx="2" fill="#d9a066" stroke="#fff" stroke-width="1.5"/></g>
-  <circle class="bubble" cx="35" cy="2" r="3" fill="#fff" style="animation-delay:.2s"/>
-  <circle class="bubble" cx="27" cy="6" r="2.4" fill="#aee7ff" style="animation-delay:.9s"/>
-  <circle class="bubble" cx="44" cy="4" r="2" fill="#ffd60a" style="animation-delay:1.4s"/>
-  <rect x="28" y="14" width="14" height="12" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
-  <rect x="28" y="24" width="14" height="22" fill="#0d5c2e" stroke="#fff" stroke-width="1.5"/>
-  <path d="M28 46 Q14 54 14 72 L14 118 Q14 126 22 126 L48 126 Q56 126 56 118 L56 72 Q56 54 42 46 Z" fill="#0d5c2e" stroke="#fff" stroke-width="2"/>
-  <rect x="20" y="76" width="30" height="26" rx="2" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
-  <text x="35" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#000" font-family="Rajdhani, sans-serif">POP!</text>
-</svg>
-      </div>
-      <div id="party-wins" class="party-wins">
-        <p class="empty-note">No wins yet. The party starts after tipoff.</p>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- TODAY'S SPORTS START HERE - today only, no past days on this board -->
   <div id="records-box" aria-label="Season records summary" style="scroll-margin-top:110px">
@@ -758,144 +717,145 @@
     </button>
     <div class="ddsec-body">
       <p class="pt-sub">Today only - Thursday, December 10, 2026: the 14 max-combo parlays, 3 legs each, +150 to +300, all DraftKings. No bet placed on any slip. Parlays do not count in the official record.</p>
+      <p class="mc-summary" id="mc-summary">0 WON - 0 LOST - 0 LIVE - 14 WAITING</p>
       <button class="mc-copy" id="mc-copy-all" type="button" style="margin-bottom:12px;">COPY ALL 14 PARLAYS</button>
       <div class="mc-grid">
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 1</span><span class="mc-odds">+169</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 1</span><span class="mc-odds">+169</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Trail Blazers at Mavericks Under 232.5</span><span class="mc-price">-203</span></li>
-            <li><span class="mc-leg-label">Blackhawks at Jets Under 7.5</span><span class="mc-price">-335</span></li>
-            <li><span class="mc-leg-label">Merrimack +1.5</span><span class="mc-price">-258</span></li>
+            <li data-game="nba-d10-por-dal" data-type="total" data-side="under" data-line="232.5"><span class="mc-leg-label">Trail Blazers at Mavericks Under 232.5</span><span class="mc-price">-203</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nhl-d10-chi-wpg" data-type="total" data-side="under" data-line="7.5"><span class="mc-leg-label">Blackhawks at Jets Under 7.5</span><span class="mc-price">-335</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-ver-mer" data-type="spread" data-team="home" data-line="+1.5"><span class="mc-leg-label">Merrimack +1.5</span><span class="mc-price">-258</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/5089679e-74c4-4bcb-8a97-6f5c33c51178?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 2</span><span class="mc-odds">+195</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 2</span><span class="mc-odds">+195</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Lamar at Portland Under 168.5</span><span class="mc-price">-215</span></li>
-            <li><span class="mc-leg-label">Nicholls State at Rice Under 153.5</span><span class="mc-price">-200</span></li>
-            <li><span class="mc-leg-label">Delaware +8.5</span><span class="mc-price">-292</span></li>
+            <li data-game="ncaab-d10-lam-port" data-type="total" data-side="under" data-line="168.5"><span class="mc-leg-label">Lamar at Portland Under 168.5</span><span class="mc-price">-215</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-nich-rice" data-type="total" data-side="under" data-line="153.5"><span class="mc-leg-label">Nicholls State at Rice Under 153.5</span><span class="mc-price">-200</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-wm-del" data-type="spread" data-team="home" data-line="+8.5"><span class="mc-leg-label">Delaware +8.5</span><span class="mc-price">-292</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/ac8f4b34-c2fb-401f-849e-c84f8bd9e7e6?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 3</span><span class="mc-odds">+199</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 3</span><span class="mc-odds">+199</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Loyola (IL) at Howard Under 151.5</span><span class="mc-price">-215</span></li>
-            <li><span class="mc-leg-label">Nicholls State at Rice Under 153.5</span><span class="mc-price">-200</span></li>
-            <li><span class="mc-leg-label">Iowa State +4.5</span><span class="mc-price">-277</span></li>
+            <li data-game="ncaab-d10-loy-how" data-type="total" data-side="under" data-line="151.5"><span class="mc-leg-label">Loyola (IL) at Howard Under 151.5</span><span class="mc-price">-215</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-nich-rice" data-type="total" data-side="under" data-line="153.5"><span class="mc-leg-label">Nicholls State at Rice Under 153.5</span><span class="mc-price">-200</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-isu-iowa" data-type="spread" data-team="away" data-line="+4.5"><span class="mc-leg-label">Iowa State +4.5</span><span class="mc-price">-277</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/2e2ddfd9-f3f5-455d-bbe9-472008d18946?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 4</span><span class="mc-odds">+181</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 4</span><span class="mc-odds">+181</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Tyrese Maxey Over 19.5 Points</span><span class="mc-price">-220</span></li>
-            <li><span class="mc-leg-label">Brandon Miller Over 14.5 Points</span><span class="mc-price">-305</span></li>
-            <li><span class="mc-leg-label">Pacers +1.5</span><span class="mc-price">-219</span></li>
+            <li data-game="nba-d10-det-phi" data-type="prop" data-player="Tyrese Maxey" data-line="19.5"><span class="mc-leg-label">Tyrese Maxey Over 19.5 Points</span><span class="mc-price">-220</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-nyk-cha" data-type="prop" data-player="Brandon Miller" data-line="14.5"><span class="mc-leg-label">Brandon Miller Over 14.5 Points</span><span class="mc-price">-305</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-ind-was" data-type="spread" data-team="away" data-line="+1.5"><span class="mc-leg-label">Pacers +1.5</span><span class="mc-price">-219</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/3d5d1700-8af4-4d4f-b9d4-a82df67785dd?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 5</span><span class="mc-odds">+185</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 5</span><span class="mc-odds">+185</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Jamal Murray Over 19.5 Points</span><span class="mc-price">-229</span></li>
-            <li><span class="mc-leg-label">Trail Blazers +7.5</span><span class="mc-price">-250</span></li>
-            <li><span class="mc-leg-label">LeBron James Over 14.5 Points</span><span class="mc-price">-241</span></li>
+            <li data-game="nba-d10-den-gsw" data-type="prop" data-player="Jamal Murray" data-line="19.5"><span class="mc-leg-label">Jamal Murray Over 19.5 Points</span><span class="mc-price">-229</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-por-dal" data-type="spread" data-team="away" data-line="+7.5"><span class="mc-leg-label">Trail Blazers +7.5</span><span class="mc-price">-250</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-det-phi" data-type="prop" data-player="LeBron James" data-line="14.5"><span class="mc-leg-label">LeBron James Over 14.5 Points</span><span class="mc-price">-241</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/6bcbf606-641a-458d-a97b-bb860fbdf97e?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 6</span><span class="mc-odds">+161</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 6</span><span class="mc-odds">+161</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Nikola Jokic Over 19.5 Points</span><span class="mc-price">-345</span></li>
-            <li><span class="mc-leg-label">Pacers +1.5</span><span class="mc-price">-232</span></li>
-            <li><span class="mc-leg-label">LeBron James Over 14.5 Points</span><span class="mc-price">-241</span></li>
+            <li data-game="nba-d10-den-gsw" data-type="prop" data-player="Nikola Jokic" data-line="19.5"><span class="mc-leg-label">Nikola Jokic Over 19.5 Points</span><span class="mc-price">-345</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-ind-was" data-type="spread" data-team="away" data-line="+1.5"><span class="mc-leg-label">Pacers +1.5</span><span class="mc-price">-232</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-det-phi" data-type="prop" data-player="LeBron James" data-line="14.5"><span class="mc-leg-label">LeBron James Over 14.5 Points</span><span class="mc-price">-241</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/4b71700c-0fee-4a18-977f-55dc83ab200f?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 7</span><span class="mc-odds">+152</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 7</span><span class="mc-odds">+152</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Deni Avdija Over 19.5 Points</span><span class="mc-price">-390</span></li>
-            <li><span class="mc-leg-label">Iowa State +4.5</span><span class="mc-price">-277</span></li>
-            <li><span class="mc-leg-label">Ducks at Canadiens Under 7.5</span><span class="mc-price">-210</span></li>
+            <li data-game="nba-d10-por-dal" data-type="prop" data-player="Deni Avdija" data-line="19.5"><span class="mc-leg-label">Deni Avdija Over 19.5 Points</span><span class="mc-price">-390</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-isu-iowa" data-type="spread" data-team="away" data-line="+4.5"><span class="mc-leg-label">Iowa State +4.5</span><span class="mc-price">-277</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nhl-d10-ana-mtl" data-type="total" data-side="under" data-line="7.5"><span class="mc-leg-label">Ducks at Canadiens Under 7.5</span><span class="mc-price">-210</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/fdf27e5f-77d5-44c2-9d6e-2424b0d9bbae?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 8</span><span class="mc-odds">+167</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 8</span><span class="mc-odds">+167</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Cooper Flagg Over 19.5 Points</span><span class="mc-price">-368</span></li>
-            <li><span class="mc-leg-label">Merrimack +1.5</span><span class="mc-price">-264</span></li>
-            <li><span class="mc-leg-label">Capitals ML</span><span class="mc-price">-192</span></li>
+            <li data-game="nba-d10-por-dal" data-type="prop" data-player="Cooper Flagg" data-line="19.5"><span class="mc-leg-label">Cooper Flagg Over 19.5 Points</span><span class="mc-price">-368</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-ver-mer" data-type="spread" data-team="home" data-line="+1.5"><span class="mc-leg-label">Merrimack +1.5</span><span class="mc-price">-264</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nhl-d10-wsh-sea" data-type="ml" data-team="away"><span class="mc-leg-label">Capitals ML</span><span class="mc-price">-192</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/35a2b9b5-f205-46fa-9698-2e9fe87fb733?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 9</span><span class="mc-odds">+176</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 9</span><span class="mc-odds">+176</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Alperen Sengun Over 14.5 Points</span><span class="mc-price">-468</span></li>
-            <li><span class="mc-leg-label">Delaware +8.5</span><span class="mc-price">-299</span></li>
-            <li><span class="mc-leg-label">Wild ML</span><span class="mc-price">-142</span></li>
+            <li data-game="nba-d10-hou-lac" data-type="prop" data-player="Alperen Sengun" data-line="14.5"><span class="mc-leg-label">Alperen Sengun Over 14.5 Points</span><span class="mc-price">-468</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-wm-del" data-type="spread" data-team="home" data-line="+8.5"><span class="mc-leg-label">Delaware +8.5</span><span class="mc-price">-299</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nhl-d10-min-cbj" data-type="ml" data-team="away"><span class="mc-leg-label">Wild ML</span><span class="mc-price">-142</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/e39095ac-7b60-441f-b72f-ed33000df348?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 10</span><span class="mc-odds">+272</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 10</span><span class="mc-odds">+272</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Canadiens ML</span><span class="mc-price">-162</span></li>
-            <li><span class="mc-leg-label">Wild ML</span><span class="mc-price">-142</span></li>
-            <li><span class="mc-leg-label">Predators ML</span><span class="mc-price">-285</span></li>
+            <li data-game="nhl-d10-ana-mtl" data-type="ml" data-team="home"><span class="mc-leg-label">Canadiens ML</span><span class="mc-price">-162</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nhl-d10-min-cbj" data-type="ml" data-team="away"><span class="mc-leg-label">Wild ML</span><span class="mc-price">-142</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nhl-d10-nsh-van" data-type="ml" data-team="away"><span class="mc-leg-label">Predators ML</span><span class="mc-price">-285</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/b4bf4d99-84d9-45e9-87da-22d963681b34?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 11</span><span class="mc-odds">+183</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 11</span><span class="mc-odds">+183</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Blackhawks at Jets Under 7.5</span><span class="mc-price">-340</span></li>
-            <li><span class="mc-leg-label">Trail Blazers at Mavericks Under 232.5</span><span class="mc-price">-203</span></li>
-            <li><span class="mc-leg-label">Lamar at Portland Under 168.5</span><span class="mc-price">-215</span></li>
+            <li data-game="nhl-d10-chi-wpg" data-type="total" data-side="under" data-line="7.5"><span class="mc-leg-label">Blackhawks at Jets Under 7.5</span><span class="mc-price">-340</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-por-dal" data-type="total" data-side="under" data-line="232.5"><span class="mc-leg-label">Trail Blazers at Mavericks Under 232.5</span><span class="mc-price">-203</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-lam-port" data-type="total" data-side="under" data-line="168.5"><span class="mc-leg-label">Lamar at Portland Under 168.5</span><span class="mc-price">-215</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/9ce81e6e-9985-434f-84cb-0402f2388837?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 12</span><span class="mc-odds">+249</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 12</span><span class="mc-odds">+249</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">William &amp; Mary at Delaware Under 160.5</span><span class="mc-price">-180</span></li>
-            <li><span class="mc-leg-label">Ducks at Canadiens Under 7.5</span><span class="mc-price">-210</span></li>
-            <li><span class="mc-leg-label">Capitals ML</span><span class="mc-price">-192</span></li>
+            <li data-game="ncaab-d10-wm-del" data-type="total" data-side="under" data-line="160.5"><span class="mc-leg-label">William &amp; Mary at Delaware Under 160.5</span><span class="mc-price">-180</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nhl-d10-ana-mtl" data-type="total" data-side="under" data-line="7.5"><span class="mc-leg-label">Ducks at Canadiens Under 7.5</span><span class="mc-price">-210</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nhl-d10-wsh-sea" data-type="ml" data-team="away"><span class="mc-leg-label">Capitals ML</span><span class="mc-price">-192</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/0479cfb3-0344-4f0e-94dc-ecf94928f663?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 13</span><span class="mc-odds">+202</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 13</span><span class="mc-odds">+202</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Predators at Canucks Under 7.5</span><span class="mc-price">-260</span></li>
-            <li><span class="mc-leg-label">William &amp; Mary at Delaware Under 160.5</span><span class="mc-price">-180</span></li>
-            <li><span class="mc-leg-label">Trail Blazers +7.5</span><span class="mc-price">-250</span></li>
+            <li data-game="nhl-d10-nsh-van" data-type="total" data-side="under" data-line="7.5"><span class="mc-leg-label">Predators at Canucks Under 7.5</span><span class="mc-price">-260</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="ncaab-d10-wm-del" data-type="total" data-side="under" data-line="160.5"><span class="mc-leg-label">William &amp; Mary at Delaware Under 160.5</span><span class="mc-price">-180</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-por-dal" data-type="spread" data-team="away" data-line="+7.5"><span class="mc-leg-label">Trail Blazers +7.5</span><span class="mc-price">-250</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/71a8efd5-f6ce-48a9-ad4d-b5b699c9b841?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
         </article>
         <article class="mc-card">
-          <div class="mc-head"><span class="mc-title">PARLAY 14</span><span class="mc-odds">+166</span></div>
+          <div class="mc-head"><span class="mc-title">PARLAY 14</span><span class="mc-odds">+166</span><span class="badge waiting mc-status">WAITING</span></div>
           <ul class="mc-legs">
-            <li><span class="mc-leg-label">Predators at Canucks Under 7.5</span><span class="mc-price">-260</span></li>
-            <li><span class="mc-leg-label">Tyrese Maxey Over 19.5 Points</span><span class="mc-price">-226</span></li>
-            <li><span class="mc-leg-label">Brandon Miller Over 14.5 Points</span><span class="mc-price">-303</span></li>
+            <li data-game="nhl-d10-nsh-van" data-type="total" data-side="under" data-line="7.5"><span class="mc-leg-label">Predators at Canucks Under 7.5</span><span class="mc-price">-260</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-det-phi" data-type="prop" data-player="Tyrese Maxey" data-line="19.5"><span class="mc-leg-label">Tyrese Maxey Over 19.5 Points</span><span class="mc-price">-226</span><span class="badge waiting mc-leg-status">WAITING</span></li>
+            <li data-game="nba-d10-nyk-cha" data-type="prop" data-player="Brandon Miller" data-line="14.5"><span class="mc-leg-label">Brandon Miller Over 14.5 Points</span><span class="mc-price">-303</span><span class="badge waiting mc-leg-status">WAITING</span></li>
           </ul>
           <a class="mc-link" href="https://app.outlier.bet/picks/cd984697-8d19-42f8-b029-0142ac2966f5?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">OPEN SLIP ON OUTLIER</a>
           <button class="mc-copy" type="button" data-copy-card>COPY SLIP</button>
@@ -904,8 +864,87 @@
     </div>
   </section>
 
+  <!-- WINNERS PARTY - last tab at the bottom, results tab for the winners -->
+  <section class="dd-section party" id="sec-party" aria-label="Winners party" style="scroll-margin-top:110px">
+    <button class="ddsec-head" type="button" data-ddsec="sec-party" aria-expanded="false">
+      <span class="ddsec-title">WINNERS PARTY</span>
+      <span class="count" id="count-party">0 WINS</span>
+      <span class="ddsec-arrow" aria-hidden="true">▾</span>
+    </button>
+    <div class="ddsec-body">
+    <div class="party-inner">
+    <div class="confetti" aria-hidden="true"><span style="left:1%; background:#22d3ee; animation-duration:4s; animation-delay:0.0s;"></span><span style="left:38%; background:#ff2e88; animation-duration:5s; animation-delay:0.7s;"></span><span style="left:75%; background:#ffd60a; animation-duration:6s; animation-delay:1.4s;"></span><span style="left:15%; background:#39ff6a; animation-duration:7s; animation-delay:2.1s;"></span><span style="left:52%; background:#ff8c1a; animation-duration:8s; animation-delay:2.8s;"></span><span style="left:89%; background:#ffffff; animation-duration:9s; animation-delay:3.5s;"></span><span style="left:29%; background:#22d3ee; animation-duration:4s; animation-delay:4.2s;"></span><span style="left:66%; background:#ff2e88; animation-duration:5s; animation-delay:4.9s;"></span><span style="left:6%; background:#ffd60a; animation-duration:6s; animation-delay:0.0s;"></span><span style="left:43%; background:#39ff6a; animation-duration:7s; animation-delay:0.7s;"></span><span style="left:80%; background:#ff8c1a; animation-duration:8s; animation-delay:1.4s;"></span><span style="left:20%; background:#ffffff; animation-duration:9s; animation-delay:2.1s;"></span><span style="left:57%; background:#22d3ee; animation-duration:4s; animation-delay:2.8s;"></span><span style="left:94%; background:#ff2e88; animation-duration:5s; animation-delay:3.5s;"></span><span style="left:34%; background:#ffd60a; animation-duration:6s; animation-delay:4.2s;"></span><span style="left:71%; background:#39ff6a; animation-duration:7s; animation-delay:4.9s;"></span><span style="left:11%; background:#ff8c1a; animation-duration:8s; animation-delay:0.0s;"></span><span style="left:48%; background:#ffffff; animation-duration:9s; animation-delay:0.7s;"></span><span style="left:85%; background:#22d3ee; animation-duration:4s; animation-delay:1.4s;"></span><span style="left:25%; background:#ff2e88; animation-duration:5s; animation-delay:2.1s;"></span><span style="left:62%; background:#ffd60a; animation-duration:6s; animation-delay:2.8s;"></span><span style="left:2%; background:#39ff6a; animation-duration:7s; animation-delay:3.5s;"></span><span style="left:39%; background:#ff8c1a; animation-duration:8s; animation-delay:4.2s;"></span><span style="left:76%; background:#ffffff; animation-duration:9s; animation-delay:4.9s;"></span></div>
+    <div class="party-inner">
+      <div class="party-head"><h2>WINNERS PARTY</h2><span class="party-count" id="party-count">0 WINS SO FAR</span></div>
+      <p class="party-sub">Every line that wins pops champagne right here. Popping bottles, dancing, partying after the win.</p>
+      <div class="party-stage" aria-hidden="true">
+        <svg class="anim-pop" width="62" height="118" viewBox="0 0 70 130" aria-hidden="true">
+  <g class="anim-cork"><rect x="29" y="4" width="12" height="12" rx="2" fill="#d9a066" stroke="#fff" stroke-width="1.5"/></g>
+  <circle class="bubble" cx="35" cy="2" r="3" fill="#fff" style="animation-delay:.2s"/>
+  <circle class="bubble" cx="27" cy="6" r="2.4" fill="#aee7ff" style="animation-delay:.9s"/>
+  <circle class="bubble" cx="44" cy="4" r="2" fill="#ffd60a" style="animation-delay:1.4s"/>
+  <rect x="28" y="14" width="14" height="12" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
+  <rect x="28" y="24" width="14" height="22" fill="#0d5c2e" stroke="#fff" stroke-width="1.5"/>
+  <path d="M28 46 Q14 54 14 72 L14 118 Q14 126 22 126 L48 126 Q56 126 56 118 L56 72 Q56 54 42 46 Z" fill="#0d5c2e" stroke="#fff" stroke-width="2"/>
+  <rect x="20" y="76" width="30" height="26" rx="2" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
+  <text x="35" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#000" font-family="Rajdhani, sans-serif">POP!</text>
+</svg>
+        <svg class="anim-dance" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
+  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
+  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
+  <rect x="31" y="30" width="18" height="34" rx="7" fill="#ff2e88" stroke="#fff" stroke-width="2"/>
+  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
+  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
+</svg>
+        <svg class="anim-dance2" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
+  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
+  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
+  <rect x="31" y="30" width="18" height="34" rx="7" fill="#22d3ee" stroke="#fff" stroke-width="2"/>
+  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
+  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
+</svg>
+        <svg class="anim-dance" width="72" height="104" viewBox="0 0 80 110" aria-hidden="true">
+  <circle cx="40" cy="16" r="11" fill="#e8b88a" stroke="#fff" stroke-width="2"/>
+  <path d="M29 12 Q30 4 40 4 Q50 5 51 12 Q46 7 40 7 Q34 7 29 12Z" fill="#222"/>
+  <rect x="31" y="30" width="18" height="34" rx="7" fill="#ffd60a" stroke="#fff" stroke-width="2"/>
+  <line x1="33" y1="36" x2="16" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="47" y1="36" x2="64" y2="20" stroke="#e8b88a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="33" y="64" width="7" height="30" rx="3" fill="#fff"/>
+  <rect x="41" y="64" width="7" height="30" rx="3" fill="#fff"/>
+</svg>
+        <svg class="anim-pop" width="62" height="118" viewBox="0 0 70 130" aria-hidden="true">
+  <g class="anim-cork"><rect x="29" y="4" width="12" height="12" rx="2" fill="#d9a066" stroke="#fff" stroke-width="1.5"/></g>
+  <circle class="bubble" cx="35" cy="2" r="3" fill="#fff" style="animation-delay:.2s"/>
+  <circle class="bubble" cx="27" cy="6" r="2.4" fill="#aee7ff" style="animation-delay:.9s"/>
+  <circle class="bubble" cx="44" cy="4" r="2" fill="#ffd60a" style="animation-delay:1.4s"/>
+  <rect x="28" y="14" width="14" height="12" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
+  <rect x="28" y="24" width="14" height="22" fill="#0d5c2e" stroke="#fff" stroke-width="1.5"/>
+  <path d="M28 46 Q14 54 14 72 L14 118 Q14 126 22 126 L48 126 Q56 126 56 118 L56 72 Q56 54 42 46 Z" fill="#0d5c2e" stroke="#fff" stroke-width="2"/>
+  <rect x="20" y="76" width="30" height="26" rx="2" fill="#ffd60a" stroke="#fff" stroke-width="1.5"/>
+  <text x="35" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#000" font-family="Rajdhani, sans-serif">POP!</text>
+</svg>
+      </div>
+      <div id="party-wins" class="party-wins">
+        <p class="empty-note">No wins yet. The party starts after tipoff.</p>
+      </div>
+      <div class="party-highlights">
+        <h3>TOP HIGHLIGHTS</h3>
+        <div id="party-highlights">
+          <p class="empty-note">Top scorers show up here once the games tip.</p>
+        </div>
+      </div>
+
+    </div>
+    </div>
+    </div>
+  </section>
+
     <footer class="foot">
-    Lines are the exact picks for Thursday, December 10, 2026, with scores from the ESPN scoreboard feed. While a game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, cards show the tip time. After the final, picks show WON or LOST right away. If the feed cannot be reached, the cards keep showing start times until it connects.
+    Lines are the exact picks for Thursday, December 10, 2026, with scores from the ESPN scoreboard feed. While a game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, cards show the tip time. After the final, picks show WON or LOST right away. If the feed cannot be reached, the cards keep showing start times until it connects. Parlay slips track live too: each leg shows WON, LOST, WINNING, or WAITING, and each slip shows WON, LOST, LIVE, or WAITING. The Winners Party is the last tab at the bottom, with the night's top scorers.
   </footer>
 </div>
 
@@ -1643,6 +1682,7 @@ var GAMES = [
 /* live state per game: { state:'pre'|'in'|'post', awayScore, homeScore, detail, clock, eventId } */
 var liveState = {};
 var propPoints = {}; /* normalized player name -> points */
+var propNames = {}; /* normalized player name -> display name */
 var prevPickStatus = {};
 
 function normName(s){ return (s||"").toLowerCase().replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim(); }
@@ -1829,6 +1869,7 @@ function render(){
   document.getElementById("st-won").textContent = wonCount;
   document.getElementById("st-lost").textContent = lostCount;
   renderParty(partyRows);
+  renderHighlights();
 }
 
 function setSectionCount(id, n, one, many){
@@ -1844,6 +1885,8 @@ function renderParty(rows){
   var cnt = document.getElementById("party-count");
   if(!box) return;
   if(cnt) cnt.textContent = rows.length + (rows.length === 1 ? " WIN SO FAR" : " WINS SO FAR");
+  var cp = document.getElementById("count-party");
+  if(cp) cp.textContent = rows.length + (rows.length === 1 ? " WIN" : " WINS");
   if(!rows.length){
     box.innerHTML = '<p class="empty-note">No wins yet. The party starts after tipoff.</p>';
     return;
@@ -1853,6 +1896,24 @@ function renderParty(rows){
   }).join("");
 }
 
+
+function renderHighlights(){
+  /* Top 3 NBA scorers of the night, from the live box scores. Top ones only. */
+  var box = document.getElementById("party-highlights");
+  if(!box) return;
+  var rows = Object.keys(propPoints).map(function(k){
+    return { name: propNames[k] || k, pts: propPoints[k] };
+  }).filter(function(r){ return r.pts > 0; })
+    .sort(function(a, b){ return b.pts - a.pts; })
+    .slice(0, 3);
+  if(!rows.length){
+    box.innerHTML = '<p class="empty-note">Top scorers show up here once the games tip.</p>';
+    return;
+  }
+  box.innerHTML = rows.map(function(r){
+    return '<div class="hl-row"><span class="hl-name">' + escHtml(r.name) + '</span><span class="hl-text">got ' + r.pts + ' points</span></div>';
+  }).join("");
+}
 
 function matchEvent(g, events){
   if(g.solo) return null;
@@ -1916,7 +1977,11 @@ function fetchPropPoints(eventId){
           (statBlock.athletes || []).forEach(function(a){
             if(!a.athlete || !a.stats) return;
             var pts = parseInt(a.stats[ptsIdx], 10);
-            if(!isNaN(pts)) propPoints[normName(a.athlete.displayName || a.athlete.shortName || "")] = pts;
+            if(!isNaN(pts)){
+              var nk = normName(a.athlete.displayName || a.athlete.shortName || "");
+              propPoints[nk] = pts;
+              propNames[nk] = a.athlete.displayName || a.athlete.shortName || "";
+            }
           });
         });
       });
@@ -1986,6 +2051,57 @@ buildCards();
 render();
 poll();
 document.getElementById("refresh-btn").addEventListener("click", poll);
+</script>
+<script>
+/* Live parlay tracking: grades every max-combo leg with the same evalPick()
+   and liveState the game cards use, on the same ESPN feed cycle. */
+(function(){
+  "use strict";
+  function findGame(id){
+    for(var i = 0; i < GAMES.length; i++){ if(GAMES[i].id === id) return GAMES[i]; }
+    return null;
+  }
+  window.refreshParlays = function(){
+    var won = 0, lost = 0, live = 0, waiting = 0;
+    document.querySelectorAll(".mc-card").forEach(function(card){
+      var anyLost = false, allWon = true, anyLive = false, anyDecided = false, anyWon = false;
+      card.querySelectorAll(".mc-legs li").forEach(function(li){
+        var badge = li.querySelector(".mc-leg-status");
+        var g = findGame(li.getAttribute("data-game"));
+        if(!g || !badge) return;
+        var p = { type: li.getAttribute("data-type"), label: "" };
+        if(p.type === "total"){ p.side = li.getAttribute("data-side"); p.line = parseFloat(li.getAttribute("data-line")); }
+        if(p.type === "spread" || p.type === "ml"){ p.team = li.getAttribute("data-team"); }
+        if(p.type === "spread"){ p.line = parseFloat(li.getAttribute("data-line")); }
+        if(p.type === "prop"){ p.player = li.getAttribute("data-player"); p.line = parseFloat(li.getAttribute("data-line")); }
+        var st = liveState[li.getAttribute("data-game")] || { state:"pre", awayScore:0, homeScore:0, detail:"" };
+        var r = evalPick(g, p, st);
+        badge.textContent = r.badgeText;
+        badge.className = "badge mc-leg-status " + r.badgeCls;
+        /* A busted Under is dead even before the final, so it kills the slip. */
+        var kills = r.status === "lost" || (p.type === "total" && r.status === "losing");
+        if(kills) anyLost = true;
+        if(r.status !== "won" && r.status !== "push") allWon = false;
+        if(r.status === "won" || r.status === "push") anyWon = true;
+        if(r.status === "winning" || r.status === "losing" || r.status === "chasing" || r.status === "tied") anyLive = true;
+        if(r.status === "won" || r.status === "lost" || r.status === "push") anyDecided = true;
+      });
+      var sb = card.querySelector(".mc-status");
+      var status, cls;
+      if(anyLost){ status = "LOST"; cls = "lost"; lost++; }
+      else if(allWon && anyDecided){ status = "WON"; cls = "won"; won++; }
+      else if(anyLive){ status = "LIVE"; cls = "winning"; live++; }
+      else if(anyWon){ status = "WINNING"; cls = "winning"; live++; }
+      else { status = "WAITING"; cls = "waiting"; waiting++; }
+      if(sb){ sb.textContent = status; sb.className = "badge mc-status " + cls; }
+      card.classList.toggle("is-won", status === "WON");
+      card.classList.toggle("is-lost", status === "LOST");
+    });
+    var sum = document.getElementById("mc-summary");
+    if(sum) sum.textContent = won + " WON - " + lost + " LOST - " + live + " LIVE - " + waiting + " WAITING";
+  };
+  window.refreshParlays();
+})();
 </script>
 <script>
 /* Status sections accordion + parlay copy buttons */
