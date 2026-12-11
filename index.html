@@ -506,6 +506,25 @@
   .dd-section.is-open .ddsec-body{ display:block; }
   .empty-note{ background:#000; border:2px dashed var(--line); padding:16px; font-weight:700; font-size:17px; letter-spacing:.5px; margin:4px 0; color:#fff; }
 
+  /* ---------- All-time Records table (sortable + filters) ---------- */
+  .rec-summary{ background:#000; border:2px solid var(--yellow); padding:12px 14px; font-weight:800; font-size:19px; letter-spacing:1px; color:#fff; margin:2px 0 12px; }
+  .rec-summary .gold{ color:var(--yellow); }
+  .rec-filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .rec-filters label{ display:flex; flex-direction:column; gap:4px; font-weight:800; font-size:13px; letter-spacing:2px; color:#fff; }
+  .rec-filters select{ background:var(--panel2); color:#fff; border:2px solid #fff; padding:8px 10px; font-family:"Rajdhani",sans-serif; font-size:16px; font-weight:700; min-width:150px; }
+  .rec-table-wrap{ overflow-x:auto; }
+  table.rec-table{ width:100%; border-collapse:collapse; background:#000; }
+  .rec-table th, .rec-table td{ border:2px solid var(--line); padding:8px 10px; text-align:left; color:#fff; font-size:16px; white-space:nowrap; }
+  .rec-table th{ background:var(--panel2); }
+  .rec-table th button{ background:none; border:0; color:#fff; font-family:"Rajdhani",sans-serif; font-size:16px; font-weight:800; letter-spacing:1px; cursor:pointer; padding:0; text-transform:uppercase; }
+  .rec-table th button:hover, .rec-table th button:focus-visible{ color:var(--cyan); outline:2px solid var(--cyan); outline-offset:1px; }
+  .rec-table td.num, .rec-table th.num{ text-align:right; }
+  .rec-table tr.rec-overall td{ background:var(--panel2); font-weight:800; }
+  .rec-table tr.rec-sport-overall td{ font-weight:800; }
+  .rec-table tbody tr:hover td{ background:var(--panel2); }
+  .rec-count{ font-weight:700; font-size:15px; letter-spacing:1px; color:#fff; margin:10px 0 0; }
+  .rec-note{ font-size:15px; color:#fff; opacity:.9; margin:6px 0 0; }
+
   /* ---------- Winners Party celebration area ---------- */
   .party{ position:relative; overflow:hidden; margin-top:18px; border:3px solid var(--yellow); background:linear-gradient(180deg,#2a0a2e,#0e1430 70%); box-shadow:0 0 0 3px #000, 0 0 26px rgba(255,214,10,.35); }
   .party-inner{ position:relative; z-index:3; padding:16px 14px 18px; }
@@ -588,12 +607,14 @@
           <button type="button" data-scroll="parlay-tracker" role="menuitem">Parlay Tracker</button>
           <button type="button" data-scroll="sec-party" role="menuitem">Winners Party</button>
           <button type="button" data-scroll="records-box" role="menuitem">Season Records</button>
+          <button type="button" data-scroll="sec-records" role="menuitem">All-Time Records</button>
         </div>
       </div>
 
       <button class="menu-btn primary" type="button" id="menu-parlays">Parlays</button>
       <button class="menu-btn" type="button" data-scroll="sec-wins">Wins</button>
       <button class="menu-btn primary" type="button" data-scroll="sec-party">Winners Party</button>
+      <button class="menu-btn" type="button" data-scroll="sec-records">Records</button>
     </nav>
   </div>
 
@@ -897,6 +918,65 @@
     <div class="ddsec-body">
       <p class="empty-note" id="empty-wins">No wins yet, check back after tipoff.</p>
       <div class="party-wins" id="games-wins"></div>
+    </div>
+  </section>
+
+  <!-- ALL-TIME RECORDS - sortable table by sport and market -->
+  <section class="dd-section" id="sec-records" style="scroll-margin-top:110px">
+    <button class="ddsec-head" type="button" data-ddsec="sec-records" aria-expanded="false">
+      <span class="ddsec-title">RECORDS</span>
+      <span class="count">902-409</span>
+      <span class="ddsec-arrow" aria-hidden="true">▾</span>
+    </button>
+    <div class="ddsec-body">
+      <p class="rec-summary">ALL-TIME <span class="gold">902-409 (68.8%)</span> THROUGH DEC 10, 2026</p>
+      <div class="rec-filters">
+        <label>SPORT
+          <select id="rec-filter-sport" aria-label="Filter by sport">
+            <option value="All">All Sports</option>
+            <option value="NBA">NBA</option>
+            <option value="NHL">NHL</option>
+            <option value="College Basketball">College Basketball</option>
+            <option value="College Football">College Football</option>
+            <option value="NFL">NFL</option>
+            <option value="Overall">Overall</option>
+          </select>
+        </label>
+        <label>MARKET
+          <select id="rec-filter-market" aria-label="Filter by market">
+            <option value="All">All Markets</option>
+            <option value="Totals">Totals</option>
+            <option value="Spreads">Spreads</option>
+            <option value="Moneylines">Moneylines</option>
+            <option value="Player Props">Player Props</option>
+            <option value="Overall">Overall</option>
+          </select>
+        </label>
+        <label>SIDE
+          <select id="rec-filter-side" aria-label="Filter by side">
+            <option value="All">All Sides</option>
+            <option value="Over">Over</option>
+            <option value="Under">Under</option>
+          </select>
+        </label>
+      </div>
+      <div class="rec-table-wrap">
+        <table class="rec-table" id="rec-table">
+          <thead>
+            <tr>
+              <th><button type="button" data-sort="sport">Sport <span class="sort-ind"></span></button></th>
+              <th><button type="button" data-sort="market">Market <span class="sort-ind"></span></button></th>
+              <th><button type="button" data-sort="side">Side <span class="sort-ind"></span></button></th>
+              <th class="num"><button type="button" data-sort="wins">Wins <span class="sort-ind"></span></button></th>
+              <th class="num"><button type="button" data-sort="losses">Losses <span class="sort-ind"></span></button></th>
+              <th class="num"><button type="button" data-sort="pct">Win % <span class="sort-ind"></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="rec-tbody"></tbody>
+        </table>
+      </div>
+      <p class="rec-count" id="rec-count"></p>
+      <p class="rec-note">All-time through Dec 10, 2026 finals. Only lines actually posted and graded count. College Basketball totals are all Unders, no Over totals ever posted.</p>
     </div>
   </section>
 
@@ -2805,6 +2885,111 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
       btn.textContent = collapsed ? "Show ▾" : "Hide ▴";
     });
   });
+})();
+</script>
+<script>
+/* All-time Records table: sortable + filters. Numbers are the official
+   all-time records through Dec 10, 2026, reconciled to 902-409 (68.8%). */
+(function(){
+  var RECORDS = [
+    {sport:"NBA", market:"Totals", side:"All", wins:47, losses:34, pct:58.0},
+    {sport:"NBA", market:"Totals", side:"Over", wins:9, losses:9, pct:50.0},
+    {sport:"NBA", market:"Totals", side:"Under", wins:38, losses:25, pct:60.3},
+    {sport:"NBA", market:"Spreads", side:"All", wins:53, losses:51, pct:51.0},
+    {sport:"NBA", market:"Moneylines", side:"All", wins:32, losses:20, pct:61.5},
+    {sport:"NBA", market:"Player Props", side:"All", wins:386, losses:131, pct:74.7},
+    {sport:"NBA", market:"Overall", side:"All", wins:518, losses:236, pct:68.7},
+    {sport:"NHL", market:"Totals", side:"All", wins:53, losses:15, pct:77.9},
+    {sport:"NHL", market:"Totals", side:"Over", wins:16, losses:5, pct:76.2},
+    {sport:"NHL", market:"Totals", side:"Under", wins:37, losses:10, pct:78.7},
+    {sport:"NHL", market:"Moneylines", side:"All", wins:15, losses:6, pct:71.4},
+    {sport:"NHL", market:"Overall", side:"All", wins:68, losses:21, pct:76.4},
+    {sport:"College Basketball", market:"Totals", side:"All", wins:106, losses:56, pct:65.4},
+    {sport:"College Basketball", market:"Totals", side:"Under", wins:106, losses:56, pct:65.4},
+    {sport:"College Basketball", market:"Spreads", side:"All", wins:78, losses:36, pct:68.4},
+    {sport:"College Basketball", market:"Moneylines", side:"All", wins:108, losses:46, pct:70.1},
+    {sport:"College Basketball", market:"Overall", side:"All", wins:292, losses:138, pct:67.9},
+    {sport:"College Football", market:"Totals", side:"All", wins:15, losses:6, pct:71.4},
+    {sport:"College Football", market:"Totals", side:"Over", wins:7, losses:2, pct:77.8},
+    {sport:"College Football", market:"Totals", side:"Under", wins:8, losses:4, pct:66.7},
+    {sport:"College Football", market:"Overall", side:"All", wins:15, losses:6, pct:71.4},
+    {sport:"NFL", market:"Totals", side:"All", wins:5, losses:3, pct:62.5},
+    {sport:"NFL", market:"Totals", side:"Over", wins:1, losses:1, pct:50.0},
+    {sport:"NFL", market:"Totals", side:"Under", wins:4, losses:2, pct:66.7},
+    {sport:"NFL", market:"Spreads", side:"All", wins:3, losses:3, pct:50.0},
+    {sport:"NFL", market:"Moneylines", side:"All", wins:1, losses:2, pct:33.3},
+    {sport:"NFL", market:"Overall", side:"All", wins:9, losses:8, pct:52.9},
+    {sport:"Overall", market:"Totals", side:"All", wins:226, losses:114, pct:66.5},
+    {sport:"Overall", market:"Totals", side:"Over", wins:33, losses:17, pct:66.0},
+    {sport:"Overall", market:"Totals", side:"Under", wins:193, losses:97, pct:66.6},
+    {sport:"Overall", market:"Spreads", side:"All", wins:134, losses:90, pct:59.8},
+    {sport:"Overall", market:"Moneylines", side:"All", wins:156, losses:74, pct:67.8},
+    {sport:"Overall", market:"Player Props", side:"All", wins:386, losses:131, pct:74.7},
+    {sport:"Overall", market:"Overall", side:"All", wins:902, losses:409, pct:68.8}
+  ];
+  var tbody = document.getElementById("rec-tbody");
+  var countEl = document.getElementById("rec-count");
+  if(!tbody) return;
+  var sortKey = null, sortDir = 1;
+
+  function filtered(){
+    var s = document.getElementById("rec-filter-sport").value;
+    var m = document.getElementById("rec-filter-market").value;
+    var d = document.getElementById("rec-filter-side").value;
+    return RECORDS.filter(function(r){
+      if(s !== "All" && r.sport !== s) return false;
+      if(m !== "All" && r.market !== m) return false;
+      if(d !== "All" && r.side !== d) return false;
+      return true;
+    });
+  }
+  function render(){
+    var rows = filtered();
+    if(sortKey){
+      var num = (sortKey === "wins" || sortKey === "losses" || sortKey === "pct");
+      rows = rows.slice().sort(function(a, b){
+        var x = a[sortKey], y = b[sortKey];
+        if(num) return (x - y) * sortDir;
+        return String(x).localeCompare(String(y)) * sortDir;
+      });
+    }
+    var html = "";
+    if(!rows.length){
+      html = '<tr><td colspan="6">No rows match these filters.</td></tr>';
+    } else {
+      rows.forEach(function(r){
+        var cls = "";
+        if(r.sport === "Overall" && r.market === "Overall") cls = "rec-overall";
+        else if(r.market === "Overall") cls = "rec-sport-overall";
+        html += '<tr class="' + cls + '"><td>' + r.sport + '</td><td>' + r.market + '</td><td>' + r.side + '</td>' +
+          '<td class="num">' + r.wins + '</td><td class="num">' + r.losses + '</td>' +
+          '<td class="num">' + r.pct.toFixed(1) + '%</td></tr>';
+      });
+    }
+    tbody.innerHTML = html;
+    countEl.textContent = "Showing " + rows.length + " of " + RECORDS.length + " rows";
+    document.querySelectorAll("#rec-table th button").forEach(function(btn){
+      var ind = btn.querySelector(".sort-ind");
+      if(ind) ind.textContent = (btn.getAttribute("data-sort") === sortKey) ? (sortDir === 1 ? " \u25B2" : " \u25BC") : "";
+    });
+  }
+  ["rec-filter-sport", "rec-filter-market", "rec-filter-side"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("change", render);
+  });
+  document.querySelectorAll("#rec-table th button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-sort");
+      if(sortKey === key){
+        sortDir = -sortDir;
+      } else {
+        sortKey = key;
+        sortDir = (key === "wins" || key === "losses" || key === "pct") ? -1 : 1;
+      }
+      render();
+    });
+  });
+  render();
 })();
 </script>
 </body>
