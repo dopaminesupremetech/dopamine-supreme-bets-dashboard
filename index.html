@@ -106,7 +106,6 @@
   .nba .sport-head{ border-color:var(--orange); }
   .nhl .sport-head{ border-color:var(--white); }
   .ncaab .sport-head{ border-color:var(--white); }
-  .ncaaf .sport-head{ border-color:var(--white); }
   .nfl .sport-head{ border-color:var(--white); }
   .sport-head h2, .sport-head .count{ color:var(--white); }
 
@@ -229,6 +228,13 @@
     background:var(--orange); border:1.5px solid #5b2c00;
   }
   .mini.rink .ball{ background:#111; border-color:#fff; width:10px; height:10px; }
+  .mini.field{
+    background:
+      repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,.55) 46px 48px),
+      linear-gradient(90deg, transparent 49.4%, rgba(255,255,255,.8) 49.4%, rgba(255,255,255,.8) 50.6%, transparent 50.6%),
+      #176b35;
+  }
+  .mini.field .ball{ background:#7a3b12; border-color:#fff; width:15px; height:9px; border-radius:50%; }
   .mini.is-live .token.a{ animation:playmove 3.4s ease-in-out infinite alternate; }
   .mini.is-live .token.h{ animation:playmove 2.9s ease-in-out infinite alternate-reverse; }
   .mini.is-live .ball{ animation:ballmove 2.2s ease-in-out infinite alternate; }
@@ -558,11 +564,11 @@
       <div class="dd">
         <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-picks" id="menu-picks">Today's Picks ▾</button>
         <div class="dd-panel" id="dd-picks" hidden role="menu" aria-label="Today's picks by sport">
-          <span class="dd-note">Saturday, Dec 12 only. Today only on this board.</span>
-          <button type="button" data-scroll="all-picks" role="menuitem">NBA - 32 Picks - 8 Games</button>
-          <button type="button" data-scroll="sport-nhl" role="menuitem">NHL - 13 Picks - 10 Games</button>
-          <button type="button" data-scroll="sport-ncaab" role="menuitem">College Basketball - 88 Picks - 63 Games</button>
-          <button type="button" data-scroll="sport-ncaaf" role="menuitem">College Football - 1 Pick - 1 Game</button>
+          <span class="dd-note">Sunday, Dec 13 only. Today only on this board.</span>
+          <button type="button" data-scroll="all-picks" role="menuitem">NBA - 15 Picks - 6 Games</button>
+          <button type="button" data-scroll="sport-nhl" role="menuitem">NHL - 6 Picks - 4 Games</button>
+          <button type="button" data-scroll="sport-ncaab" role="menuitem">College Basketball - 20 Picks - 13 Games</button>
+          <button type="button" data-scroll="sport-nfl" role="menuitem">NFL - 4 Picks - 4 Games</button>
           <button type="button" data-scroll="parlay-tracker" role="menuitem">Today's Parlays</button>
         </div>
       </div>
@@ -582,7 +588,7 @@
         <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-more">More ▾</button>
         <div class="dd-panel" id="dd-more" hidden role="menu" aria-label="More sections">
           <button type="button" data-scroll="parlay-tracker" role="menuitem">Parlay Tracker</button>
-          <button type="button" data-scroll="sport-ncaaf" role="menuitem">College Football</button>
+          <button type="button" data-scroll="sport-nfl" role="menuitem">NFL</button>
           <button type="button" data-scroll="wins" role="menuitem">Wins</button>
           <button type="button" data-scroll="records" role="menuitem">Records</button>
           <button type="button" data-scroll="winners-party" role="menuitem">Winners Party</button>
@@ -596,7 +602,7 @@
     </nav>
   </div>
 
-  <div class="today-banner" role="status"><span><strong>Today only - Sat, Dec 12, 2026</strong> &nbsp;·&nbsp; 134 picks on the board</span><span>Today only</span></div>
+  <div class="today-banner" role="status"><span><strong>Today only - Sun, Dec 13, 2026</strong> &nbsp;·&nbsp; 45 picks on the board</span><span>Today only</span></div>
 
   <!-- Floating pinned Home - always on screen -->
   <button class="home-float" type="button" id="home-float-btn" aria-label="Home - back to top, always pinned here"><span class="arr" aria-hidden="true">↑</span> HOME</button>
@@ -604,10 +610,10 @@
   <!-- HUD -->
   <header class="hud">
     <h1>PICKS ARENA</h1>
-    <div class="date-line">Saturday, December 12, 2026 - Dec 12, 2026 - Today Only</div>
-    <p class="season-line">Season 915-419 (68.6%) | NBA 519-237 | NHL 72-23 | College Basketball 300-145 | College Football 15-6 | NFL 9-8</p>
+    <div class="date-line">Sunday, December 13, 2026 - Dec 13, 2026 - Today Only</div>
+    <p class="season-line">Season 1012-456 (68.9%) | NBA 540-248 | NHL 83-25 | College Basketball 364-169 | College Football 16-6 | NFL 9-8</p>
     <div class="hud-stats">
-      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">134</span><span class="lbl">Total Picks</span></button>
+      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">45</span><span class="lbl">Total Picks</span></button>
       <button class="stat" type="button" id="stat-btn-live" data-jump="live" aria-label="Jump to live games"><span class="num" id="st-live">0</span><span class="lbl">Live Now</span></button>
       <button class="stat" type="button" id="stat-btn-winning" data-jump="winning" aria-label="Jump to winning picks"><span class="num" id="st-winning">0</span><span class="lbl">Winning Now</span></button>
       <button class="stat" type="button" id="stat-btn-won" data-jump="won" aria-label="Jump to won picks"><span class="num" id="st-won">0</span><span class="lbl">Won</span></button>
@@ -631,234 +637,285 @@
 
   <!-- NBA -->
   <section class="sport nba" id="all-picks" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>NBA</h2><span class="count">32 PICKS - 8 GAMES</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide ▴</button></div>
+    <div class="sport-head"><h2>NBA</h2><span class="count">15 PICKS - 6 GAMES</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide ▴</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Shootaround - Pregame</span>
       <div class="floor"></div>
       <div class="crew">
         <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Bucks player dribbling">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Celtics player dribbling">
+            
             <g class="anim-bob">
-              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#e8b88a"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
-              <rect x="30" y="30" width="36" height="35" rx="5" fill="#111111" stroke="#c4ced4" stroke-width="1.5"/><text x="48" y="52" font-size="10" class="jersey-num">BUCKS</text>
-              <rect x="33" y="65" width="30" height="13" fill="#2456a6"/><rect x="35" y="78" width="8" height="23" fill="#e8b88a"/><rect x="53" y="78" width="8" height="23" fill="#e8b88a"/>
+              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#8a4a1f"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
+              <rect x="27" y="30" width="42" height="35" rx="5" fill="#007a33" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="8.5" class="jersey-num">CELTICS</text>
+              <rect x="16" y="36" width="15" height="5" fill="#8a4a1f" transform="rotate(28 30 36)"/><rect x="65" y="36" width="15" height="5" fill="#8a4a1f" transform="rotate(-28 66 36)"/>
+              <rect x="32" y="65" width="32" height="13" fill="#007a33" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#8a4a1f"/><rect x="53" y="78" width="8" height="23" fill="#8a4a1f"/>
+              <rect x="31" y="100" width="14" height="5" fill="#fff"/><rect x="52" y="100" width="14" height="5" fill="#fff"/>
             </g>
-            <circle class="anim-dribble-ball" cx="78" cy="86" r="8" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/>
+            <circle class="anim-dribble-ball" cx="80" cy="84" r="8" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/><path d="M72 84 H88 M80 76 V92" stroke="#5b2c00" stroke-width="1.2"/>
           </svg>
-          <span class="name">Bucks</span><span class="act">Dribbling</span>
+          <span class="name">Celtics</span><span class="act">Dribbling</span>
         </div>
         <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Knicks player shooting">
-            <rect x="68" y="4" width="24" height="4" fill="#ddd"/><rect x="88" y="4" width="3" height="16" fill="#ddd"/>
-            <ellipse cx="34" cy="15" rx="9" ry="11" fill="#8a4a1f"/><path d="M25 10 Q27 1 35 2 Q43 3 43 11 Q38 6 33 6 Q28 6 25 10Z" fill="#0a0a0a"/>
-            <rect x="20" y="27" width="30" height="38" rx="4" fill="#1d428a" stroke="#fff" stroke-width="1.5"/><text x="35" y="50" font-size="8" class="jersey-num">KNICKS</text>
-            <rect x="23" y="65" width="24" height="12" fill="#1d428a"/><rect x="25" y="77" width="7" height="26" fill="#8a4a1f"/><rect x="38" y="77" width="7" height="26" fill="#8a4a1f"/>
-            <g class="anim-arm"><rect x="46" y="31" width="17" height="5" fill="#8a4a1f"/></g>
-            <circle class="anim-shoot-ball" cx="66" cy="26" r="6.5" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/>
-          </svg>
-          <span class="name">Knicks</span><span class="act">Shooting</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Bucks player ready">
-            <g class="anim-bob">
-              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#f0c297"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#3a2410"/>
-              <rect x="30" y="30" width="36" height="35" rx="5" fill="#111111" stroke="#c4ced4" stroke-width="1.5"/><text x="48" y="52" font-size="9" class="jersey-num">BUCKS</text>
-              <rect x="33" y="65" width="30" height="13" fill="#c4ced4"/><rect x="35" y="78" width="8" height="23" fill="#f0c297"/><rect x="53" y="78" width="8" height="23" fill="#f0c297"/>
-            </g>
-          </svg>
-          <span class="name">Bucks</span><span class="act">Ready</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Knicks player running drills">
-            <g class="anim-run">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Nets player shooting">
+            <rect x="68" y="4" width="24" height="4" fill="#ddd"/><rect x="88" y="4" width="3" height="16" fill="#ddd"/><path d="M70 8 L76 22 L84 8" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <g>
               <ellipse cx="48" cy="17" rx="10" ry="11" fill="#6b3a17"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
-              <rect x="30" y="30" width="36" height="35" rx="5" fill="#1d428a" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="9" class="jersey-num">KNICKS</text>
-              <rect x="33" y="65" width="30" height="13" fill="#000"/><rect x="34" y="78" width="8" height="22" fill="#6b3a17" transform="rotate(14 38 78)"/><rect x="54" y="78" width="8" height="22" fill="#6b3a17" transform="rotate(-18 58 78)"/>
-              <rect x="31" y="100" width="13" height="5" fill="#fff"/><rect x="52" y="100" width="13" height="5" fill="#fff"/>
+              <rect x="27" y="30" width="42" height="35" rx="5" fill="#111111" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="8.5" class="jersey-num">NETS</text>
+              <g class="anim-arm"><rect x="58" y="34" width="20" height="5" fill="#6b3a17"/></g>
+              <rect x="32" y="65" width="32" height="13" fill="#111111" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#6b3a17"/><rect x="53" y="78" width="8" height="23" fill="#6b3a17"/>
+              <rect x="31" y="100" width="14" height="5" fill="#fff"/><rect x="52" y="100" width="14" height="5" fill="#fff"/>
             </g>
+            <circle class="anim-shoot-ball" cx="62" cy="28" r="6.5" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/>
           </svg>
-          <span class="name">Knicks</span><span class="act">Drills</span>
+          <span class="name">Nets</span><span class="act">Shooting</span>
+        </div>
+        <div class="char">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Thunder player drills">
+            
+            <g class="anim-run" style="animation-delay:.4s">
+              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#c68642"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
+              <rect x="27" y="30" width="42" height="35" rx="5" fill="#007ac1" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="8.5" class="jersey-num">THUNDER</text>
+              <rect x="16" y="36" width="15" height="5" fill="#c68642" transform="rotate(28 30 36)"/><rect x="65" y="36" width="15" height="5" fill="#c68642" transform="rotate(-28 66 36)"/>
+              <rect x="32" y="65" width="32" height="13" fill="#007ac1" stroke="#fff" stroke-width="1"/><rect x="34" y="78" width="8" height="22" fill="#c68642" transform="rotate(14 38 78)"/><rect x="54" y="78" width="8" height="22" fill="#c68642" transform="rotate(-18 58 78)"/>
+              <rect x="31" y="100" width="14" height="5" fill="#fff"/><rect x="52" y="100" width="14" height="5" fill="#fff"/>
+            </g>
+            
+          </svg>
+          <span class="name">Thunder</span><span class="act">Drills</span>
+        </div>
+        <div class="char">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Pelicans player ready">
+            
+            <g class="anim-bob" style="animation-delay:.6s">
+              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#5c2e12"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
+              <rect x="27" y="30" width="42" height="35" rx="5" fill="#0c2340" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="8.5" class="jersey-num">PELICANS</text>
+              <rect x="16" y="36" width="15" height="5" fill="#5c2e12" transform="rotate(28 30 36)"/><rect x="65" y="36" width="15" height="5" fill="#5c2e12" transform="rotate(-28 66 36)"/>
+              <rect x="32" y="65" width="32" height="13" fill="#0c2340" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#5c2e12"/><rect x="53" y="78" width="8" height="23" fill="#5c2e12"/>
+              <rect x="31" y="100" width="14" height="5" fill="#fff"/><rect x="52" y="100" width="14" height="5" fill="#fff"/>
+            </g>
+            <circle class="anim-pass" cx="48" cy="42" r="7" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/>
+          </svg>
+          <span class="name">Pelicans</span><span class="act">Ready</span>
         </div>
       </div>
     </div>
-    <div class="section-extra"><span>Totals 6 &nbsp;·&nbsp; Spreads 4 &nbsp;·&nbsp; Moneyline 2 &nbsp;·&nbsp; Player Props 20</span><a class="slip-link" href="https://lnk.bet/t/j6TScJLO" target="_blank" rel="noopener">View Props Slip</a></div>
+    <div class="section-extra"><span>Totals 3 &nbsp;·&nbsp; Spreads 1 &nbsp;·&nbsp; Moneyline 3 &nbsp;·&nbsp; Player Props 8</span><a class="slip-link" href="https://app.outlier.bet/picks/8e988215-a0d9-408c-848c-7ed261716924?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">View Props Slip</a></div>
     <div class="games" id="games-nba"></div>
   </section>
 
   <!-- NHL -->
   <section class="sport nhl" id="sport-nhl" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>NHL</h2><span class="count">13 PICKS - 10 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-nhl" aria-expanded="true">Hide ▴</button></div>
+    <div class="sport-head"><h2>NHL</h2><span class="count">6 PICKS - 4 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-nhl" aria-expanded="true">Hide ▴</button></div>
     <div class="arena rink" aria-hidden="true">
       <span class="tag">Morning Skate - Pregame</span>
       <div class="floor"></div>
       <div class="crew">
         <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Penguins player skating">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Bruins player skating">
             <g class="anim-skate">
-              <ellipse cx="44" cy="16" rx="9" ry="10" fill="#e8b88a"/>
-              <path d="M33 12 Q44 0 55 12 L55 8 Q44 -2 33 8Z" fill="#151515" stroke="#fff" stroke-width="1"/>
-              <circle cx="41" cy="16" r="1.2" fill="#000"/><circle cx="48" cy="16" r="1.2" fill="#000"/>
-              <rect x="28" y="28" width="34" height="36" rx="5" fill="#151515" stroke="#fff" stroke-width="1.5"/>
-              <text x="45" y="53" font-size="11" class="jersey-num">GO</text>
-              <rect x="66" y="28" width="16" height="20" rx="3" fill="#151515" stroke="#fff" stroke-width="1"/><text x="74" y="43" font-size="8" class="jersey-num">GO</text>
-              <rect x="31" y="64" width="28" height="18" fill="#111"/><rect x="32" y="82" width="7" height="20" fill="#111" transform="rotate(12 35 82)"/><rect x="50" y="82" width="7" height="20" fill="#111" transform="rotate(-12 53 82)"/>
-              <rect x="54" y="34" width="26" height="4" fill="#8a5a2b" transform="rotate(24 54 34)"/>
+              <ellipse cx="48" cy="17" rx="9" ry="10" fill="#e8b88a"/>
+              <path d="M36 14 Q38 2 48 2 Q58 2 60 14 L60 18 L36 18Z" fill="#111111" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="45" cy="17" r="1.2" fill="#000"/><circle cx="52" cy="17" r="1.2" fill="#000"/>
+              <rect x="27" y="29" width="42" height="36" rx="5" fill="#111111" stroke="#fff" stroke-width="1.5"/>
+              <text x="48" y="53" font-size="8" class="jersey-num">BRUINS</text>
+              <rect x="32" y="65" width="32" height="17" fill="#111"/><rect x="34" y="82" width="7" height="20" fill="#111" transform="rotate(12 37 82)"/><rect x="55" y="82" width="7" height="20" fill="#111" transform="rotate(-12 58 82)"/>
+              <rect x="28" y="103" width="16" height="3" fill="#fff"/><rect x="53" y="103" width="16" height="3" fill="#fff"/>
+              <rect x="60" y="36" width="34" height="4" fill="#8a5a2b" transform="rotate(38 60 36)"/><rect x="82" y="60" width="13" height="4" fill="#111"/>
             </g>
+            
           </svg>
-          <span class="name">Penguins</span><span class="act">Skating</span>
+          <span class="name">Bruins</span><span class="act">Skating</span>
+        </div>
+        <div class="char">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Hurricanes player shooting pucks">
+            <g class="anim-skate2">
+              <ellipse cx="48" cy="17" rx="9" ry="10" fill="#d9a06a"/>
+              <path d="M36 14 Q38 2 48 2 Q58 2 60 14 L60 18 L36 18Z" fill="#cc0000" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="45" cy="17" r="1.2" fill="#000"/><circle cx="52" cy="17" r="1.2" fill="#000"/>
+              <rect x="27" y="29" width="42" height="36" rx="5" fill="#cc0000" stroke="#fff" stroke-width="1.5"/>
+              <text x="48" y="53" font-size="6.5" class="jersey-num">HURRICANES</text>
+              <rect x="32" y="65" width="32" height="17" fill="#111"/><rect x="34" y="82" width="7" height="20" fill="#111" transform="rotate(12 37 82)"/><rect x="55" y="82" width="7" height="20" fill="#111" transform="rotate(-12 58 82)"/>
+              <rect x="28" y="103" width="16" height="3" fill="#fff"/><rect x="53" y="103" width="16" height="3" fill="#fff"/>
+              <rect x="60" y="36" width="34" height="4" fill="#8a5a2b" transform="rotate(38 60 36)"/><rect x="82" y="60" width="13" height="4" fill="#111"/>
+            </g>
+            <circle class="anim-puck" cx="14" cy="92" r="4.5" fill="#111" stroke="#fff" stroke-width="1.5"/>
+          </svg>
+          <span class="name">Hurricanes</span><span class="act">Shooting Pucks</span>
+        </div>
+        <div class="char">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Maple Leafs player breakout drill">
+            <g class="anim-skate" style="animation-delay:.6s">
+              <ellipse cx="48" cy="17" rx="9" ry="10" fill="#f0c297"/>
+              <path d="M36 14 Q38 2 48 2 Q58 2 60 14 L60 18 L36 18Z" fill="#00205b" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="45" cy="17" r="1.2" fill="#000"/><circle cx="52" cy="17" r="1.2" fill="#000"/>
+              <rect x="27" y="29" width="42" height="36" rx="5" fill="#00205b" stroke="#fff" stroke-width="1.5"/>
+              <text x="48" y="53" font-size="6.5" class="jersey-num">MAPLE LEAFS</text>
+              <rect x="32" y="65" width="32" height="17" fill="#111"/><rect x="34" y="82" width="7" height="20" fill="#111" transform="rotate(12 37 82)"/><rect x="55" y="82" width="7" height="20" fill="#111" transform="rotate(-12 58 82)"/>
+              <rect x="28" y="103" width="16" height="3" fill="#fff"/><rect x="53" y="103" width="16" height="3" fill="#fff"/>
+              <rect x="60" y="36" width="34" height="4" fill="#8a5a2b" transform="rotate(38 60 36)"/><rect x="82" y="60" width="13" height="4" fill="#111"/>
+            </g>
+            
+          </svg>
+          <span class="name">Maple Leafs</span><span class="act">Breakout Drill</span>
         </div>
         <div class="char">
           <svg viewBox="0 0 96 118" role="img" aria-label="Lightning player shooting pucks">
-            <g class="anim-skate2">
-              <ellipse cx="48" cy="16" rx="9" ry="10" fill="#d9a06a"/>
-              <path d="M37 12 Q48 0 59 12 L59 8 Q48 -2 37 8Z" fill="#00539b" stroke="#f47d30" stroke-width="1.2"/>
-              <circle cx="45" cy="16" r="1.2" fill="#000"/><circle cx="52" cy="16" r="1.2" fill="#000"/>
-              <rect x="31" y="28" width="34" height="36" rx="5" fill="#00539b" stroke="#f47d30" stroke-width="1.5"/>
-              <text x="48" y="53" font-size="11" class="jersey-num">GO</text>
-              <rect x="69" y="28" width="16" height="20" rx="3" fill="#00539b" stroke="#fff" stroke-width="1"/><text x="77" y="43" font-size="8" class="jersey-num">GO</text>
-              <rect x="34" y="64" width="28" height="18" fill="#fff"/><rect x="35" y="82" width="7" height="20" fill="#111" transform="rotate(-10 38 82)"/><rect x="53" y="82" width="7" height="20" fill="#111" transform="rotate(10 56 82)"/>
-              <rect x="18" y="34" width="26" height="4" fill="#8a5a2b" transform="rotate(-24 44 34)"/>
+            <g class="anim-skate2" style="animation-delay:.4s">
+              <ellipse cx="48" cy="17" rx="9" ry="10" fill="#e8b88a"/>
+              <path d="M36 14 Q38 2 48 2 Q58 2 60 14 L60 18 L36 18Z" fill="#00539b" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="45" cy="17" r="1.2" fill="#000"/><circle cx="52" cy="17" r="1.2" fill="#000"/>
+              <rect x="27" y="29" width="42" height="36" rx="5" fill="#00539b" stroke="#fff" stroke-width="1.5"/>
+              <text x="48" y="53" font-size="6.5" class="jersey-num">LIGHTNING</text>
+              <rect x="32" y="65" width="32" height="17" fill="#111"/><rect x="34" y="82" width="7" height="20" fill="#111" transform="rotate(12 37 82)"/><rect x="55" y="82" width="7" height="20" fill="#111" transform="rotate(-12 58 82)"/>
+              <rect x="28" y="103" width="16" height="3" fill="#fff"/><rect x="53" y="103" width="16" height="3" fill="#fff"/>
+              <rect x="60" y="36" width="34" height="4" fill="#8a5a2b" transform="rotate(38 60 36)"/><rect x="82" y="60" width="13" height="4" fill="#111"/>
             </g>
-            <circle class="anim-puck" cx="14" cy="88" r="4.5" fill="#111" stroke="#fff" stroke-width="1.5"/>
+            <circle class="anim-puck" cx="14" cy="92" r="4.5" fill="#111" stroke="#fff" stroke-width="1.5" style="animation-delay:.4s"/>
           </svg>
           <span class="name">Lightning</span><span class="act">Shooting Pucks</span>
         </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Red Wings player on a breakout drill">
-            <g class="anim-skate" style="animation-delay:.6s">
-              <ellipse cx="44" cy="16" rx="9" ry="10" fill="#f0c297"/>
-              <path d="M33 12 Q44 0 55 12 L55 8 Q44 -2 33 8Z" fill="#ce1141" stroke="#fff" stroke-width="1"/>
-              <circle cx="41" cy="16" r="1.2" fill="#000"/><circle cx="48" cy="16" r="1.2" fill="#000"/>
-              <rect x="28" y="28" width="34" height="36" rx="5" fill="#ce1141" stroke="#fff" stroke-width="1.5"/>
-              <text x="45" y="53" font-size="11" class="jersey-num">GO</text>
-              <rect x="66" y="28" width="16" height="20" rx="3" fill="#ce1141" stroke="#fff" stroke-width="1"/><text x="74" y="43" font-size="8" class="jersey-num">GO</text>
-              <rect x="31" y="64" width="28" height="18" fill="#111"/><rect x="32" y="82" width="7" height="20" fill="#111" transform="rotate(12 35 82)"/><rect x="50" y="82" width="7" height="20" fill="#111" transform="rotate(-12 53 82)"/>
-              <rect x="54" y="34" width="26" height="4" fill="#8a5a2b" transform="rotate(24 54 34)"/>
-            </g>
-          </svg>
-          <span class="name">Red Wings</span><span class="act">Breakout Drill</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Wild player shooting pucks">
-            <g class="anim-skate2" style="animation-delay:.4s">
-              <ellipse cx="48" cy="16" rx="9" ry="10" fill="#e8b88a"/>
-              <path d="M37 12 Q48 0 59 12 L59 8 Q48 -2 37 8Z" fill="#154734" stroke="#ffd60a" stroke-width="1.2"/>
-              <circle cx="45" cy="16" r="1.2" fill="#000"/><circle cx="52" cy="16" r="1.2" fill="#000"/>
-              <rect x="30" y="28" width="36" height="36" rx="5" fill="#154734" stroke="#ffd60a" stroke-width="1.5"/>
-              <text x="48" y="53" font-size="11" class="jersey-num">GO</text>
-              <rect x="70" y="28" width="16" height="20" rx="3" fill="#154734" stroke="#fff" stroke-width="1"/><text x="78" y="43" font-size="8" class="jersey-num">GO</text>
-              <rect x="33" y="64" width="30" height="18" fill="#111"/><rect x="34" y="82" width="7" height="20" fill="#111" transform="rotate(-12 37 82)"/><rect x="54" y="82" width="7" height="20" fill="#111" transform="rotate(12 57 82)"/>
-              <rect x="18" y="34" width="26" height="4" fill="#8a5a2b" transform="rotate(-24 44 34)"/>
-            </g>
-            <circle class="anim-puck" cx="14" cy="88" r="4.5" fill="#111" stroke="#fff" stroke-width="1.5" style="animation-delay:.5s"/>
-          </svg>
-          <span class="name">Wild</span><span class="act">Shooting Pucks</span>
-        </div>
       </div>
     </div>
-    <div class="section-extra"><span>Totals 9 &nbsp;·&nbsp; Moneyline 4</span></div>
+    <div class="section-extra"><span>Totals 4 &nbsp;·&nbsp; Moneyline 2</span></div>
     <div class="games" id="games-nhl"></div>
   </section>
 
   <!-- NCAAB -->
   <section class="sport ncaab" id="sport-ncaab" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>COLLEGE BASKETBALL</h2><span class="count">88 PICKS - 63 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-ncaab" aria-expanded="true">Hide ▴</button></div>
+    <div class="sport-head"><h2>COLLEGE BASKETBALL</h2><span class="count">20 PICKS - 13 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-ncaab" aria-expanded="true">Hide ▴</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Drill Session - Pregame</span>
       <div class="floor"></div>
       <div class="crew">
         <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Indiana player running drills">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Virginia player drills">
+            
             <g class="anim-run">
               <ellipse cx="48" cy="17" rx="10" ry="11" fill="#6b3a17"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
-              <rect x="30" y="30" width="36" height="35" rx="5" fill="#990000" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="11" class="jersey-num">INDIANA</text>
-              <rect x="33" y="65" width="30" height="13" fill="#990000"/><rect x="34" y="78" width="8" height="22" fill="#6b3a17" transform="rotate(14 38 78)"/><rect x="54" y="78" width="8" height="22" fill="#6b3a17" transform="rotate(-18 58 78)"/>
-              <rect x="31" y="100" width="13" height="5" fill="#fff"/><rect x="52" y="100" width="13" height="5" fill="#fff"/>
+              <rect x="27" y="30" width="42" height="35" rx="5" fill="#232d4b" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="8.5" class="jersey-num">VIRGINIA</text>
+              <rect x="16" y="36" width="15" height="5" fill="#6b3a17" transform="rotate(28 30 36)"/><rect x="65" y="36" width="15" height="5" fill="#6b3a17" transform="rotate(-28 66 36)"/>
+              <rect x="32" y="65" width="32" height="13" fill="#232d4b" stroke="#fff" stroke-width="1"/><rect x="34" y="78" width="8" height="22" fill="#6b3a17" transform="rotate(14 38 78)"/><rect x="54" y="78" width="8" height="22" fill="#6b3a17" transform="rotate(-18 58 78)"/>
+              <rect x="31" y="100" width="14" height="5" fill="#fff"/><rect x="52" y="100" width="14" height="5" fill="#fff"/>
             </g>
+            
           </svg>
-          <span class="name">Indiana</span><span class="act">Suicide Drills</span>
+          <span class="name">Virginia</span><span class="act">Drills</span>
         </div>
         <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Kentucky players passing">
-            <ellipse cx="34" cy="16" rx="9" ry="10" fill="#e8b88a"/><path d="M25 11 Q27 3 35 3 Q43 4 42 12 Q38 7 33 7 Q28 7 25 11Z" fill="#3a2410"/>
-            <rect x="18" y="28" width="32" height="34" rx="5" fill="#0033a0" stroke="#fff" stroke-width="1.5"/><text x="34" y="49" font-size="9" class="jersey-num">KENTUCKY</text>
-            <rect x="21" y="62" width="26" height="12" fill="#13294b"/><rect x="23" y="74" width="7" height="22" fill="#e8b88a"/><rect x="38" y="74" width="7" height="22" fill="#e8b88a"/>
-            <ellipse cx="64" cy="16" rx="9" ry="10" fill="#8a4a1f"/><path d="M55 11 Q57 2 65 3 Q72 4 72 12 Q68 7 63 7 Q58 7 55 11Z" fill="#0a0a0a"/>
-            <rect x="50" y="28" width="32" height="34" rx="5" fill="#13294b" stroke="#fff" stroke-width="1.5"/><text x="66" y="49" font-size="9" class="jersey-num">KENTUCKY</text>
-            <circle class="anim-pass" cx="48" cy="38" r="7" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/>
-          </svg>
-          <span class="name">Kentucky</span><span class="act">Passing Drills</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Gonzaga player shooting free throws">
-            <rect x="68" y="4" width="24" height="4" fill="#ddd"/><rect x="88" y="4" width="3" height="16" fill="#ddd"/>
-            <ellipse cx="34" cy="15" rx="9" ry="11" fill="#5c2e12"/><path d="M25 10 Q27 1 35 2 Q43 3 43 11 Q38 6 33 6 Q28 6 25 10Z" fill="#0a0a0a"/>
-            <rect x="20" y="27" width="30" height="38" rx="4" fill="#002967" stroke="#fff" stroke-width="1.5"/><text x="35" y="50" font-size="8" class="jersey-num">GONZAGA</text>
-            <rect x="23" y="65" width="24" height="12" fill="#002967"/><rect x="25" y="77" width="7" height="26" fill="#5c2e12"/><rect x="38" y="77" width="7" height="26" fill="#5c2e12"/>
-            <g class="anim-arm"><rect x="46" y="31" width="17" height="5" fill="#5c2e12"/></g>
-            <circle class="anim-shoot-ball" cx="66" cy="26" r="6.5" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2" style="animation-delay:.7s"/>
-          </svg>
-          <span class="name">Gonzaga</span><span class="act">Free Throws</span>
-        </div>
-        <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Kansas player with headband">
-            <g class="anim-bob">
-              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#c68642"/><rect x="37" y="6" width="22" height="6" rx="3" fill="#fff"/>
-              <rect x="30" y="30" width="36" height="35" rx="5" fill="#004488" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="10" class="jersey-num">KANSAS</text>
-              <rect x="33" y="65" width="30" height="13" fill="#fff"/><rect x="35" y="78" width="8" height="23" fill="#c68642"/><rect x="53" y="78" width="8" height="23" fill="#c68642"/>
-              <rect x="32" y="99" width="13" height="5" fill="#fff"/><rect x="51" y="99" width="13" height="5" fill="#004488"/>
+          <svg viewBox="0 0 96 118" role="img" aria-label="Texas Tech player dribbling">
+            
+            <g class="anim-bob" style="animation-delay:.3s">
+              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#8a4a1f"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
+              <rect x="27" y="30" width="42" height="35" rx="5" fill="#cc0000" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="7" class="jersey-num">TEXAS TECH</text>
+              <rect x="16" y="36" width="15" height="5" fill="#8a4a1f" transform="rotate(28 30 36)"/><rect x="65" y="36" width="15" height="5" fill="#8a4a1f" transform="rotate(-28 66 36)"/>
+              <rect x="32" y="65" width="32" height="13" fill="#cc0000" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#8a4a1f"/><rect x="53" y="78" width="8" height="23" fill="#8a4a1f"/>
+              <rect x="31" y="100" width="14" height="5" fill="#fff"/><rect x="52" y="100" width="14" height="5" fill="#fff"/>
             </g>
+            <circle class="anim-dribble-ball" cx="80" cy="84" r="8" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/><path d="M72 84 H88 M80 76 V92" stroke="#5b2c00" stroke-width="1.2"/>
           </svg>
-          <span class="name">Kansas</span><span class="act">Headband - Ready</span>
+          <span class="name">Texas Tech</span><span class="act">Dribbling</span>
+        </div>
+        <div class="char">
+          <svg viewBox="0 0 96 118" role="img" aria-label="UCLA player free throws">
+            <rect x="68" y="4" width="24" height="4" fill="#ddd"/><rect x="88" y="4" width="3" height="16" fill="#ddd"/><path d="M70 8 L76 22 L84 8" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <g>
+              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#5c2e12"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
+              <rect x="27" y="30" width="42" height="35" rx="5" fill="#2774ae" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="8.5" class="jersey-num">UCLA</text>
+              <g class="anim-arm"><rect x="58" y="34" width="20" height="5" fill="#5c2e12"/></g>
+              <rect x="32" y="65" width="32" height="13" fill="#2774ae" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#5c2e12"/><rect x="53" y="78" width="8" height="23" fill="#5c2e12"/>
+              <rect x="31" y="100" width="14" height="5" fill="#fff"/><rect x="52" y="100" width="14" height="5" fill="#fff"/>
+            </g>
+            <circle class="anim-shoot-ball" cx="62" cy="28" r="6.5" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/>
+          </svg>
+          <span class="name">UCLA</span><span class="act">Free Throws</span>
+        </div>
+        <div class="char">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Portland player ready">
+            
+            <g class="anim-bob" style="animation-delay:.6s">
+              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#c68642"/><path d="M38 12 Q40 2 49 3 Q58 4 58 13 Q53 7 47 8 Q41 8 38 12Z" fill="#0a0a0a"/>
+              <rect x="27" y="30" width="42" height="35" rx="5" fill="#2e1a47" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="8.5" class="jersey-num">PORTLAND</text>
+              <rect x="16" y="36" width="15" height="5" fill="#c68642" transform="rotate(28 30 36)"/><rect x="65" y="36" width="15" height="5" fill="#c68642" transform="rotate(-28 66 36)"/>
+              <rect x="32" y="65" width="32" height="13" fill="#2e1a47" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#c68642"/><rect x="53" y="78" width="8" height="23" fill="#c68642"/>
+              <rect x="31" y="100" width="14" height="5" fill="#fff"/><rect x="52" y="100" width="14" height="5" fill="#fff"/>
+            </g>
+            <circle class="anim-pass" cx="48" cy="42" r="7" fill="#ff8c1a" stroke="#5b2c00" stroke-width="2"/>
+          </svg>
+          <span class="name">Portland</span><span class="act">Ready</span>
         </div>
       </div>
     </div>
-    <div class="section-extra"><span>Totals 34 &nbsp;·&nbsp; Moneylines 31 &nbsp;·&nbsp; Spreads 23</span></div>
+    <div class="section-extra"><span>Totals 9 &nbsp;·&nbsp; Moneylines 7 &nbsp;·&nbsp; Spreads 4</span></div>
     <div class="games" id="games-ncaab"></div>
   </section>
 
 
-  <!-- NCAAF -->
-  <section class="sport ncaaf" id="sport-ncaaf" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>COLLEGE FOOTBALL</h2><span class="count">1 PICK - 1 GAME</span><button class="collapse-btn" type="button" data-collapse="sport-ncaaf" aria-expanded="true">Hide ▴</button></div>
+  <!-- NFL -->
+  <section class="sport nfl" id="sport-nfl" style="scroll-margin-top:110px">
+    <div class="sport-head"><h2>NFL</h2><span class="count">4 PICKS - 4 GAMES</span><button class="collapse-btn" type="button" data-collapse="sport-nfl" aria-expanded="true">Hide ▴</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Warmups - Pregame</span>
       <div class="floor"></div>
       <div class="crew">
         <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Navy player running drills">
-            <g class="anim-run" >
-              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#c68642"/><path d="M36 14 Q38 2 48 2 Q58 2 60 14 L60 18 L36 18Z" fill="#00205b" stroke="#fff" stroke-width="1.5"/>
-              <rect x="28" y="30" width="40" height="35" rx="6" fill="#00205b" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="10" class="jersey-num">NAVY</text>
-              <rect x="33" y="65" width="30" height="13" fill="#111"/><rect x="34" y="78" width="8" height="22" fill="#c68642" transform="rotate(14 38 78)"/><rect x="54" y="78" width="8" height="22" fill="#c68642" transform="rotate(-18 58 78)"/>
-              <rect x="31" y="100" width="13" height="5" fill="#fff"/><rect x="52" y="100" width="13" height="5" fill="#fff"/>
-              <ellipse cx="72" cy="46" rx="9" ry="6" fill="#7a3b12" stroke="#fff" stroke-width="1.5" transform="rotate(-24 72 46)"/>
+          <svg viewBox="0 0 96 118" role="img" aria-label="Falcons player running drills">
+            <g class="anim-run">
+              <ellipse cx="48" cy="18" rx="10" ry="11" fill="#6b3a17"/><path d="M35 16 Q37 2 48 2 Q59 2 61 16 L61 22 L35 22Z" fill="#111111" stroke="#fff" stroke-width="1.5"/><path d="M55 20 H68 V27 H56" fill="none" stroke="#fff" stroke-width="2"/>
+              <rect x="26" y="31" width="44" height="35" rx="7" fill="#111111" stroke="#fff" stroke-width="1.5"/><text x="48" y="53" font-size="8.5" class="jersey-num">FALCONS</text>
+              <rect x="32" y="66" width="32" height="13" fill="#111"/><rect x="34" y="79" width="8" height="22" fill="#6b3a17" transform="rotate(14 38 79)"/><rect x="54" y="79" width="8" height="22" fill="#6b3a17" transform="rotate(-18 58 79)"/>
+              <rect x="30" y="101" width="14" height="5" fill="#fff"/><rect x="52" y="101" width="14" height="5" fill="#fff"/>
+              <ellipse cx="74" cy="48" rx="10" ry="6" fill="#7a3b12" stroke="#fff" stroke-width="1.5" transform="rotate(-24 74 48)"/><path d="M70 45 L78 51" stroke="#fff" stroke-width="1.5"/>
             </g>
           </svg>
-          <span class="name">Navy</span><span class="act">Running Drills</span>
+          <span class="name">Falcons</span><span class="act">Running Drills</span>
         </div>
         <div class="char">
-          <svg viewBox="0 0 96 118" role="img" aria-label="Army player running drills">
-            <g class="anim-run" style="animation-delay:.6s">
-              <ellipse cx="48" cy="17" rx="10" ry="11" fill="#c68642"/><path d="M36 14 Q38 2 48 2 Q58 2 60 14 L60 18 L36 18Z" fill="#111111" stroke="#fff" stroke-width="1.5"/>
-              <rect x="28" y="30" width="40" height="35" rx="6" fill="#111111" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="10" class="jersey-num">ARMY</text>
-              <rect x="33" y="65" width="30" height="13" fill="#111"/><rect x="34" y="78" width="8" height="22" fill="#c68642" transform="rotate(14 38 78)"/><rect x="54" y="78" width="8" height="22" fill="#c68642" transform="rotate(-18 58 78)"/>
-              <rect x="31" y="100" width="13" height="5" fill="#fff"/><rect x="52" y="100" width="13" height="5" fill="#fff"/>
-              <ellipse cx="72" cy="46" rx="9" ry="6" fill="#7a3b12" stroke="#fff" stroke-width="1.5" transform="rotate(-24 72 46)"/>
+          <svg viewBox="0 0 96 118" role="img" aria-label="Browns player warmups">
+            <g class="anim-bob" style="animation-delay:.4s">
+              <ellipse cx="48" cy="18" rx="10" ry="11" fill="#8a4a1f"/><path d="M35 16 Q37 2 48 2 Q59 2 61 16 L61 22 L35 22Z" fill="#311d00" stroke="#fff" stroke-width="1.5"/><path d="M55 20 H68 V27 H56" fill="none" stroke="#fff" stroke-width="2"/>
+              <rect x="26" y="31" width="44" height="35" rx="7" fill="#311d00" stroke="#fff" stroke-width="1.5"/><text x="48" y="53" font-size="8.5" class="jersey-num">BROWNS</text>
+              <rect x="32" y="66" width="32" height="13" fill="#111"/><rect x="34" y="79" width="8" height="22" fill="#8a4a1f" transform="rotate(14 38 79)"/><rect x="54" y="79" width="8" height="22" fill="#8a4a1f" transform="rotate(-18 58 79)"/>
+              <rect x="30" y="101" width="14" height="5" fill="#fff"/><rect x="52" y="101" width="14" height="5" fill="#fff"/>
+              <ellipse cx="74" cy="48" rx="10" ry="6" fill="#7a3b12" stroke="#fff" stroke-width="1.5" transform="rotate(-24 74 48)"/><path d="M70 45 L78 51" stroke="#fff" stroke-width="1.5"/>
             </g>
           </svg>
-          <span class="name">Army</span><span class="act">Running Drills</span>
+          <span class="name">Browns</span><span class="act">Warmups</span>
+        </div>
+        <div class="char">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Bears player running drills">
+            <g class="anim-run" style="animation-delay:.6s">
+              <ellipse cx="48" cy="18" rx="10" ry="11" fill="#5c2e12"/><path d="M35 16 Q37 2 48 2 Q59 2 61 16 L61 22 L35 22Z" fill="#0b162a" stroke="#fff" stroke-width="1.5"/><path d="M55 20 H68 V27 H56" fill="none" stroke="#fff" stroke-width="2"/>
+              <rect x="26" y="31" width="44" height="35" rx="7" fill="#0b162a" stroke="#fff" stroke-width="1.5"/><text x="48" y="53" font-size="8.5" class="jersey-num">BEARS</text>
+              <rect x="32" y="66" width="32" height="13" fill="#111"/><rect x="34" y="79" width="8" height="22" fill="#5c2e12" transform="rotate(14 38 79)"/><rect x="54" y="79" width="8" height="22" fill="#5c2e12" transform="rotate(-18 58 79)"/>
+              <rect x="30" y="101" width="14" height="5" fill="#fff"/><rect x="52" y="101" width="14" height="5" fill="#fff"/>
+              <ellipse cx="74" cy="48" rx="10" ry="6" fill="#7a3b12" stroke="#fff" stroke-width="1.5" transform="rotate(-24 74 48)"/><path d="M70 45 L78 51" stroke="#fff" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <span class="name">Bears</span><span class="act">Running Drills</span>
+        </div>
+        <div class="char">
+          <svg viewBox="0 0 96 118" role="img" aria-label="Dolphins player warmups">
+            <g class="anim-bob" style="animation-delay:.2s">
+              <ellipse cx="48" cy="18" rx="10" ry="11" fill="#c68642"/><path d="M35 16 Q37 2 48 2 Q59 2 61 16 L61 22 L35 22Z" fill="#008e97" stroke="#fff" stroke-width="1.5"/><path d="M55 20 H68 V27 H56" fill="none" stroke="#fff" stroke-width="2"/>
+              <rect x="26" y="31" width="44" height="35" rx="7" fill="#008e97" stroke="#fff" stroke-width="1.5"/><text x="48" y="53" font-size="8.5" class="jersey-num">DOLPHINS</text>
+              <rect x="32" y="66" width="32" height="13" fill="#111"/><rect x="34" y="79" width="8" height="22" fill="#c68642" transform="rotate(14 38 79)"/><rect x="54" y="79" width="8" height="22" fill="#c68642" transform="rotate(-18 58 79)"/>
+              <rect x="30" y="101" width="14" height="5" fill="#fff"/><rect x="52" y="101" width="14" height="5" fill="#fff"/>
+              <ellipse cx="74" cy="48" rx="10" ry="6" fill="#7a3b12" stroke="#fff" stroke-width="1.5" transform="rotate(-24 74 48)"/><path d="M70 45 L78 51" stroke="#fff" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <span class="name">Dolphins</span><span class="act">Warmups</span>
         </div>
       </div>
     </div>
-    <div class="section-extra"><span>Totals 1</span></div>
-    <div class="games" id="games-ncaaf"></div>
+    <div class="section-extra"><span>Totals 4</span></div>
+    <div class="games" id="games-nfl"></div>
   </section>
 
-  <!-- PARLAY TRACKER - DEC 12 -->
+  <!-- PARLAY TRACKER - DEC 13 -->
   <section class="parlays" id="parlay-tracker" style="scroll-margin-top:110px" aria-label="Parlay tracker">
-    <div class="parlays-head"><h2>PARLAY TRACKER</h2><span class="count">8 SLIPS - SAT, DEC 12, 2026</span><button class="collapse-btn" type="button" data-collapse="parlay-tracker" aria-expanded="true">Hide ▴</button></div>
-    <p class="pt-sub">Today only - Saturday, December 12, 2026: the 8 Alternate Totals Parlay slips on DraftKings, at the exact lines on each slip. <strong>Legs grade live off the score feed</strong> as games go final. Tap W or L on any leg to set a manual grade, tap the same button again to hand that leg back to live grading.</p>
+    <div class="parlays-head"><h2>PARLAY TRACKER</h2><span class="count">4 SLIPS - SUN, DEC 13, 2026</span><button class="collapse-btn" type="button" data-collapse="parlay-tracker" aria-expanded="true">Hide ▴</button></div>
+    <p class="pt-sub">Today only - Sunday, December 13, 2026: the 4 Alternate Totals Parlay slips, at the exact locked lines on each slip. <strong>Legs grade live off the score feed</strong> as games go final. Tap W or L on any leg to set a manual grade, tap the same button again to hand that leg back to live grading.</p>
     <p class="plain-note">No Parlay of the Day slip yet.</p>
     <p class="plain-note">No multi-sport parlay slip yet.</p>
     <div class="pt-stats" aria-label="Parlay tracker summary">
@@ -879,7 +936,7 @@
     </div>
     <section class="pt-add" id="pt-add-panel" hidden aria-label="Add a parlay">
       <h3>ADD A PARLAY</h3>
-      <p class="hint">One leg per line. Add the backtest after a pipe if you have it, like this: Bucks at Grizzlies Under 232.5 | 71. Leave the number off and the leg still posts, it just shows no Backtest line.</p>
+      <p class="hint">One leg per line. Add a backtest percentage after a pipe if you have it. Leave the number off and the leg still posts, it just shows no Backtest line.</p>
       <form id="pt-add-form">
         <div class="pt-field-row">
           <div class="pt-field">
@@ -888,13 +945,13 @@
           </div>
           <div class="pt-field">
             <label for="pt-f-odds">Odds</label>
-            <input id="pt-f-odds" type="text" placeholder="+450" required maxlength="10" />
+            <input id="pt-f-odds" type="text" placeholder="Enter odds" required maxlength="10" />
           </div>
         </div>
         <div class="pt-field-row">
           <div class="pt-field">
             <label for="pt-f-date">Date Label</label>
-            <input id="pt-f-date" type="text" placeholder="Sat, Dec 12, 2026" maxlength="30" />
+            <input id="pt-f-date" type="text" placeholder="Sun, Dec 13, 2026" maxlength="30" />
           </div>
           <div class="pt-field">
             <label for="pt-f-sport">Sport Tag</label>
@@ -903,7 +960,7 @@
         </div>
         <div class="pt-field">
           <label for="pt-f-legs">Legs, One Per Line</label>
-          <textarea id="pt-f-legs" placeholder="Gonzaga +4.5 | 68&#10;UCF at Indiana Under 163.5 | 71&#10;Wild ML" required></textarea>
+          <textarea id="pt-f-legs" placeholder="Celtics at Nets Under 218.5&#10;Ducks at Maple Leafs Under 7.5&#10;Lightning ML" required></textarea>
         </div>
         <div class="pt-form-actions">
           <button class="pt-btn primary" type="submit">Add To Tracker</button>
@@ -927,15 +984,15 @@
     <div class="win-rows" id="wins-rows"><div class="empty-wins">No wins yet, check back after tipoff.</div></div>
   </section>
 
-  <!-- RECORDS - season market splits, through Dec 11 finals -->
+  <!-- RECORDS - season market splits, through Dec 12 finals -->
   <section class="restored" id="records" style="scroll-margin-top:110px" aria-label="Season records">
-    <div class="sport-head"><h2>RECORDS</h2><span class="count">THROUGH DEC 11 FINALS</span></div>
-    <div class="records-overall"><span class="big">915-419</span><span class="sub">Overall season record<br>68.6% through Dec 11 finals</span></div>
+    <div class="sport-head"><h2>RECORDS</h2><span class="count">THROUGH DEC 12 FINALS</span></div>
+    <div class="records-overall"><span class="big">1012-456</span><span class="sub">Overall season record<br>68.9% through Dec 12 finals</span></div>
     <div class="records-totals" aria-label="Sport totals">
-      <span>NBA 519-237</span>
-      <span>NHL 72-23</span>
-      <span>College Basketball 300-145</span>
-      <span>College Football 15-6</span>
+      <span>NBA 540-248</span>
+      <span>NHL 83-25</span>
+      <span>College Basketball 364-169</span>
+      <span>College Football 16-6</span>
       <span>NFL 9-8</span>
     </div>
     <table class="records-table" id="records-table">
@@ -949,11 +1006,11 @@
       </tr></thead>
       <tbody id="records-body"></tbody>
     </table>
-    <p class="records-note">Tap Sport, Market, Wins, Losses, or Win % to sort. Season records by market, through Dec 11 finals.</p>
+    <p class="records-note">Tap Sport, Market, Wins, Losses, or Win % to sort. Season records by market, through Dec 12 finals.</p>
   </section>
 
     <footer class="foot">
-    Lines are the exact picks for Saturday, December 12, 2026, with scores from the ESPN scoreboard feed. While a game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, cards show the tip time. After the final, picks show WON or LOST right away. If the feed cannot be reached, the cards keep showing start times until it connects.
+    Lines are the exact picks for Sunday, December 13, 2026, with scores from the ESPN scoreboard feed. While a game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, cards show the tip time. After the final, picks show WON or LOST right away. If the feed cannot be reached, the cards keep showing start times until it connects.
   </footer>
 
   <!-- WINNERS PARTY - last tab, very bottom -->
@@ -978,29 +1035,87 @@ var pollTimer = null;
 
 var GAMES = [
  {
-  "away": "Bucks",
-  "awayAbbr": "MIL",
-  "eventId": "401910090",
-  "home": "Grizzlies",
-  "homeAbbr": "MEM",
-  "id": "nba-d12-401910090",
+  "away": "Celtics",
+  "awayAbbr": "BOS",
+  "eventId": "401910098",
+  "home": "Nets",
+  "homeAbbr": "BKN",
+  "id": "nba-d13-401910098",
   "picks": [
    {
-    "label": "Bucks at Grizzlies Under 232.5",
-    "line": 232.5,
+    "label": "Celtics at Nets Under 218.5",
+    "line": 218.5,
     "side": "under",
     "type": "total"
    },
    {
-    "label": "Grizzlies -2.5",
-    "line": -2.5,
-    "team": "home",
+    "label": "Celtics -1.5",
+    "line": -1.5,
+    "team": "away",
     "type": "spread"
    },
    {
-    "label": "Tyler Herro Over 14.5",
+    "label": "Celtics ML",
+    "team": "away",
+    "type": "ml"
+   },
+   {
+    "label": "Jayson Tatum Over 24.5",
+    "line": 24.5,
+    "player": "Jayson Tatum",
+    "side": "over",
+    "type": "prop"
+   },
+   {
+    "label": "Julius Randle Over 14.5",
     "line": 14.5,
-    "player": "Tyler Herro",
+    "player": "Julius Randle",
+    "side": "over",
+    "type": "prop"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "2:00 PM CT"
+ },
+ {
+  "away": "Raptors",
+  "awayAbbr": "TOR",
+  "eventId": "401910099",
+  "home": "Thunder",
+  "homeAbbr": "OKC",
+  "id": "nba-d13-401910099",
+  "picks": [
+   {
+    "label": "Raptors at Thunder Under 229.5",
+    "line": 229.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "RJ Barrett Over 14.5",
+    "line": 14.5,
+    "player": "RJ Barrett",
+    "side": "over",
+    "type": "prop"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "2:30 PM CT"
+ },
+ {
+  "away": "Pistons",
+  "awayAbbr": "DET",
+  "eventId": "401910100",
+  "home": "Pacers",
+  "homeAbbr": "IND",
+  "id": "nba-d13-401910100",
+  "picks": [
+   {
+    "label": "Pascal Siakam Over 14.5",
+    "line": 14.5,
+    "player": "Pascal Siakam",
     "side": "over",
     "type": "prop"
    }
@@ -1010,24 +1125,35 @@ var GAMES = [
   "tip": "4:00 PM CT"
  },
  {
-  "away": "Hornets",
-  "awayAbbr": "CHA",
-  "eventId": "401910091",
-  "home": "Wizards",
-  "homeAbbr": "WSH",
-  "id": "nba-d12-401910091",
+  "away": "Rockets",
+  "awayAbbr": "HOU",
+  "eventId": "401910101",
+  "home": "Bulls",
+  "homeAbbr": "CHI",
+  "id": "nba-d13-401910101",
   "picks": [
    {
-    "label": "Anthony Davis Over 19.5",
-    "line": 19.5,
-    "player": "Anthony Davis",
-    "side": "over",
-    "type": "prop"
-   },
+    "label": "Rockets ML",
+    "team": "away",
+    "type": "ml"
+   }
+  ],
+  "rink": false,
+  "sport": "nba",
+  "tip": "5:00 PM CT"
+ },
+ {
+  "away": "Clippers",
+  "awayAbbr": "LAC",
+  "eventId": "401910102",
+  "home": "Spurs",
+  "homeAbbr": "SA",
+  "id": "nba-d13-401910102",
+  "picks": [
    {
-    "label": "Brandon Miller Over 14.5",
+    "label": "Darius Garland Over 14.5",
     "line": 14.5,
-    "player": "Brandon Miller",
+    "player": "Darius Garland",
     "side": "over",
     "type": "prop"
    }
@@ -1037,166 +1163,42 @@ var GAMES = [
   "tip": "6:00 PM CT"
  },
  {
-  "away": "Magic",
-  "awayAbbr": "ORL",
-  "eventId": "401910092",
-  "home": "76ers",
-  "homeAbbr": "PHI",
-  "id": "nba-d12-401910092",
+  "away": "Pelicans",
+  "awayAbbr": "NO",
+  "eventId": "401910103",
+  "home": "Kings",
+  "homeAbbr": "SAC",
+  "id": "nba-d13-401910103",
   "picks": [
    {
-    "label": "Franz Wagner Over 19.5",
-    "line": 19.5,
-    "player": "Franz Wagner",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Tyrese Maxey Over 19.5",
-    "line": 19.5,
-    "player": "Tyrese Maxey",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "LeBron James Over 14.5",
-    "line": 14.5,
-    "player": "LeBron James",
-    "side": "over",
-    "type": "prop"
-   }
-  ],
-  "rink": false,
-  "sport": "nba",
-  "tip": "6:30 PM CT"
- },
- {
-  "away": "Warriors",
-  "awayAbbr": "GS",
-  "eventId": "401910093",
-  "home": "Cavaliers",
-  "homeAbbr": "CLE",
-  "id": "nba-d12-401910093",
-  "picks": [
-   {
-    "label": "Warriors at Cavaliers Under 238.5",
-    "line": 238.5,
+    "label": "Pelicans at Kings Under 237.5",
+    "line": 237.5,
     "side": "under",
     "type": "total"
    },
    {
-    "label": "Warriors +8.5",
-    "line": 8.5,
+    "label": "Pelicans ML",
     "team": "away",
-    "type": "spread"
+    "type": "ml"
    },
    {
-    "label": "Steph Curry Over 19.5",
+    "label": "Darius Acuff Jr. Over 19.5",
     "line": 19.5,
-    "player": "Stephen Curry",
+    "player": "Darius Acuff Jr.",
     "side": "over",
     "type": "prop"
    },
    {
-    "label": "Donovan Mitchell Over 19.5",
-    "line": 19.5,
-    "player": "Donovan Mitchell",
+    "label": "Zion Williamson Over 14.5",
+    "line": 14.5,
+    "player": "Zion Williamson",
     "side": "over",
     "type": "prop"
    },
    {
-    "label": "Yaxel Lendeborg Over 9.5",
+    "label": "Jeremiah Fears Over 9.5",
     "line": 9.5,
-    "player": "Yaxel Lendeborg",
-    "side": "over",
-    "type": "prop"
-   }
-  ],
-  "rink": false,
-  "sport": "nba",
-  "tip": "7:00 PM CT"
- },
- {
-  "away": "Knicks",
-  "awayAbbr": "NY",
-  "eventId": "401910094",
-  "home": "Heat",
-  "homeAbbr": "MIA",
-  "id": "nba-d12-401910094",
-  "picks": [
-   {
-    "label": "Knicks at Heat Under 229.5",
-    "line": 229.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Heat ML",
-    "team": "home",
-    "type": "ml"
-   },
-   {
-    "label": "Giannis Antetokounmpo Over 24",
-    "line": 24,
-    "player": "Giannis Antetokounmpo",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Jalen Brunson Over 19.5",
-    "line": 19.5,
-    "player": "Jalen Brunson",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Karl-Anthony Towns Over 14.5",
-    "line": 14.5,
-    "player": "Karl-Anthony Towns",
-    "side": "over",
-    "type": "prop"
-   }
-  ],
-  "rink": false,
-  "sport": "nba",
-  "tip": "7:30 PM CT"
- },
- {
-  "away": "Timberwolves",
-  "awayAbbr": "MIN",
-  "eventId": "401910095",
-  "home": "Suns",
-  "homeAbbr": "PHX",
-  "id": "nba-d12-401910095",
-  "picks": [
-   {
-    "label": "Timberwolves at Suns Under 221.5",
-    "line": 221.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Timberwolves +4.5",
-    "line": 4.5,
-    "team": "away",
-    "type": "spread"
-   },
-   {
-    "label": "Timberwolves ML",
-    "team": "away",
-    "type": "ml"
-   },
-   {
-    "label": "Devin Booker Over 14.5",
-    "line": 14.5,
-    "player": "Devin Booker",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Jaden McDaniels Over 14.5",
-    "line": 14.5,
-    "player": "Jaden McDaniels",
+    "player": "Jeremiah Fears",
     "side": "over",
     "type": "prop"
    }
@@ -1206,181 +1208,58 @@ var GAMES = [
   "tip": "8:00 PM CT"
  },
  {
-  "away": "Nuggets",
-  "awayAbbr": "DEN",
-  "eventId": "401910096",
-  "home": "Jazz",
-  "homeAbbr": "UTAH",
-  "id": "nba-d12-401910096",
+  "away": "Bruins",
+  "awayAbbr": "BOS",
+  "eventId": "401892922",
+  "home": "Hurricanes",
+  "homeAbbr": "CAR",
+  "id": "nhl-d13-401892922",
   "picks": [
    {
-    "label": "Nuggets at Jazz Under 242.5",
-    "line": 242.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Jazz +11.5",
-    "line": 11.5,
-    "team": "home",
-    "type": "spread"
-   },
-   {
-    "label": "Nikola Jokic Over 19.5",
-    "line": 19.5,
-    "player": "Nikola Jokic",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Jamal Murray Over 19.5",
-    "line": 19.5,
-    "player": "Jamal Murray",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Keyonte George Over 14.5",
-    "line": 14.5,
-    "player": "Keyonte George",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Darryn Peterson Over 9.5",
-    "line": 9.5,
-    "player": "Darryn Peterson",
-    "side": "over",
-    "type": "prop"
-   }
-  ],
-  "rink": false,
-  "sport": "nba",
-  "tip": "8:30 PM CT"
- },
- {
-  "away": "Hawks",
-  "awayAbbr": "ATL",
-  "eventId": "401910097",
-  "home": "Trail Blazers",
-  "homeAbbr": "POR",
-  "id": "nba-d12-401910097",
-  "picks": [
-   {
-    "label": "Hawks at Trail Blazers Under 234.5",
-    "line": 234.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Deni Avdija Over 19.5",
-    "line": 19.5,
-    "player": "Deni Avdija",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Nickeil Alexander-Walker Over 14.5",
-    "line": 14.5,
-    "player": "Nickeil Alexander-Walker",
-    "side": "over",
-    "type": "prop"
-   }
-  ],
-  "rink": false,
-  "sport": "nba",
-  "tip": "9:00 PM CT"
- },
- {
-  "away": "Canadiens",
-  "awayAbbr": "MTL",
-  "eventId": "401892910",
-  "home": "Blue Jackets",
-  "homeAbbr": "CBJ",
-  "id": "nhl-d12-401892910",
-  "picks": [
-   {
-    "label": "Canadiens at Blue Jackets Over 5.5",
+    "label": "Bruins at Hurricanes Over 5.5",
     "line": 5.5,
     "side": "over",
     "type": "total"
-   }
-  ],
-  "rink": true,
-  "sport": "nhl",
-  "tip": "12:00 PM CT"
- },
- {
-  "away": "Devils",
-  "awayAbbr": "NJ",
-  "eventId": "401892909",
-  "home": "Bruins",
-  "homeAbbr": "BOS",
-  "id": "nhl-d12-401892909",
-  "picks": [
-   {
-    "label": "Devils ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": true,
-  "sport": "nhl",
-  "tip": "12:00 PM CT"
- },
- {
-  "away": "Jets",
-  "awayAbbr": "WPG",
-  "eventId": "401892912",
-  "home": "Wild",
-  "homeAbbr": "MIN",
-  "id": "nhl-d12-401892912",
-  "picks": [
-   {
-    "label": "Jets at Wild Under 7.5",
-    "line": 7.5,
-    "side": "under",
-    "type": "total"
    },
    {
-    "label": "Wild ML",
+    "label": "Hurricanes ML",
     "team": "home",
     "type": "ml"
    }
   ],
   "rink": true,
   "sport": "nhl",
-  "tip": "2:30 PM CT"
+  "tip": "12:00 PM CT"
  },
  {
-  "away": "Penguins",
-  "awayAbbr": "PIT",
-  "eventId": "401892911",
-  "home": "Lightning",
-  "homeAbbr": "TB",
-  "id": "nhl-d12-401892911",
+  "away": "Blue Jackets",
+  "awayAbbr": "CBJ",
+  "eventId": "401892923",
+  "home": "Rangers",
+  "homeAbbr": "NYR",
+  "id": "nhl-d13-401892923",
   "picks": [
    {
-    "label": "Penguins at Lightning Under 7.5",
-    "line": 7.5,
-    "side": "under",
+    "label": "Blue Jackets at Rangers Over 4.5",
+    "line": 4.5,
+    "side": "over",
     "type": "total"
    }
   ],
   "rink": true,
   "sport": "nhl",
-  "tip": "2:30 PM CT"
+  "tip": "5:00 PM CT"
  },
  {
-  "away": "Golden Knights",
-  "awayAbbr": "VGK",
-  "eventId": "401892914",
+  "away": "Ducks",
+  "awayAbbr": "ANA",
+  "eventId": "401892924",
   "home": "Maple Leafs",
   "homeAbbr": "TOR",
-  "id": "nhl-d12-401892914",
+  "id": "nhl-d13-401892924",
   "picks": [
    {
-    "label": "Golden Knights at Maple Leafs Under 7.5",
+    "label": "Ducks at Maple Leafs Under 7.5",
     "line": 7.5,
     "side": "under",
     "type": "total"
@@ -1391,56 +1270,23 @@ var GAMES = [
   "tip": "6:00 PM CT"
  },
  {
-  "away": "Oilers",
-  "awayAbbr": "EDM",
-  "eventId": "401892915",
-  "home": "Senators",
-  "homeAbbr": "OTT",
-  "id": "nhl-d12-401892915",
+  "away": "Lightning",
+  "awayAbbr": "TB",
+  "eventId": "401892925",
+  "home": "Blues",
+  "homeAbbr": "STL",
+  "id": "nhl-d13-401892925",
   "picks": [
    {
-    "label": "Oilers at Senators Over 4.5",
-    "line": 4.5,
-    "side": "over",
+    "label": "Lightning at Blues Under 7.5",
+    "line": 7.5,
+    "side": "under",
     "type": "total"
-   }
-  ],
-  "rink": true,
-  "sport": "nhl",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "Panthers",
-  "awayAbbr": "FLA",
-  "eventId": "401892916",
-  "home": "Red Wings",
-  "homeAbbr": "DET",
-  "id": "nhl-d12-401892916",
-  "picks": [
+   },
    {
-    "label": "Panthers at Red Wings Over 4.5",
-    "line": 4.5,
-    "side": "over",
-    "type": "total"
-   }
-  ],
-  "rink": true,
-  "sport": "nhl",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "Blues",
-  "awayAbbr": "STL",
-  "eventId": "401892918",
-  "home": "Stars",
-  "homeAbbr": "DAL",
-  "id": "nhl-d12-401892918",
-  "picks": [
-   {
-    "label": "Blues at Stars Over 4.5",
-    "line": 4.5,
-    "side": "over",
-    "type": "total"
+    "label": "Lightning ML",
+    "team": "away",
+    "type": "ml"
    }
   ],
   "rink": true,
@@ -1448,72 +1294,18 @@ var GAMES = [
   "tip": "7:00 PM CT"
  },
  {
-  "away": "Canucks",
-  "awayAbbr": "VAN",
-  "eventId": "401892920",
-  "home": "Kings",
-  "homeAbbr": "LA",
-  "id": "nhl-d12-401892920",
+  "away": "Western Carolina",
+  "awayAbbr": "WCU",
+  "eventId": "401920432",
+  "home": "Virginia",
+  "homeAbbr": "UVA",
+  "id": "ncaab-d13-401920432",
   "picks": [
    {
-    "label": "Canucks at Kings Under 7.5",
-    "line": 7.5,
+    "label": "Western Carolina at Virginia Under 154.5",
+    "line": 154.5,
     "side": "under",
     "type": "total"
-   },
-   {
-    "label": "Kings ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": true,
-  "sport": "nhl",
-  "tip": "9:00 PM CT"
- },
- {
-  "away": "Predators",
-  "awayAbbr": "NSH",
-  "eventId": "401892921",
-  "home": "Kraken",
-  "homeAbbr": "SEA",
-  "id": "nhl-d12-401892921",
-  "picks": [
-   {
-    "label": "Predators at Kraken Under 7.5",
-    "line": 7.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Predators ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": true,
-  "sport": "nhl",
-  "tip": "9:00 PM CT"
- },
- {
-  "away": "North Carolina",
-  "awayAbbr": "UNC",
-  "eventId": "401909520",
-  "home": "Georgetown",
-  "homeAbbr": "GTWN",
-  "id": "ncaab-d12-401909520",
-  "picks": [
-   {
-    "label": "North Carolina at Georgetown Under 164.5",
-    "line": 164.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "North Carolina +7.5",
-    "line": 7.5,
-    "team": "away",
-    "type": "spread"
    }
   ],
   "rink": false,
@@ -1521,23 +1313,18 @@ var GAMES = [
   "tip": "11:00 AM CT"
  },
  {
-  "away": "UCF",
-  "awayAbbr": "UCF",
-  "eventId": "401916293",
-  "home": "Indiana",
-  "homeAbbr": "IU",
-  "id": "ncaab-d12-401916293",
+  "away": "Alcorn State",
+  "awayAbbr": "ALCN",
+  "eventId": "401922214",
+  "home": "Florida Gulf Coast",
+  "homeAbbr": "FGCU",
+  "id": "ncaab-d13-401922214",
   "picks": [
    {
-    "label": "UCF at Indiana Under 163.5",
-    "line": 163.5,
+    "label": "Alcorn State at Florida Gulf Coast Under 158.5",
+    "line": 158.5,
     "side": "under",
     "type": "total"
-   },
-   {
-    "label": "Indiana ML",
-    "team": "home",
-    "type": "ml"
    }
   ],
   "rink": false,
@@ -1545,162 +1332,18 @@ var GAMES = [
   "tip": "11:00 AM CT"
  },
  {
-  "away": "Villanova",
-  "awayAbbr": "VILL",
-  "eventId": "401920897",
-  "home": "Wisconsin",
-  "homeAbbr": "WIS",
-  "id": "ncaab-d12-401920897",
+  "away": "Southern California",
+  "awayAbbr": "USC",
+  "eventId": "401921136",
+  "home": "Texas Tech",
+  "homeAbbr": "TTU",
+  "id": "ncaab-d13-401921136",
   "picks": [
    {
-    "label": "Villanova ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "11:00 AM CT"
- },
- {
-  "away": "Old Dominion",
-  "awayAbbr": "ODU",
-  "eventId": "401920080",
-  "home": "George Mason",
-  "homeAbbr": "GMU",
-  "id": "ncaab-d12-401920080",
-  "picks": [
-   {
-    "label": "George Mason ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "11:30 AM CT"
- },
- {
-  "away": "Dartmouth",
-  "awayAbbr": "DART",
-  "eventId": "401920241",
-  "home": "New Hampshire",
-  "homeAbbr": "UNH",
-  "id": "ncaab-d12-401920241",
-  "picks": [
-   {
-    "label": "Dartmouth ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "12:00 PM CT"
- },
- {
-  "away": "Miami (OH)",
-  "awayAbbr": "M-OH",
-  "eventId": "401911052",
-  "home": "High Point",
-  "homeAbbr": "HPU",
-  "id": "ncaab-d12-401911052",
-  "picks": [
-   {
-    "label": "Miami (OH) at High Point Under 162.5",
-    "line": 162.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "High Point ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "12:00 PM CT"
- },
- {
-  "away": "Princeton",
-  "awayAbbr": "PRIN",
-  "eventId": "401919813",
-  "home": "Long Island University",
-  "homeAbbr": "LIU",
-  "id": "ncaab-d12-401919813",
-  "picks": [
-   {
-    "label": "Princeton +1.5",
+    "label": "Texas Tech +1.5",
     "line": 1.5,
-    "team": "away",
-    "type": "spread"
-   },
-   {
-    "label": "Princeton ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "12:00 PM CT"
- },
- {
-  "away": "Butler",
-  "awayAbbr": "BTLR",
-  "eventId": "401920465",
-  "home": "Providence",
-  "homeAbbr": "PROV",
-  "id": "ncaab-d12-401920465",
-  "picks": [
-   {
-    "label": "Butler at Providence Under 157.5",
-    "line": 157.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "Central Michigan",
-  "awayAbbr": "CMU",
-  "eventId": "401911049",
-  "home": "Eastern Michigan",
-  "homeAbbr": "EMU",
-  "id": "ncaab-d12-401911049",
-  "picks": [
-   {
-    "label": "Eastern Michigan ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "La Salle",
-  "awayAbbr": "LAS",
-  "eventId": "401925816",
-  "home": "Stony Brook",
-  "homeAbbr": "STBK",
-  "id": "ncaab-d12-401925816",
-  "picks": [
-   {
-    "label": "Stony Brook +2.5",
-    "line": 2.5,
     "team": "home",
     "type": "spread"
-   },
-   {
-    "label": "Stony Brook ML",
-    "team": "home",
-    "type": "ml"
    }
   ],
   "rink": false,
@@ -1708,253 +1351,63 @@ var GAMES = [
   "tip": "1:00 PM CT"
  },
  {
-  "away": "Longwood",
-  "awayAbbr": "LONG",
-  "eventId": "401922051",
-  "home": "Delaware State",
-  "homeAbbr": "DSU",
-  "id": "ncaab-d12-401922051",
+  "away": "New Orleans",
+  "awayAbbr": "NOLA",
+  "eventId": "401925053",
+  "home": "Grambling",
+  "homeAbbr": "GRAM",
+  "id": "ncaab-d13-401925053",
   "picks": [
    {
-    "label": "Longwood at Delaware State Under 153.5",
+    "label": "New Orleans at Grambling Under 153.5",
     "line": 153.5,
     "side": "under",
     "type": "total"
    },
    {
-    "label": "Delaware State +12.5",
-    "line": 12.5,
-    "team": "home",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "North Florida",
-  "awayAbbr": "UNF",
-  "eventId": "401922227",
-  "home": "South Dakota",
-  "homeAbbr": "SDAK",
-  "id": "ncaab-d12-401922227",
-  "picks": [
-   {
-    "label": "South Dakota ML",
+    "label": "Grambling ML",
     "team": "home",
     "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "Northern Illinois",
-  "awayAbbr": "NIU",
-  "eventId": "401920918",
-  "home": "Lindenwood",
-  "homeAbbr": "LIN",
-  "id": "ncaab-d12-401920918",
-  "picks": [
-   {
-    "label": "Lindenwood +11.5",
-    "line": 11.5,
-    "team": "home",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "Penn State",
-  "awayAbbr": "PSU",
-  "eventId": "401921888",
-  "home": "Illinois",
-  "homeAbbr": "ILL",
-  "id": "ncaab-d12-401921888",
-  "picks": [
-   {
-    "label": "Illinois ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "Rhode Island",
-  "awayAbbr": "URI",
-  "eventId": "401919011",
-  "home": "Tulane",
-  "homeAbbr": "TULN",
-  "id": "ncaab-d12-401919011",
-  "picks": [
-   {
-    "label": "Tulane +9.5",
-    "line": 9.5,
-    "team": "home",
-    "type": "spread"
    },
    {
-    "label": "Rhode Island ML",
+    "label": "Grambling +1.5",
+    "line": 1.5,
+    "team": "home",
+    "type": "spread"
+   }
+  ],
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "2:00 PM CT"
+ },
+ {
+  "away": "Drexel",
+  "awayAbbr": "DREX",
+  "eventId": "401920873",
+  "home": "NJIT",
+  "homeAbbr": "NJIT",
+  "id": "ncaab-d13-401920873",
+  "picks": [
+   {
+    "label": "Drexel ML",
     "team": "away",
     "type": "ml"
    }
   ],
   "rink": false,
   "sport": "ncaab",
-  "tip": "1:00 PM CT"
+  "tip": "3:00 PM CT"
  },
  {
-  "away": "St. Bonaventure",
-  "awayAbbr": "SBU",
-  "eventId": "401925860",
-  "home": "Temple",
-  "homeAbbr": "TEM",
-  "id": "ncaab-d12-401925860",
+  "away": "Lipscomb",
+  "awayAbbr": "LIP",
+  "eventId": "401920712",
+  "home": "Eastern Kentucky",
+  "homeAbbr": "EKU",
+  "id": "ncaab-d13-401920712",
   "picks": [
    {
-    "label": "St. Bonaventure +3.5",
-    "line": 3.5,
-    "team": "away",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "Toledo",
-  "awayAbbr": "TOL",
-  "eventId": "401911050",
-  "home": "Western Michigan",
-  "homeAbbr": "WMU",
-  "id": "ncaab-d12-401911050",
-  "picks": [
-   {
-    "label": "Toledo at Western Michigan Under 155.5",
-    "line": 155.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Western Michigan +3.5",
-    "line": 3.5,
-    "team": "home",
-    "type": "spread"
-   },
-   {
-    "label": "Western Michigan ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "UL Monroe",
-  "awayAbbr": "ULM",
-  "eventId": "401917986",
-  "home": "Mississippi",
-  "homeAbbr": "MISS",
-  "id": "ncaab-d12-401917986",
-  "picks": [
-   {
-    "label": "Mississippi ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "West Georgia",
-  "awayAbbr": "WGA",
-  "eventId": "401917908",
-  "home": "Vanderbilt",
-  "homeAbbr": "VAN",
-  "id": "ncaab-d12-401917908",
-  "picks": [
-   {
-    "label": "West Georgia at Vanderbilt Under 163.5",
-    "line": 163.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:00 PM CT"
- },
- {
-  "away": "Ohio State",
-  "awayAbbr": "OSU",
-  "eventId": "401916321",
-  "home": "Notre Dame",
-  "homeAbbr": "ND",
-  "id": "ncaab-d12-401916321",
-  "picks": [
-   {
-    "label": "Ohio State at Notre Dame Under 156.5",
-    "line": 156.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Notre Dame ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:30 PM CT"
- },
- {
-  "away": "Oklahoma State",
-  "awayAbbr": "OKST",
-  "eventId": "401906811",
-  "home": "Oklahoma",
-  "homeAbbr": "OU",
-  "id": "ncaab-d12-401906811",
-  "picks": [
-   {
-    "label": "Oklahoma State at Oklahoma Under 155.5",
-    "line": 155.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Oklahoma State ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "1:30 PM CT"
- },
- {
-  "away": "Texas A&M-Corpus Christi",
-  "awayAbbr": "AMCC",
-  "eventId": "401925101",
-  "home": "Boise State",
-  "homeAbbr": "BOIS",
-  "id": "ncaab-d12-401925101",
-  "picks": [
-   {
-    "label": "Texas A&M-Corpus Christi at Boise State Under 162.5",
+    "label": "Lipscomb at Eastern Kentucky Under 162.5",
     "line": 162.5,
     "side": "under",
     "type": "total"
@@ -1962,233 +1415,55 @@ var GAMES = [
   ],
   "rink": false,
   "sport": "ncaab",
-  "tip": "1:30 PM CT"
+  "tip": "3:00 PM CT"
  },
  {
-  "away": "Arkansas-Pine Bluff",
-  "awayAbbr": "UAPB",
-  "eventId": "401926071",
-  "home": "Eastern Illinois",
-  "homeAbbr": "EIU",
-  "id": "ncaab-d12-401926071",
+  "away": "Northeastern",
+  "awayAbbr": "NE",
+  "eventId": "401920698",
+  "home": "Vermont",
+  "homeAbbr": "UVM",
+  "id": "ncaab-d13-401920698",
   "picks": [
    {
-    "label": "Eastern Illinois ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:00 PM CT"
- },
- {
-  "away": "Chicago State",
-  "awayAbbr": "CHST",
-  "eventId": "401919740",
-  "home": "Valparaiso",
-  "homeAbbr": "VAL",
-  "id": "ncaab-d12-401919740",
-  "picks": [
-   {
-    "label": "Valparaiso ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:00 PM CT"
- },
- {
-  "away": "Florida A&M",
-  "awayAbbr": "FAMU",
-  "eventId": "401925869",
-  "home": "Tulsa",
-  "homeAbbr": "TLSA",
-  "id": "ncaab-d12-401925869",
-  "picks": [
-   {
-    "label": "Florida A&M at Tulsa Under 151.5",
-    "line": 151.5,
+    "label": "Northeastern at Vermont Under 154.5",
+    "line": 154.5,
     "side": "under",
     "type": "total"
    },
    {
-    "label": "Tulsa ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:00 PM CT"
- },
- {
-  "away": "Florida State",
-  "awayAbbr": "FSU",
-  "eventId": "401909701",
-  "home": "Texas A&M",
-  "homeAbbr": "TA&M",
-  "id": "ncaab-d12-401909701",
-  "picks": [
-   {
-    "label": "Texas A&M +1.5",
-    "line": 1.5,
-    "team": "home",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:00 PM CT"
- },
- {
-  "away": "Illinois-Chicago",
-  "awayAbbr": "UIC",
-  "eventId": "401926871",
-  "home": "Milwaukee",
-  "homeAbbr": "MILW",
-  "id": "ncaab-d12-401926871",
-  "picks": [
-   {
-    "label": "Illinois-Chicago +1.5",
-    "line": 1.5,
-    "team": "away",
-    "type": "spread"
-   },
-   {
-    "label": "Illinois-Chicago ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:00 PM CT"
- },
- {
-  "away": "Louisiana",
-  "awayAbbr": "UL",
-  "eventId": "401929401",
-  "home": "Oral Roberts",
-  "homeAbbr": "ORU",
-  "id": "ncaab-d12-401929401",
-  "picks": [
-   {
-    "label": "Louisiana +11.5",
-    "line": 11.5,
+    "label": "Northeastern +9.5",
+    "line": 9.5,
     "team": "away",
     "type": "spread"
    }
   ],
   "rink": false,
   "sport": "ncaab",
-  "tip": "2:00 PM CT"
+  "tip": "3:00 PM CT"
  },
  {
-  "away": "Texas Southern",
-  "awayAbbr": "TXSO",
-  "eventId": "401929415",
-  "home": "Georgia State",
-  "homeAbbr": "GAST",
-  "id": "ncaab-d12-401929415",
+  "away": "Eastern Washington",
+  "awayAbbr": "EWU",
+  "eventId": "401917572",
+  "home": "Portland",
+  "homeAbbr": "PORT",
+  "id": "ncaab-d13-401917572",
   "picks": [
    {
-    "label": "Texas Southern at Georgia State Under 156.5",
-    "line": 156.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Georgia State ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:00 PM CT"
- },
- {
-  "away": "UC Riverside",
-  "awayAbbr": "UCR",
-  "eventId": "401918061",
-  "home": "California",
-  "homeAbbr": "CAL",
-  "id": "ncaab-d12-401918061",
-  "picks": [
-   {
-    "label": "UC Riverside at California Under 157.5",
-    "line": 157.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:00 PM CT"
- },
- {
-  "away": "St. John's (NY)",
-  "awayAbbr": "SJU",
-  "eventId": "401906765",
-  "home": "Alabama",
-  "homeAbbr": "ALA",
-  "id": "ncaab-d12-401906765",
-  "picks": [
-   {
-    "label": "St. John's (NY) +2.5",
-    "line": 2.5,
-    "team": "away",
-    "type": "spread"
-   },
-   {
-    "label": "St. John's (NY) ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:30 PM CT"
- },
- {
-  "away": "Washington State",
-  "awayAbbr": "WSU",
-  "eventId": "401924915",
-  "home": "Nevada-Las Vegas",
-  "homeAbbr": "UNLV",
-  "id": "ncaab-d12-401924915",
-  "picks": [
-   {
-    "label": "Washington State at Nevada-Las Vegas Under 161.5",
+    "label": "Eastern Washington at Portland Under 161.5",
     "line": 161.5,
     "side": "under",
     "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "2:45 PM CT"
- },
- {
-  "away": "Louisville",
-  "awayAbbr": "LOU",
-  "eventId": "401918952",
-  "home": "Kentucky",
-  "homeAbbr": "UK",
-  "id": "ncaab-d12-401918952",
-  "picks": [
-   {
-    "label": "Louisville at Kentucky Under 158.5",
-    "line": 158.5,
-    "side": "under",
-    "type": "total"
    },
    {
-    "label": "Kentucky +8.5",
-    "line": 8.5,
+    "label": "Portland ML",
+    "team": "home",
+    "type": "ml"
+   },
+   {
+    "label": "Portland +2.5",
+    "line": 2.5,
     "team": "home",
     "type": "spread"
    }
@@ -2198,472 +1473,102 @@ var GAMES = [
   "tip": "3:00 PM CT"
  },
  {
-  "away": "Clemson",
-  "awayAbbr": "CLEM",
-  "eventId": "401918079",
-  "home": "Texas Christian",
-  "homeAbbr": "TCU",
-  "id": "ncaab-d12-401918079",
+  "away": "North Dakota State",
+  "awayAbbr": "NDSU",
+  "eventId": "401927376",
+  "home": "Illinois State",
+  "homeAbbr": "ILST",
+  "id": "ncaab-d13-401927376",
   "picks": [
    {
-    "label": "Texas Christian ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "3:30 PM CT"
- },
- {
-  "away": "Kansas City",
-  "awayAbbr": "KC",
-  "eventId": "401921014",
-  "home": "Southeast Missouri State",
-  "homeAbbr": "SEMO",
-  "id": "ncaab-d12-401921014",
-  "picks": [
-   {
-    "label": "Kansas City at Southeast Missouri State Under 155.5",
-    "line": 155.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Kansas City +7.5",
-    "line": 7.5,
-    "team": "away",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "3:30 PM CT"
- },
- {
-  "away": "Northwestern",
-  "awayAbbr": "NU",
-  "eventId": "401921889",
-  "home": "Michigan",
-  "homeAbbr": "MICH",
-  "id": "ncaab-d12-401921889",
-  "picks": [
-   {
-    "label": "Northwestern at Michigan Under 157.5",
-    "line": 157.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "3:30 PM CT"
- },
- {
-  "away": "San Francisco",
-  "awayAbbr": "SF",
-  "eventId": "401921068",
-  "home": "Fresno State",
-  "homeAbbr": "FRES",
-  "id": "ncaab-d12-401921068",
-  "picks": [
-   {
-    "label": "San Francisco at Fresno State Under 151.5",
-    "line": 151.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "San Francisco +8.5",
-    "line": 8.5,
-    "team": "away",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "3:30 PM CT"
- },
- {
-  "away": "Seton Hall",
-  "awayAbbr": "HALL",
-  "eventId": "401920891",
-  "home": "Rutgers",
-  "homeAbbr": "RUTG",
-  "id": "ncaab-d12-401920891",
-  "picks": [
-   {
-    "label": "Seton Hall +8.5",
-    "line": 8.5,
-    "team": "away",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "3:30 PM CT"
- },
- {
-  "away": "East Tennessee State",
-  "awayAbbr": "ETSU",
-  "eventId": "401926109",
-  "home": "Jacksonville State",
-  "homeAbbr": "JXST",
-  "id": "ncaab-d12-401926109",
-  "picks": [
-   {
-    "label": "East Tennessee State +4.5",
-    "line": 4.5,
-    "team": "away",
-    "type": "spread"
-   },
-   {
-    "label": "East Tennessee State ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "4:00 PM CT"
- },
- {
-  "away": "UNC Wilmington",
-  "awayAbbr": "UNCW",
-  "eventId": "401921035",
-  "home": "Georgia Southern",
-  "homeAbbr": "GASO",
-  "id": "ncaab-d12-401921035",
-  "picks": [
-   {
-    "label": "UNC Wilmington at Georgia Southern Under 167.5",
-    "line": 167.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "4:00 PM CT"
- },
- {
-  "away": "Idaho",
-  "awayAbbr": "IDHO",
-  "eventId": "401922266",
-  "home": "South Dakota State",
-  "homeAbbr": "SDST",
-  "id": "ncaab-d12-401922266",
-  "picks": [
-   {
-    "label": "Idaho at South Dakota State Under 151.5",
-    "line": 151.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Idaho +10.5",
-    "line": 10.5,
-    "team": "away",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "4:30 PM CT"
- },
- {
-  "away": "Miami (FL)",
-  "awayAbbr": "MIA",
-  "eventId": "401906872",
-  "home": "Texas",
-  "homeAbbr": "TEX",
-  "id": "ncaab-d12-401906872",
-  "picks": [
-   {
-    "label": "Miami (FL) at Texas Under 159.5",
-    "line": 159.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "4:30 PM CT"
- },
- {
-  "away": "Montana",
-  "awayAbbr": "MONT",
-  "eventId": "401920126",
-  "home": "Cal Poly",
-  "homeAbbr": "CP",
-  "id": "ncaab-d12-401920126",
-  "picks": [
-   {
-    "label": "Montana +9.5",
-    "line": 9.5,
-    "team": "away",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "4:30 PM CT"
- },
- {
-  "away": "Elon",
-  "awayAbbr": "ELON",
-  "eventId": "401911245",
-  "home": "Richmond",
-  "homeAbbr": "RICH",
-  "id": "ncaab-d12-401911245",
-  "picks": [
-   {
-    "label": "Elon at Richmond Under 152.5",
-    "line": 152.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "5:00 PM CT"
- },
- {
-  "away": "DePaul",
-  "awayAbbr": "DEP",
-  "eventId": "401909510",
-  "home": "Saint Louis",
-  "homeAbbr": "SLU",
-  "id": "ncaab-d12-401909510",
-  "picks": [
-   {
-    "label": "DePaul at Saint Louis Under 153.5",
-    "line": 153.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "DePaul +8.5",
-    "line": 8.5,
-    "team": "away",
-    "type": "spread"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "5:30 PM CT"
- },
- {
-  "away": "Mississippi State",
-  "awayAbbr": "MSST",
-  "eventId": "401906797",
-  "home": "Marquette",
-  "homeAbbr": "MARQ",
-  "id": "ncaab-d12-401906797",
-  "picks": [
-   {
-    "label": "Marquette ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "5:30 PM CT"
- },
- {
-  "away": "Saint Mary's",
-  "awayAbbr": "SMC",
-  "eventId": "401917568",
-  "home": "New Mexico",
-  "homeAbbr": "UNM",
-  "id": "ncaab-d12-401917568",
-  "picks": [
-   {
-    "label": "Saint Mary's at New Mexico Under 162.5",
-    "line": 162.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "5:30 PM CT"
- },
- {
-  "away": "Colgate",
-  "awayAbbr": "COLG",
-  "eventId": "401920778",
-  "home": "Iona",
-  "homeAbbr": "IONA",
-  "id": "ncaab-d12-401920778",
-  "picks": [
-   {
-    "label": "Colgate ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "Massachusetts",
-  "awayAbbr": "MASS",
-  "eventId": "401911051",
-  "home": "Kent State",
-  "homeAbbr": "KENT",
-  "id": "ncaab-d12-401911051",
-  "picks": [
-   {
-    "label": "Massachusetts at Kent State Under 152.5",
-    "line": 152.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Kent State ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "Missouri",
-  "awayAbbr": "MIZ",
-  "eventId": "401921690",
-  "home": "Nebraska",
-  "homeAbbr": "NEB",
-  "id": "ncaab-d12-401921690",
-  "picks": [
-   {
-    "label": "Missouri at Nebraska Under 155.5",
-    "line": 155.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "Samford",
-  "awayAbbr": "SAM",
-  "eventId": "401926118",
-  "home": "Presbyterian",
-  "homeAbbr": "PRES",
-  "id": "ncaab-d12-401926118",
-  "picks": [
-   {
-    "label": "Samford at Presbyterian Under 157.5",
-    "line": 157.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "Siena",
-  "awayAbbr": "SIE",
-  "eventId": "401923319",
-  "home": "UAlbany",
-  "homeAbbr": "UALB",
-  "id": "ncaab-d12-401923319",
-  "picks": [
-   {
-    "label": "Siena ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "South Florida",
-  "awayAbbr": "USF",
-  "eventId": "401911191",
-  "home": "Dayton",
-  "homeAbbr": "DAY",
-  "id": "ncaab-d12-401911191",
-  "picks": [
-   {
-    "label": "South Florida at Dayton Under 159.5",
-    "line": 159.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "UAB",
-  "awayAbbr": "UAB",
-  "eventId": "401919025",
-  "home": "Western Kentucky",
-  "homeAbbr": "WKU",
-  "id": "ncaab-d12-401919025",
-  "picks": [
-   {
-    "label": "UAB at Western Kentucky Under 163.5",
-    "line": 163.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "6:00 PM CT"
- },
- {
-  "away": "IU Indy",
-  "awayAbbr": "IUIN",
-  "eventId": "401921178",
-  "home": "Loyola (IL)",
-  "homeAbbr": "LUC",
-  "id": "ncaab-d12-401921178",
-  "picks": [
-   {
-    "label": "IU Indy at Loyola (IL) Under 158.5",
-    "line": 158.5,
-    "side": "under",
-    "type": "total"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "7:00 PM CT"
- },
- {
-  "away": "Kansas",
-  "awayAbbr": "KU",
-  "eventId": "401909792",
-  "home": "Connecticut",
-  "homeAbbr": "CONN",
-  "id": "ncaab-d12-401909792",
-  "picks": [
-   {
-    "label": "Kansas at Connecticut Under 154.5",
+    "label": "North Dakota State at Illinois State Under 154.5",
     "line": 154.5,
     "side": "under",
     "type": "total"
+   }
+  ],
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "4:00 PM CT"
+ },
+ {
+  "away": "Central Connecticut State",
+  "awayAbbr": "CCSU",
+  "eventId": "401921270",
+  "home": "Loyola Maryland",
+  "homeAbbr": "L-MD",
+  "id": "ncaab-d13-401921270",
+  "picks": [
+   {
+    "label": "Central Connecticut State ML",
+    "team": "away",
+    "type": "ml"
+   }
+  ],
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "4:00 PM CT"
+ },
+ {
+  "away": "Pepperdine",
+  "awayAbbr": "PEPP",
+  "eventId": "401920352",
+  "home": "Sacramento State",
+  "homeAbbr": "SAC",
+  "id": "ncaab-d13-401920352",
+  "picks": [
+   {
+    "label": "Pepperdine at Sacramento State Under 159.5",
+    "line": 159.5,
+    "side": "under",
+    "type": "total"
    },
    {
-    "label": "Kansas +9.5",
-    "line": 9.5,
+    "label": "Pepperdine ML",
     "team": "away",
-    "type": "spread"
+    "type": "ml"
+   }
+  ],
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "4:00 PM CT"
+ },
+ {
+  "away": "Loyola Marymount",
+  "awayAbbr": "LMU",
+  "eventId": "401917571",
+  "home": "McNeese",
+  "homeAbbr": "MCN",
+  "id": "ncaab-d13-401917571",
+  "picks": [
+   {
+    "label": "McNeese ML",
+    "team": "home",
+    "type": "ml"
+   }
+  ],
+  "rink": false,
+  "sport": "ncaab",
+  "tip": "6:00 PM CT"
+ },
+ {
+  "away": "UCLA",
+  "awayAbbr": "UCLA",
+  "eventId": "401921890",
+  "home": "Washington",
+  "homeAbbr": "WASH",
+  "id": "ncaab-d13-401921890",
+  "picks": [
+   {
+    "label": "UCLA at Washington Under 151.5",
+    "line": 151.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "UCLA ML",
+    "team": "away",
+    "type": "ml"
    }
   ],
   "rink": false,
@@ -2671,164 +1576,84 @@ var GAMES = [
   "tip": "7:00 PM CT"
  },
  {
-  "away": "Yale",
-  "awayAbbr": "YALE",
-  "eventId": "401924747",
-  "home": "UC Santa Barbara",
-  "homeAbbr": "UCSB",
-  "id": "ncaab-d12-401924747",
+  "away": "Falcons",
+  "awayAbbr": "ATL",
+  "eventId": "401873110",
+  "field": true,
+  "home": "Browns",
+  "homeAbbr": "CLE",
+  "id": "nfl-d13-401873110",
   "picks": [
    {
-    "label": "UC Santa Barbara ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "7:00 PM CT"
- },
- {
-  "away": "Central Arkansas",
-  "awayAbbr": "CARK",
-  "eventId": "401909766",
-  "home": "Colorado",
-  "homeAbbr": "COLO",
-  "id": "ncaab-d12-401909766",
-  "picks": [
-   {
-    "label": "Central Arkansas at Colorado Under 153.5",
-    "line": 153.5,
+    "label": "Falcons at Browns Under 42.5",
+    "line": 42.5,
     "side": "under",
     "type": "total"
    }
   ],
   "rink": false,
-  "sport": "ncaab",
-  "tip": "8:00 PM CT"
+  "sport": "nfl",
+  "tip": "12:00 PM CT"
  },
  {
-  "away": "Southern Utah",
-  "awayAbbr": "SUU",
-  "eventId": "401911476",
-  "home": "San Jose State",
-  "homeAbbr": "SJSU",
-  "id": "ncaab-d12-401911476",
+  "away": "Bears",
+  "awayAbbr": "CHI",
+  "eventId": "401873111",
+  "field": true,
+  "home": "Dolphins",
+  "homeAbbr": "MIA",
+  "id": "nfl-d13-401873111",
   "picks": [
    {
-    "label": "Southern Utah at San Jose State Under 156.5",
-    "line": 156.5,
+    "label": "Bears at Dolphins Under 45.5",
+    "line": 45.5,
     "side": "under",
     "type": "total"
    }
   ],
   "rink": false,
-  "sport": "ncaab",
-  "tip": "8:00 PM CT"
+  "sport": "nfl",
+  "tip": "12:00 PM CT"
  },
  {
-  "away": "Gonzaga",
-  "awayAbbr": "GONZ",
-  "eventId": "401909498",
-  "home": "Creighton",
-  "homeAbbr": "CREI",
-  "id": "ncaab-d12-401909498",
+  "away": "Buccaneers",
+  "awayAbbr": "TB",
+  "eventId": "401873116",
+  "field": true,
+  "home": "Ravens",
+  "homeAbbr": "BAL",
+  "id": "nfl-d13-401873116",
   "picks": [
    {
-    "label": "Gonzaga +4.5",
-    "line": 4.5,
-    "team": "away",
-    "type": "spread"
-   },
-   {
-    "label": "Gonzaga ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "9:00 PM CT"
- },
- {
-  "away": "Sam Houston",
-  "awayAbbr": "SHSU",
-  "eventId": "401911462",
-  "home": "Nevada",
-  "homeAbbr": "NEV",
-  "id": "ncaab-d12-401911462",
-  "picks": [
-   {
-    "label": "Sam Houston at Nevada Under 158.5",
-    "line": 158.5,
+    "label": "Buccaneers at Ravens Under 49.5",
+    "line": 49.5,
     "side": "under",
     "type": "total"
    }
   ],
   "rink": false,
-  "sport": "ncaab",
-  "tip": "9:00 PM CT"
+  "sport": "nfl",
+  "tip": "12:00 PM CT"
  },
  {
-  "away": "SE Louisiana",
-  "awayAbbr": "SELA",
-  "eventId": "401929007",
-  "home": "Hawaii",
-  "homeAbbr": "HAW",
-  "id": "ncaab-d12-401929007",
+  "away": "Giants",
+  "awayAbbr": "NYG",
+  "eventId": "401873121",
+  "field": true,
+  "home": "Seahawks",
+  "homeAbbr": "SEA",
+  "id": "nfl-d13-401873121",
   "picks": [
    {
-    "label": "Hawaii ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "TBD"
- },
- {
-  "away": "Santa Clara",
-  "awayAbbr": "SCU",
-  "eventId": "401917570",
-  "home": "Murray State",
-  "homeAbbr": "MUR",
-  "id": "ncaab-d12-401917570",
-  "picks": [
-   {
-    "label": "Murray State +2.5",
-    "line": 2.5,
-    "team": "home",
-    "type": "spread"
-   },
-   {
-    "label": "Murray State ML",
-    "team": "home",
-    "type": "ml"
-   }
-  ],
-  "rink": false,
-  "sport": "ncaab",
-  "tip": "TBD"
- },
- {
-  "away": "Navy",
-  "awayAbbr": "NAVY",
-  "eventId": "401862844",
-  "home": "Army",
-  "homeAbbr": "ARMY",
-  "id": "ncaaf-d12-401862844",
-  "picks": [
-   {
-    "label": "Navy at Army Over 30.5",
-    "line": 30.5,
-    "side": "over",
+    "label": "Giants at Seahawks Under 45.5",
+    "line": 45.5,
+    "side": "under",
     "type": "total"
    }
   ],
   "rink": false,
-  "sport": "ncaaf",
-  "tip": "2:00 PM CT"
+  "sport": "nfl",
+  "tip": "3:25 PM CT"
  }
 ];
 
@@ -2867,9 +1692,9 @@ function buildCards(){
       '<div class="game-top"><div class="matchup">' + (g.solo ? escHtml(g.away) : escHtml(g.away) + ' at ' + escHtml(g.home)) + '</div>' +
       '<div class="gstatus" id="gstatus-' + g.id + '">Tip ' + escHtml(g.tip) + '</div></div>' +
       '<div class="score-line"><span>' + escHtml(g.away) + '</span><span class="sc" id="score-' + g.id + '">0 - 0</span><span>' + (g.solo ? 'Opponent TBD' : escHtml(g.home)) + '</span></div>' +
-      '<div class="clock-line" id="clock-' + g.id + '">Starts ' + escHtml(g.tip) + ' - Saturday, December 12, 2026</div>' +
+      '<div class="clock-line" id="clock-' + g.id + '">Starts ' + escHtml(g.tip) + ' - Sunday, December 13, 2026</div>' +
       (g.projNote ? '<div class="clock-line">' + escHtml(g.projNote) + '</div>' : '') +
-      '<div class="mini' + (g.rink ? " rink" : "") + '" id="mini-' + g.id + '"><span class="vs">VS</span>' +
+      '<div class="mini' + (g.rink ? " rink" : (g.field ? " field" : "")) + '" id="mini-' + g.id + '"><span class="vs">VS</span>' +
       '<div class="token a">' + (g.awayNum ? escHtml(g.awayNum) + '<small>' + escHtml(g.awayPlayer || g.away) + '</small>' : escHtml(initials(g.away))) + '</div><div class="token h">' + (g.homeNum ? escHtml(g.homeNum) + '<small>' + escHtml(g.homePlayer || g.home) + '</small>' : escHtml(initials(g.home))) + '</div><div class="ball"></div></div>' +
       '<div class="picks">' + picksHtml + '</div>';
     host.appendChild(card);
@@ -2971,7 +1796,7 @@ function render(){
     if(st.state === "pre"){
       gs.textContent = "Tip " + g.tip; gs.className = "gstatus";
       sc.textContent = "0 - 0";
-      ck.textContent = "Starts " + g.tip + " - Saturday, December 12, 2026";
+      ck.textContent = "Starts " + g.tip + " - Sunday, December 13, 2026";
       mini.classList.remove("is-live");
     } else if(st.state === "in"){
       gs.textContent = st.clockText ? ("LIVE - " + st.clockText) : "LIVE"; gs.className = "gstatus live";
@@ -3085,10 +1910,10 @@ function fetchPropPoints(eventId){
 }
 
 var FEEDS = [
-   { sport:"nba", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212" },
-   { sport:"nhl", url:"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261212" },
-  { sport:"ncaab", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261212&groups=50&limit=300" },
-  { sport:"ncaaf", url:"https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261212&groups=80&limit=300" }
+  { sport:"nba", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213" },
+  { sport:"nhl", url:"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261213" },
+  { sport:"ncaab", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261213&groups=50&limit=300" },
+  { sport:"nfl", url:"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261213&limit=300" }
 ];
 
 function anyLive(){
@@ -3152,422 +1977,180 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
   var nextId = 100;
   var parlays = [
  {
-  "date": "Sat, Dec 12, 2026",
+  "date": "Sun, Dec 13, 2026",
   "id": 1,
   "legs": [
    {
-    "game": "nhl-d12-401892911",
+    "game": "nba-d13-401910098",
     "pick": {
-     "label": "Penguins at Lightning Under 7.5",
-     "line": 7.5,
+     "label": "Celtics at Nets Under 218.5",
+     "line": 218.5,
      "side": "under",
      "type": "total"
     },
     "result": "pending",
-    "text": "Penguins at Lightning Under 7.5 -330"
+    "text": "Celtics at Nets Under 218.5 -190"
    },
    {
-    "game": "nhl-d12-401892912",
+    "game": "nba-d13-401910102",
     "pick": {
-     "label": "Jets at Wild Under 7.5",
-     "line": 7.5,
+     "label": "Clippers at Spurs Under 229.5",
+     "line": 229.5,
      "side": "under",
      "type": "total"
     },
     "result": "pending",
-    "text": "Jets at Wild Under 7.5 -320"
+    "text": "Clippers at Spurs Under 229.5 -200"
    },
    {
-    "game": "nhl-d12-401892914",
+    "game": "nhl-d13-401892924",
     "pick": {
-     "label": "Golden Knights at Maple Leafs Under 7.5",
+     "label": "Ducks at Maple Leafs Under 7.5",
      "line": 7.5,
      "side": "under",
      "type": "total"
     },
     "result": "pending",
-    "text": "Golden Knights at Maple Leafs Under 7.5 -350"
+    "text": "Ducks at Maple Leafs Under 7.5 -205"
+   },
+   {
+    "game": "nhl-d13-401892925",
+    "pick": {
+     "label": "Lightning at Blues Under 7.5",
+     "line": 7.5,
+     "side": "under",
+     "type": "total"
+    },
+    "result": "pending",
+    "text": "Lightning at Blues Under 7.5 -350"
    }
   ],
-  "link": "https://app.outlier.bet/picks/e514b37f-4402-4cf9-ac45-4d7f3ac8b43c?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: DraftKings. 3 legs.",
-  "odds": "+120",
-  "sport": "DraftKings",
+  "link": "https://app.outlier.bet/picks/31963f5a-ce97-4cfd-814d-0934006a661a?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: Fanatics. 4 legs.",
+  "odds": "+338",
+  "sport": "Fanatics",
   "title": "ALTERNATE TOTALS SLIP 1"
  },
  {
-  "date": "Sat, Dec 12, 2026",
+  "date": "Sun, Dec 13, 2026",
   "id": 2,
   "legs": [
    {
-    "game": "nhl-d12-401892920",
+    "game": "ncaab-d13-401921136",
     "pick": {
-     "label": "Canucks at Kings Under 7.5",
-     "line": 7.5,
+     "label": "Southern California at Texas Tech Under 151.5",
+     "line": 151.5,
      "side": "under",
      "type": "total"
     },
     "result": "pending",
-    "text": "Canucks at Kings Under 7.5 -300"
+    "text": "Southern California at Texas Tech Under 151.5 -220"
    },
    {
-    "game": "nhl-d12-401892921",
+    "game": "ncaab-d13-401917572",
     "pick": {
-     "label": "Predators at Kraken Under 7.5",
-     "line": 7.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Predators at Kraken Under 7.5 -270"
-   },
-   {
-    "game": "ncaab-d12-401916293",
-    "pick": {
-     "label": "UCF at Indiana Under 162.5",
-     "line": 162.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "UCF at Indiana Under 162.5 -180"
-   },
-   {
-    "game": "ncaab-d12-401909520",
-    "pick": {
-     "label": "North Carolina at Georgetown Under 163.5",
-     "line": 163.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "North Carolina at Georgetown Under 163.5 -188"
-   }
-  ],
-  "link": "https://app.outlier.bet/picks/7bf29b34-e624-4ea3-868e-8b5d6abe3976?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: DraftKings. 4 legs.",
-  "odds": "+335",
-  "sport": "DraftKings",
-  "title": "ALTERNATE TOTALS SLIP 2"
- },
- {
-  "date": "Sat, Dec 12, 2026",
-  "id": 3,
-  "legs": [
-   {
-    "game": "ncaab-d12-401920465",
-    "pick": {
-     "label": "Butler at Providence Under 156.5",
-     "line": 156.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Butler at Providence Under 156.5 -195"
-   },
-   {
-    "game": "ncaab-d12-401911050",
-    "pick": {
-     "label": "Toledo at Western Michigan Under 155.5",
-     "line": 155.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Toledo at Western Michigan Under 155.5 -210"
-   },
-   {
-    "game": "ncaab-d12-401916321",
-    "pick": {
-     "label": "Ohio State at Notre Dame Under 156.5",
-     "line": 156.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Ohio State at Notre Dame Under 156.5 -210"
-   }
-  ],
-  "link": "https://app.outlier.bet/picks/0c582908-7829-444e-a8c7-64a2d5968069?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: DraftKings. 3 legs.",
-  "odds": "+230",
-  "sport": "DraftKings",
-  "title": "ALTERNATE TOTALS SLIP 3"
- },
- {
-  "date": "Sat, Dec 12, 2026",
-  "id": 4,
-  "legs": [
-   {
-    "game": "ncaab-d12-401906811",
-    "pick": {
-     "label": "Oklahoma State at Oklahoma Under 155.5",
-     "line": 155.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Oklahoma State at Oklahoma Under 155.5 -210"
-   },
-   {
-    "game": "ncaab-d12-401918061",
-    "pick": {
-     "label": "UC Riverside at California Under 156.5",
-     "line": 156.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "UC Riverside at California Under 156.5 -200"
-   },
-   {
-    "game": "ncaab-d12-401924915",
-    "pick": {
-     "label": "Washington State at Nevada-Las Vegas Under 161.5",
+     "label": "Eastern Washington at Portland Under 161.5",
      "line": 161.5,
      "side": "under",
      "type": "total"
     },
     "result": "pending",
-    "text": "Washington State at Nevada-Las Vegas Under 161.5 -200"
+    "text": "Eastern Washington at Portland Under 161.5 -200"
    },
    {
-    "game": "ncaab-d12-401918952",
+    "game": "ncaab-d13-401927376",
     "pick": {
-     "label": "Louisville at Kentucky Under 159.5",
+     "label": "North Dakota State at Illinois State Under 153.5",
+     "line": 153.5,
+     "side": "under",
+     "type": "total"
+    },
+    "result": "pending",
+    "text": "North Dakota State at Illinois State Under 153.5 -210"
+   }
+  ],
+  "link": "https://app.outlier.bet/picks/c172362f-8568-4af9-9524-83368888aea4?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. 3 legs.",
+  "odds": "+222",
+  "sport": "DraftKings",
+  "title": "ALTERNATE TOTALS SLIP 2"
+ },
+ {
+  "date": "Sun, Dec 13, 2026",
+  "id": 3,
+  "legs": [
+   {
+    "game": "ncaab-d13-401920352",
+    "pick": {
+     "label": "Pepperdine at Sacramento State Under 159.5",
      "line": 159.5,
      "side": "under",
      "type": "total"
     },
     "result": "pending",
-    "text": "Louisville at Kentucky Under 159.5 -215"
+    "text": "Pepperdine at Sacramento State Under 159.5 -200"
+   },
+   {
+    "game": "nfl-d13-401873110",
+    "pick": {
+     "label": "Falcons at Browns Under 42.5",
+     "line": 42.5,
+     "side": "under",
+     "type": "total"
+    },
+    "result": "pending",
+    "text": "Falcons at Browns Under 42.5 -280"
+   },
+   {
+    "game": "nfl-d13-401873111",
+    "pick": {
+     "label": "Bears at Dolphins Under 45.5",
+     "line": 45.5,
+     "side": "under",
+     "type": "total"
+    },
+    "result": "pending",
+    "text": "Bears at Dolphins Under 45.5 -258"
+   },
+   {
+    "game": "nfl-d13-401873116",
+    "pick": {
+     "label": "Buccaneers at Ravens Under 49.5",
+     "line": 49.5,
+     "side": "under",
+     "type": "total"
+    },
+    "result": "pending",
+    "text": "Buccaneers at Ravens Under 49.5 -254"
    }
   ],
-  "link": "https://app.outlier.bet/picks/66cf1d99-ea9f-4511-9c31-0d747fa6ee58?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "link": "https://app.outlier.bet/picks/30c17f0b-6de5-420f-9ecd-5b3688c90600?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
   "note": "Book: DraftKings. 4 legs.",
-  "odds": "+387",
+  "odds": "+294",
+  "sport": "DraftKings",
+  "title": "ALTERNATE TOTALS SLIP 3"
+ },
+ {
+  "date": "Sun, Dec 13, 2026",
+  "id": 4,
+  "legs": [
+   {
+    "game": "nfl-d13-401873121",
+    "pick": {
+     "label": "Giants at Seahawks Under 45.5",
+     "line": 45.5,
+     "side": "under",
+     "type": "total"
+    },
+    "result": "pending",
+    "text": "Giants at Seahawks Under 45.5 -247"
+   }
+  ],
+  "link": "https://app.outlier.bet/picks/c245cb52-e6d5-484c-ab98-69a636f8842c?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
+  "note": "Book: DraftKings. Single leg.",
+  "odds": "-247",
   "sport": "DraftKings",
   "title": "ALTERNATE TOTALS SLIP 4"
- },
- {
-  "date": "Sat, Dec 12, 2026",
-  "id": 5,
-  "legs": [
-   {
-    "game": "ncaab-d12-401921889",
-    "pick": {
-     "label": "Northwestern at Michigan Under 156.5",
-     "line": 156.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Northwestern at Michigan Under 156.5 -195"
-   },
-   {
-    "game": "ncaab-d12-401921068",
-    "pick": {
-     "label": "San Francisco at Fresno State Under 151.5",
-     "line": 151.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "San Francisco at Fresno State Under 151.5 -215"
-   },
-   {
-    "game": "ncaab-d12-401921014",
-    "pick": {
-     "label": "Kansas City at Southeast Missouri State Under 155.5",
-     "line": 155.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Kansas City at Southeast Missouri State Under 155.5 -210"
-   },
-   {
-    "game": "ncaab-d12-401921035",
-    "pick": {
-     "label": "UNC Wilmington at Georgia Southern Under 168.5",
-     "line": 168.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "UNC Wilmington at Georgia Southern Under 168.5 -200"
-   }
-  ],
-  "link": "https://app.outlier.bet/picks/5b011122-b2fb-4b0d-93f6-a7a82e20444e?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: DraftKings. 4 legs.",
-  "odds": "+391",
-  "sport": "DraftKings",
-  "title": "ALTERNATE TOTALS SLIP 5"
- },
- {
-  "date": "Sat, Dec 12, 2026",
-  "id": 6,
-  "legs": [
-   {
-    "game": "ncaab-d12-401922266",
-    "pick": {
-     "label": "Idaho at South Dakota State Under 151.5",
-     "line": 151.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Idaho at South Dakota State Under 151.5 -200"
-   },
-   {
-    "game": "ncaab-d12-401911245",
-    "pick": {
-     "label": "Elon at Richmond Under 152.5",
-     "line": 152.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Elon at Richmond Under 152.5 -195"
-   },
-   {
-    "game": "ncaab-d12-401909510",
-    "pick": {
-     "label": "DePaul at Saint Louis Under 153.5",
-     "line": 153.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "DePaul at Saint Louis Under 153.5 -200"
-   },
-   {
-    "game": "ncaab-d12-401921690",
-    "pick": {
-     "label": "Missouri at Nebraska Under 155.5",
-     "line": 155.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Missouri at Nebraska Under 155.5 -195"
-   }
-  ],
-  "link": "https://app.outlier.bet/picks/fb85eb36-b47d-46b9-9493-6858bd4da781?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: DraftKings. 4 legs.",
-  "odds": "+415",
-  "sport": "DraftKings",
-  "title": "ALTERNATE TOTALS SLIP 6"
- },
- {
-  "date": "Sat, Dec 12, 2026",
-  "id": 7,
-  "legs": [
-   {
-    "game": "ncaab-d12-401919025",
-    "pick": {
-     "label": "UAB at Western Kentucky Under 163.5",
-     "line": 163.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "UAB at Western Kentucky Under 163.5 -200"
-   },
-   {
-    "game": "ncaab-d12-401911191",
-    "pick": {
-     "label": "South Florida at Dayton Under 159.5",
-     "line": 159.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "South Florida at Dayton Under 159.5 -195"
-   },
-   {
-    "game": "ncaab-d12-401911051",
-    "pick": {
-     "label": "Massachusetts at Kent State Under 152.5",
-     "line": 152.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Massachusetts at Kent State Under 152.5 -210"
-   },
-   {
-    "game": "ncaab-d12-401909792",
-    "pick": {
-     "label": "Kansas at Connecticut Under 154.5",
-     "line": 154.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Kansas at Connecticut Under 154.5 -210"
-   }
-  ],
-  "link": "https://app.outlier.bet/picks/2752be64-50e4-4503-8ada-6665c347906e?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: DraftKings. 4 legs.",
-  "odds": "+394",
-  "sport": "DraftKings",
-  "title": "ALTERNATE TOTALS SLIP 7"
- },
- {
-  "date": "Sat, Dec 12, 2026",
-  "id": 8,
-  "legs": [
-   {
-    "game": "ncaab-d12-401921178",
-    "pick": {
-     "label": "IU Indy at Loyola (IL) Under 157.5",
-     "line": 157.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "IU Indy at Loyola (IL) Under 157.5 -195"
-   },
-   {
-    "game": "ncaab-d12-401911476",
-    "pick": {
-     "label": "Southern Utah at San Jose State Under 157.5",
-     "line": 157.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Southern Utah at San Jose State Under 157.5 -200"
-   },
-   {
-    "game": "ncaab-d12-401909766",
-    "pick": {
-     "label": "Central Arkansas at Colorado Under 153.5",
-     "line": 153.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Central Arkansas at Colorado Under 153.5 -200"
-   },
-   {
-    "game": "ncaab-d12-401911462",
-    "pick": {
-     "label": "Sam Houston at Nevada Under 159.5",
-     "line": 159.5,
-     "side": "under",
-     "type": "total"
-    },
-    "result": "pending",
-    "text": "Sam Houston at Nevada Under 159.5 -215"
-   }
-  ],
-  "link": "https://app.outlier.bet/picks/bfb71e36-0a7a-4d6c-aacf-8ed0274875cf?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276",
-  "note": "Book: DraftKings. 4 legs.",
-  "odds": "+399",
-  "sport": "DraftKings",
-  "title": "ALTERNATE TOTALS SLIP 8"
  }
 ];
 
@@ -3682,7 +2265,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
   }
   function parlayCopyText(p, index){
     var lines = [];
-    lines.push(p.title + " (" + p.odds + ") - " + (p.date || "Sat, Dec 12, 2026"));
+    lines.push(p.title + " (" + p.odds + ") - " + (p.date || "Sun, Dec 13, 2026"));
     p.legs.forEach(function(leg){
       var line = leg.text;
       if(leg.backtest !== null && leg.backtest !== undefined && leg.backtest !== ""){
@@ -3908,7 +2491,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     var target = null, emptyMsg = "";
     if(kind === "total"){
       target = document.getElementById("all-picks");
-      setNote("All 134 picks for Saturday, December 12, 2026 are below, NBA first, then NHL, college basketball, college football, then parlays.");
+      setNote("All 45 picks for Sunday, December 13, 2026 are below, NBA first, then NHL, College Basketball, NFL, then parlays.");
     } else if(kind === "live"){
       var g = document.querySelector(".gstatus.live");
       if(g) target = closestOf(g, ".game");
@@ -4017,7 +2600,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
 <script>
 (function(){
   "use strict";
-  var SPORTS = { nba:"NBA", nhl:"NHL", ncaab:"College Basketball", ncaaf:"College Football", nfl:"NFL" };
+  var SPORTS = { nba:"NBA", nhl:"NHL", ncaab:"College Basketball", nfl:"NFL" };
   function winRow(w){
     return '<div class="win-row"><div><strong>' + escHtml(w.label) + '</strong>' +
       '<small>' + escHtml(SPORTS[w.sport] || w.sport) + ' - ' + escHtml(w.away) + ' at ' + escHtml(w.home) + ' - Final ' + w.awayScore + ' - ' + w.homeScore + '</small>' +
@@ -4033,7 +2616,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     var r1 = document.getElementById("wins-rows"); if(r1) r1.innerHTML = html;
     var r2 = document.getElementById("party-rows"); if(r2) r2.innerHTML = html;
     var line = document.getElementById("party-line");
-    if(line) line.textContent = wins.length ? ("Confetti out. " + label + " on Saturday, December 12, 2026, graded live off the ESPN feed.") : "Confetti is ready. Today's winning picks land here as games go final.";
+    if(line) line.textContent = wins.length ? ("Confetti out. " + label + " on Sunday, December 13, 2026, graded live off the ESPN feed.") : "Confetti is ready. Today's winning picks land here as games go final.";
     var scorers = [];
     if(typeof nbaScorers !== "undefined"){ for(var k in nbaScorers){ if(nbaScorers[k] && nbaScorers[k].points > 0) scorers.push(nbaScorers[k]); } }
     scorers.sort(function(a,b){ return b.points - a.points; });
@@ -4059,20 +2642,20 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     conf.innerHTML = pieces;
   }
 
-  /* Records - exact season market splits through Dec 11 finals.
-     Sport totals: NBA 519-237, NHL 72-23, College Basketball 300-145,
-     College Football 15-6, NFL 9-8. Overall 915-419 (68.6%). */
+  /* Records - exact season market splits through Dec 12 finals.
+     Sport totals: NBA 540-248, NHL 83-25, College Basketball 364-169,
+     College Football 16-6, NFL 9-8. Overall 1012-456 (68.9%). */
   var RECORDS = [
-    { sport:"NBA", market:"Totals", wins:48, losses:34 },
-    { sport:"NBA", market:"Spreads", wins:53, losses:51 },
-    { sport:"NBA", market:"Moneylines", wins:32, losses:20 },
-    { sport:"NBA", market:"Player Props", wins:386, losses:132 },
-    { sport:"NHL", market:"Totals", wins:56, losses:16 },
-    { sport:"NHL", market:"Moneylines", wins:16, losses:7 },
-    { sport:"College Basketball", market:"Totals", wins:109, losses:59 },
-    { sport:"College Basketball", market:"Spreads", wins:80, losses:37 },
-    { sport:"College Basketball", market:"Moneylines", wins:111, losses:49 },
-    { sport:"College Football", market:"Totals", wins:15, losses:6 },
+    { sport:"NBA", market:"Totals", wins:50, losses:38 },
+    { sport:"NBA", market:"Spreads", wins:56, losses:52 },
+    { sport:"NBA", market:"Moneylines", wins:34, losses:20 },
+    { sport:"NBA", market:"Player Props", wins:400, losses:138 },
+    { sport:"NHL", market:"Totals", wins:64, losses:17 },
+    { sport:"NHL", market:"Moneylines", wins:19, losses:8 },
+    { sport:"College Basketball", market:"Totals", wins:129, losses:73 },
+    { sport:"College Basketball", market:"Spreads", wins:100, losses:39 },
+    { sport:"College Basketball", market:"Moneylines", wins:132, losses:57 },
+    { sport:"College Football", market:"Totals", wins:16, losses:6 },
     { sport:"NFL", market:"Totals", wins:5, losses:3 },
     { sport:"NFL", market:"Spreads", wins:3, losses:3 },
     { sport:"NFL", market:"Moneylines", wins:1, losses:2 }
