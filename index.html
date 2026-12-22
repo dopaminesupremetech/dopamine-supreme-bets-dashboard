@@ -482,7 +482,7 @@
     margin-left:auto; background:#000; color:#fff; border:2px solid #fff; padding:8px 12px;
     font-family:"Rajdhani",sans-serif; font-weight:800; letter-spacing:1.5px; font-size:13px; text-transform:uppercase; cursor:pointer; min-height:40px;
   }
-  .sport.is-collapsed .arena, .sport.is-collapsed .games, .sport.is-collapsed .section-extra{ display:none; }
+  .sport.is-collapsed .arena, .sport.is-collapsed .games, .sport.is-collapsed .section-extra, .sport.is-collapsed .results-banner, .sport.is-collapsed .plain-note{ display:none; }
   .parlays.is-collapsed > *:not(.parlays-head){ display:none !important; }
   .today-banner{
     display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
@@ -550,6 +550,14 @@
   .scorer strong{ display:block; font-size:19px; margin-top:7px; }
   .scorer .pts{ font-size:17px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
   .menu-btn.nav-extra{ flex:1 1 118px; }
+  .badge.void{ background:#3a3f55; }
+  .pick.is-void{ opacity:.75; }
+  .results-banner{ background:#000; border:3px solid var(--lime); padding:16px; margin-bottom:14px; }
+  .results-banner .big{ font-family:"Press Start 2P",monospace; font-size:clamp(16px,4.5vw,24px); line-height:1.6; }
+  .results-banner p{ font-size:16.5px; font-weight:700; margin:8px 0 0; }
+  .free-card{ border-color:var(--yellow) !important; }
+  .slip-link{ display:inline-block; margin-top:12px; }
+
 </style>
 </head>
 <body>
@@ -564,8 +572,13 @@
       <div class="dd">
         <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-picks" id="menu-picks">Today's Picks ▾</button>
         <div class="dd-panel" id="dd-picks" hidden role="menu" aria-label="Today's picks by sport">
-          <span class="dd-note">Sunday, Dec 20 only. Today only on this board.</span>
-          <button type="button" data-scroll="all-picks" role="menuitem">NBA - 23 Picks</button>
+          <span class="dd-note">Monday, Dec 21 only. Today only on this board.</span>
+          <button type="button" data-scroll="all-picks" role="menuitem">NBA Player Props - 14 Picks</button>
+          <button type="button" data-scroll="nhl" role="menuitem">NHL - 5 Picks</button>
+          <button type="button" data-scroll="ncaab-totals" role="menuitem">College Basketball Totals - 14 Picks</button>
+          <button type="button" data-scroll="ncaab-spreads" role="menuitem">College Basketball Spreads - 9 Picks</button>
+          <button type="button" data-scroll="parlays-today" role="menuitem">Parlays of the Day - 4</button>
+          <button type="button" data-scroll="free-5x" role="menuitem">Free 5X Parlay</button>
         </div>
       </div>
 
@@ -583,14 +596,20 @@
       <div class="dd">
         <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-more">More ▾</button>
         <div class="dd-panel" id="dd-more" hidden role="menu" aria-label="More sections">
-          <button type="button" data-scroll="all-picks" role="menuitem">NBA</button>
+          <button type="button" data-scroll="all-picks" role="menuitem">NBA Player Props</button>
+          <button type="button" data-scroll="nhl" role="menuitem">NHL</button>
+          <button type="button" data-scroll="ncaab-totals" role="menuitem">College Basketball Totals</button>
+          <button type="button" data-scroll="ncaab-spreads" role="menuitem">College Basketball Spreads</button>
+          <button type="button" data-scroll="parlays-today" role="menuitem">Parlays of the Day</button>
+          <button type="button" data-scroll="results-dec20" role="menuitem">Dec 20 Results - 27-1</button>
+          <button type="button" data-scroll="parlay-results-dec20" role="menuitem">Dec 20 Parlay Results - 8-2</button>
         </div>
       </div>
 
     </nav>
   </div>
 
-  <div class="today-banner" role="status"><span><strong>Today only - Sun, Dec 20, 2026</strong> &nbsp;·&nbsp; 23 picks on the board</span><span>Today only</span></div>
+  <div class="today-banner" role="status"><span><strong>Today only - Mon, Dec 21, 2026</strong> &nbsp;·&nbsp; 42 picks on the board, 41 active, 1 VOID</span><span>Today only</span></div>
 
   <!-- Floating pinned Home - always on screen -->
   <button class="home-float" type="button" id="home-float-btn" aria-label="Home - back to top, always pinned here"><span class="arr" aria-hidden="true">↑</span> HOME</button>
@@ -598,10 +617,10 @@
   <!-- HUD -->
   <header class="hud">
     <h1>PICKS ARENA</h1>
-    <div class="date-line">Sunday, December 20, 2026</div>
-    <p class="season-line">Season: 1247-568 (68.7%) overall &nbsp;·&nbsp; NBA 637-282 &nbsp;·&nbsp; NHL 121-37 &nbsp;·&nbsp; College Basketball 463-231 &nbsp;·&nbsp; College Football 16-7 &nbsp;·&nbsp; NFL 10-11</p>
+    <div class="date-line">Monday, December 21, 2026</div>
+    <p class="season-line">Season: 1274-569 (69.1%) overall &nbsp;·&nbsp; NBA 658-283 &nbsp;·&nbsp; NHL 127-37 &nbsp;·&nbsp; College Basketball 463-231 &nbsp;·&nbsp; College Football 16-7 &nbsp;·&nbsp; NFL 10-11</p>
     <div class="hud-stats">
-      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">23</span><span class="lbl">Total Picks</span></button>
+      <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">42</span><span class="lbl">Total Picks</span></button>
       <button class="stat" type="button" id="stat-btn-live" data-jump="live" aria-label="Jump to live games"><span class="num" id="st-live">0</span><span class="lbl">Live Now</span></button>
       <button class="stat" type="button" id="stat-btn-winning" data-jump="winning" aria-label="Jump to winning picks"><span class="num" id="st-winning">0</span><span class="lbl">Winning Now</span></button>
       <button class="stat" type="button" id="stat-btn-won" data-jump="won" aria-label="Jump to won picks"><span class="num" id="st-won">0</span><span class="lbl">Won</span></button>
@@ -623,9 +642,10 @@
   <!-- TODAY'S SPORTS START HERE - today only, no past days on this board -->
 
 
-  <!-- NBA -->
+
+  <!-- NBA PLAYER PROPS -->
   <section class="sport nba" id="all-picks" style="scroll-margin-top:110px">
-    <div class="sport-head"><h2>NBA</h2><span class="count">23 PICKS</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide ▴</button></div>
+    <div class="sport-head"><h2>NBA PLAYER PROPS</h2><span class="count">14 PICKS</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide &#9650;</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Shootaround - Pregame</span>
       <div class="floor"></div>
@@ -688,12 +708,107 @@
         </div>
       </div>
     </div>
-    <div class="section-extra"><span>Totals 3 &nbsp;·&nbsp; Moneylines 5 &nbsp;·&nbsp; Player Props 15</span></div>
+    <div class="section-extra"><span>Every prop below is player points. &nbsp;·&nbsp; 13 active &nbsp;·&nbsp; 1 VOID</span></div>
+    <p class="plain-note">Victor Wembanyama Over 24 is VOID. He is out tonight.</p>
     <div class="games" id="games-nba"></div>
   </section>
 
+  <!-- NHL -->
+  <section class="sport nhl" id="nhl" style="scroll-margin-top:110px">
+    <div class="sport-head"><h2>NHL</h2><span class="count">5 PICKS</span><button class="collapse-btn" type="button" data-collapse="nhl" aria-expanded="true">Hide &#9650;</button></div>
+    
+    <div class="arena rink" aria-hidden="true">
+      <span class="tag">Morning Skate - Pregame</span>
+      <div class="floor"></div>
+      <div class="crew">
+        <div class="char"><svg viewBox="0 0 96 118" role="img" aria-label="Capitals skater"><g class="anim-skate"><ellipse cx="48" cy="17" rx="10" ry="11" fill="#8a4a1f"/><rect x="27" y="30" width="42" height="35" rx="5" fill="#c8102e" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="7" class="jersey-num">CAPS</text><rect x="32" y="65" width="32" height="13" fill="#041e42" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#041e42"/><rect x="53" y="78" width="8" height="23" fill="#041e42"/></g><circle class="anim-puck" cx="20" cy="104" r="4" fill="#111" stroke="#fff"/></svg><span class="name">Capitals</span><span class="act">Skating</span></div>
+        <div class="char"><svg viewBox="0 0 96 118" role="img" aria-label="Hurricanes skater"><g class="anim-skate2"><ellipse cx="48" cy="17" rx="10" ry="11" fill="#6b3a17"/><rect x="27" y="30" width="42" height="35" rx="5" fill="#111111" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="7" class="jersey-num">CANES</text><rect x="32" y="65" width="32" height="13" fill="#c8102e" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#111"/><rect x="53" y="78" width="8" height="23" fill="#111"/></g></svg><span class="name">Hurricanes</span><span class="act">Skating</span></div>
+        <div class="char"><svg viewBox="0 0 96 118" role="img" aria-label="Mammoth skater"><g class="anim-skate" style="animation-delay:.5s"><ellipse cx="48" cy="17" rx="10" ry="11" fill="#c68642"/><rect x="27" y="30" width="42" height="35" rx="5" fill="#6cace4" stroke="#fff" stroke-width="1.5"/><text x="48" y="52" font-size="6.5" class="jersey-num">MAMMOTH</text><rect x="32" y="65" width="32" height="13" fill="#111" stroke="#fff" stroke-width="1"/><rect x="35" y="78" width="8" height="23" fill="#111"/><rect x="53" y="78" width="8" height="23" fill="#111"/></g></svg><span class="name">Mammoth</span><span class="act">Skating</span></div>
+      </div>
+    </div>
+
+    <div class="section-extra"><span>Totals 2 &nbsp;·&nbsp; Moneylines 3</span></div>
+    <div class="games" id="games-nhl"></div>
+  </section>
+
+  <!-- COLLEGE BASKETBALL TOTALS -->
+  <section class="sport ncaab" id="ncaab-totals" style="scroll-margin-top:110px">
+    <div class="sport-head"><h2>COLLEGE BASKETBALL TOTALS</h2><span class="count">14 PICKS</span><button class="collapse-btn" type="button" data-collapse="ncaab-totals" aria-expanded="true">Hide &#9650;</button></div>
+    <div class="section-extra"><span>All times Central Time. Every total tracked live against the ESPN score.</span></div>
+    <div class="games" id="games-ncaab-totals"></div>
+  </section>
+
+  <!-- COLLEGE BASKETBALL SPREADS -->
+  <section class="sport ncaab" id="ncaab-spreads" style="scroll-margin-top:110px">
+    <div class="sport-head"><h2>COLLEGE BASKETBALL SPREADS</h2><span class="count">9 PICKS</span><button class="collapse-btn" type="button" data-collapse="ncaab-spreads" aria-expanded="true">Hide &#9650;</button></div>
+    <div class="section-extra"><span>All times Central Time. Every spread tracked live against the ESPN score.</span></div>
+    <div class="games" id="games-ncaab-spreads"></div>
+  </section>
+
+  <!-- PARLAYS OF THE DAY -->
+  <section class="parlays" id="parlays-today" style="scroll-margin-top:110px">
+    <div class="parlays-head"><h2>PARLAYS OF THE DAY</h2><span class="count">4 PARLAYS</span><button class="collapse-btn" type="button" data-collapse="parlays-today" aria-expanded="true">Hide &#9650;</button></div>
+    <p class="pt-sub">Monday, December 21, 2026. Tap Open Outlier Slip on any card to open that exact slip.</p>
+    <div class="pt-cards">
+      <article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 1</p><h3>PARLAY 1 &nbsp;+197</h3><div class="pt-date">Monday, Dec 21, 2026</div></div><span class="pt-odds">+197</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Capitals ML -163</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Darius Acuff Jr. Over 19.5 -275</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Mammoth at Canucks Under 7.5 -285</div></div></li></ul><a class="slip-link" href="https://app.outlier.bet/picks/7a1be4f1-827f-4119-9156-052fe41b9773?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">Open Outlier Slip</a></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 2</p><h3>PARLAY 2 &nbsp;+169</h3><div class="pt-date">Monday, Dec 21, 2026</div></div><span class="pt-odds">+169</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Capitals ML -163</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Darius Garland Over 14.5 -330</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Deni Avdija Over 19.5 -360</div></div></li></ul><a class="slip-link" href="https://app.outlier.bet/picks/3752d587-dd74-4bb4-bc47-1fe5f7345f75?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">Open Outlier Slip</a></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 3</p><h3>PARLAY 3 &nbsp;+171</h3><div class="pt-date">Monday, Dec 21, 2026</div></div><span class="pt-odds">+171</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Hurricanes ML -168</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Mammoth ML -290</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Donovan Mitchell Over 19.5 -380</div></div></li></ul><a class="slip-link" href="https://app.outlier.bet/picks/a7e12b5d-b193-44c8-b621-48d142fefda1?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">Open Outlier Slip</a></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 4</p><h3>PARLAY 4 &nbsp;+181</h3><div class="pt-date">Monday, Dec 21, 2026</div></div><span class="pt-odds">+181</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Hurricanes ML -168</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Mammoth at Canucks Under 7.5 -285</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Darius Garland Over 14.5 -330</div></div></li></ul><a class="slip-link" href="https://app.outlier.bet/picks/fbcbed90-8987-47e2-a686-c422b13a610a?utm_source=user_share&utm_medium=web&utm_campaign=betslip&referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">Open Outlier Slip</a></article>
+    </div>
+  </section>
+
+  <!-- FREE 5X PARLAY -->
+  <section class="parlays" id="free-5x" style="scroll-margin-top:110px">
+    <div class="parlays-head"><h2>FREE 5X PARLAY</h2><span class="count">+417</span><button class="collapse-btn" type="button" data-collapse="free-5x" aria-expanded="true">Hide &#9650;</button></div>
+    <div class="pt-cards">
+      <article class="pt-card free-card"><div class="pt-card-top"><div><p class="pt-num">Free Parlay</p><h3>FREE 5X PARLAY &nbsp;+417</h3><div class="pt-date">Monday, Dec 21, 2026</div></div><span class="pt-odds">+417</span></div>
+      <ul class="pt-legs">
+        <li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Capitals ML -163</div></div></li>
+        <li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Hurricanes ML -168</div></div></li>
+        <li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Donovan Mitchell Over 19.5 -380</div></div></li>
+        <li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Deni Avdija Over 19.5 -360</div></div></li>
+        <li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Brandon Miller Over 14.5 -410</div></div></li>
+      </ul>
+      <p class="pt-track-legend">$10 pays about $52 &nbsp;·&nbsp; $100 pays about $517</p></article>
+    </div>
+  </section>
+
+  <!-- DEC 20 RESULTS -->
+  <section class="sport" id="results-dec20" style="scroll-margin-top:110px">
+    <div class="sport-head"><h2>RESULTS - DEC 20</h2><span class="count">27-1</span><button class="collapse-btn" type="button" data-collapse="results-dec20" aria-expanded="true">Hide &#9650;</button></div>
+    <div class="results-banner section-extra-wrap">
+      <div class="big">LAST NIGHT: 27-1 (96.4%)</div>
+      <p>1 VOID &nbsp;·&nbsp; NBA 21-1 &nbsp;·&nbsp; NHL 6-0</p>
+      <p>Sunday, December 20, 2026</p>
+    </div>
+  </section>
+
+  <!-- PARLAY RESULTS DEC 20 -->
+  <section class="parlays" id="parlay-results-dec20" style="scroll-margin-top:110px">
+    <div class="parlays-head"><h2>PARLAY RESULTS - DEC 20</h2><span class="count">8-2</span><button class="collapse-btn" type="button" data-collapse="parlay-results-dec20" aria-expanded="true">Hide &#9650;</button></div>
+    <p class="pt-sub">Parlay record 8-2, kept separate from the picks record. Winners first, then losers.</p>
+    <div class="pt-stats">
+      <div class="pt-stat"><span class="num">+1492</span><span class="lbl">Winning Parlays</span></div>
+      <div class="pt-stat"><span class="num">+318</span><span class="lbl">Losing Parlays</span></div>
+      <div class="pt-stat"><span class="num">+1174</span><span class="lbl">Net</span></div>
+      <div class="pt-stat"><span class="num">$129.20</span><span class="lbl">$10 Profit</span><span class="note">$100 in, $229.20 back on $10 on every parlay</span></div>
+    </div>
+    <div class="pt-cards">
+      <article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 1</p><h3>PARLAY 1 &nbsp;+178</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge won">WIN</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Predators at Devils Under 7.5 (won 2.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Avalanche ML (won 1)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Thunder at Hawks Under 231.5 (won 1.5)</div></div></li></ul></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 2</p><h3>PARLAY 2 &nbsp;+270</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge won">WIN</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Rockets at Raptors Under 229.5 (won 15.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Warriors ML (won 15)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Jayson Tatum Over 24.5 (scored 35, won 10.5)</div></div></li></ul></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 3</p><h3>PARLAY 3 &nbsp;+191</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge won">WIN</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Predators at Devils Under 7.5 (won 2.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Nets ML (won 3)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Darius Acuff Jr. Over 19.5 (scored 25, won 5.5)</div></div></li></ul></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 4</p><h3>PARLAY 4 &nbsp;+193</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge won">WIN</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Lightning at Red Wings Under 7.5 (won 2.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Nets ML (won 3)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Celtics ML (won 3)</div></div></li></ul></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 5</p><h3>PARLAY 5 &nbsp;+151</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge won">WIN</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Ducks at Oilers Under 7.5 (won 2.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Stars at Jets Over 4.5 (won 3.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Rockets at Raptors Under 229.5 (won 15.5)</div></div></li></ul></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 7</p><h3>PARLAY 7 &nbsp;+166</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge won">WIN</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Ducks at Oilers Under 7.5 (won 2.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Stars at Jets Over 4.5 (won 3.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Jayson Tatum Over 24.5 (scored 35, won 10.5)</div></div></li></ul></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 8</p><h3>PARLAY 8 &nbsp;+162</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge won">WIN</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Rangers at Islanders Over 4.5 (won 2.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Avalanche ML (won 1)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Thunder at Hawks Under 231.5 (won 1.5)</div></div></li></ul></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 10</p><h3>PARLAY 10 &nbsp;+181</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge won">WIN</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Spurs at Pelicans Under 232.5 (won 27.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Pacers ML (won 8)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Celtics ML (won 3)</div></div></li></ul></article>
+      <article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 6</p><h3>PARLAY 6 &nbsp;+167</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge lost">LOSS</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Rangers at Islanders Over 4.5 (won 2.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Warriors ML (won 15)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Rockets ML (lost 2)</div></div></li></ul></article>
+<article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 9</p><h3>PARLAY 9 &nbsp;+151</h3><div class="pt-date">Sunday, Dec 20, 2026</div></div><span class="pt-badge lost">LOSS</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Pacers ML (won 8)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Rockets ML (lost 2)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Darius Acuff Jr. Over 19.5 (scored 25, won 5.5)</div></div></li></ul></article>
+    </div>
+  </section>
+
     <footer class="foot">
-    Lines are the exact picks for Sunday, December 20, 2026. Cards matched to a December 20 ESPN game get scores from the ESPN scoreboard feed. While a matched game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, matched cards show the tip time. After the final, matched picks show WON or LOST right away.
+    Lines are the exact picks for Monday, December 21, 2026. Cards matched to a December 21 ESPN game get scores from the ESPN scoreboard feed. While a matched game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, matched cards show the tip time. After the final, matched picks show WON or LOST right away.
   </footer>
 
 </div>
@@ -705,86 +820,111 @@ var pollTimer = null;
 
 var GAMES = [
  {
-  "id": "nba-wizards-nets",
+  "id": "nba-wemby",
   "sport": "nba",
-  "away": "Wizards",
-  "home": "Nets",
-  "tip": "2:00 PM CT",
+  "host": "games-nba",
+  "away": "Spurs",
+  "home": "",
+  "tip": "",
   "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "San Antonio Spurs",
+   "Spurs"
+  ],
   "picks": [
    {
-    "label": "Nets ML",
-    "team": "home",
-    "type": "ml"
+    "label": "Victor Wembanyama Over 24",
+    "line": 24,
+    "player": "Victor Wembanyama",
+    "side": "over",
+    "type": "prop",
+    "void": true
    }
   ]
  },
  {
-  "id": "nba-rockets-raptors",
-  "sport": "nba",
-  "away": "Rockets",
-  "home": "Raptors",
-  "tip": "2:30 PM CT",
+  "id": "nba-acuff",
+  "sport": "ncaab",
+  "host": "games-nba",
+  "away": "Razorbacks",
+  "home": "",
+  "tip": "",
   "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "Arkansas Razorbacks",
+   "Razorbacks"
+  ],
   "picks": [
    {
-    "label": "Rockets at Raptors Under 229.5",
-    "line": 229.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Rockets ML",
-    "team": "away",
-    "type": "ml"
-   },
-   {
-    "label": "Alperen Sengun Over 14.5",
-    "line": 14.5,
-    "player": "Alperen Sengun",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Kevin Durant Over 14.5",
-    "line": 14.5,
-    "player": "Kevin Durant",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "RJ Barrett Over 14.5",
-    "line": 14.5,
-    "player": "RJ Barrett",
+    "label": "Darius Acuff Jr. Over 19.5",
+    "line": 19.5,
+    "player": "Darius Acuff Jr.",
     "side": "over",
     "type": "prop"
    }
   ]
  },
  {
-  "id": "nba-suns-grizzlies",
+  "id": "nba-avdija",
   "sport": "nba",
-  "away": "Suns",
-  "home": "Grizzlies",
-  "tip": "3:00 PM CT",
+  "host": "games-nba",
+  "away": "Trail Blazers",
+  "home": "",
+  "tip": "",
   "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "Portland Trail Blazers",
+   "Trail Blazers"
+  ],
   "picks": [
    {
-    "label": "Devin Booker Over 14.5",
-    "line": 14.5,
-    "player": "Devin Booker",
+    "label": "Deni Avdija Over 19.5",
+    "line": 19.5,
+    "player": "Deni Avdija",
     "side": "over",
     "type": "prop"
    }
   ]
  },
  {
-  "id": "nba-jazz-cavaliers",
+  "id": "nba-murray",
   "sport": "nba",
-  "away": "Jazz",
-  "home": "Cavaliers",
-  "tip": "5:00 PM CT",
+  "host": "games-nba",
+  "away": "Nuggets",
+  "home": "",
+  "tip": "",
   "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "Denver Nuggets",
+   "Nuggets"
+  ],
+  "picks": [
+   {
+    "label": "Jamal Murray Over 19.5",
+    "line": 19.5,
+    "player": "Jamal Murray",
+    "side": "over",
+    "type": "prop"
+   }
+  ]
+ },
+ {
+  "id": "nba-cavs",
+  "sport": "nba",
+  "host": "games-nba",
+  "away": "Cavaliers",
+  "home": "",
+  "tip": "",
+  "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "Cleveland Cavaliers",
+   "Cavaliers"
+  ],
   "picks": [
    {
     "label": "Donovan Mitchell Over 19.5",
@@ -803,125 +943,65 @@ var GAMES = [
   ]
  },
  {
-  "id": "nba-kings-heat",
+  "id": "nba-booker",
   "sport": "nba",
-  "away": "Kings",
-  "home": "Heat",
-  "tip": "5:00 PM CT",
+  "host": "games-nba",
+  "away": "Suns",
+  "home": "",
+  "tip": "",
   "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "Phoenix Suns",
+   "Suns"
+  ],
   "picks": [
    {
-    "label": "Tyler Herro Over 14.5",
+    "label": "Devin Booker Over 14.5",
     "line": 14.5,
-    "player": "Tyler Herro",
+    "player": "Devin Booker",
     "side": "over",
     "type": "prop"
    }
   ]
  },
  {
-  "id": "nba-thunder-hawks",
+  "id": "nba-reaves",
   "sport": "nba",
-  "away": "Thunder",
-  "home": "Hawks",
-  "tip": "6:00 PM CT",
+  "host": "games-nba",
+  "away": "Lakers",
+  "home": "",
+  "tip": "",
   "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "Los Angeles Lakers",
+   "Lakers"
+  ],
   "picks": [
    {
-    "label": "Thunder at Hawks Under 231.5",
-    "line": 231.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Nickeil Alexander-Walker Over 14.5",
+    "label": "Austin Reaves Over 14.5",
     "line": 14.5,
-    "player": "Nickeil Alexander-Walker",
+    "player": "Austin Reaves",
     "side": "over",
     "type": "prop"
    }
   ]
  },
  {
-  "id": "nba-spurs-pelicans",
+  "id": "nba-siakam",
   "sport": "nba",
-  "away": "Spurs",
-  "home": "Pelicans",
-  "tip": "6:00 PM CT",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Spurs at Pelicans Under 232.5",
-    "line": 232.5,
-    "side": "under",
-    "type": "total"
-   },
-   {
-    "label": "Victor Wembanyama Over 24",
-    "line": 24,
-    "player": "Victor Wembanyama",
-    "side": "over",
-    "type": "prop"
-   },
-   {
-    "label": "Zion Williamson Over 14.5",
-    "line": 14.5,
-    "player": "Zion Williamson",
-    "side": "over",
-    "type": "prop"
-   }
-  ]
- },
- {
-  "id": "nba-pistons-celtics",
-  "sport": "nba",
-  "away": "Pistons",
-  "home": "Celtics",
-  "tip": "7:00 PM CT",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Celtics ML",
-    "team": "home",
-    "type": "ml"
-   },
-   {
-    "label": "Jayson Tatum Over 24.5",
-    "line": 24.5,
-    "player": "Jayson Tatum",
-    "side": "over",
-    "type": "prop"
-   }
-  ]
- },
- {
-  "id": "nba-warriors-bucks",
-  "sport": "nba",
-  "away": "Warriors",
-  "home": "Bucks",
-  "tip": "7:00 PM CT",
-  "rink": false,
-  "picks": [
-   {
-    "label": "Warriors ML",
-    "team": "away",
-    "type": "ml"
-   }
-  ]
- },
- {
-  "id": "nba-pacers-clippers",
-  "sport": "nba",
+  "host": "games-nba",
   "away": "Pacers",
-  "home": "Clippers",
-  "tip": "9:00 PM CT",
+  "home": "",
+  "tip": "",
   "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "Indiana Pacers",
+   "Pacers"
+  ],
   "picks": [
-   {
-    "label": "Pacers ML",
-    "team": "away",
-    "type": "ml"
-   },
    {
     "label": "Pascal Siakam Over 14.5",
     "line": 14.5,
@@ -932,14 +1012,60 @@ var GAMES = [
   ]
  },
  {
-  "id": "nba-randle-prop",
+  "id": "nba-towns",
   "sport": "nba",
+  "host": "games-nba",
+  "away": "Knicks",
+  "home": "",
+  "tip": "",
+  "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "New York Knicks",
+   "Knicks"
+  ],
+  "picks": [
+   {
+    "label": "Karl-Anthony Towns Over 14.5",
+    "line": 14.5,
+    "player": "Karl-Anthony Towns",
+    "side": "over",
+    "type": "prop"
+   }
+  ]
+ },
+ {
+  "id": "nba-zion",
+  "sport": "nba",
+  "host": "games-nba",
+  "away": "Pelicans",
+  "home": "",
+  "tip": "",
+  "rink": false,
+  "solo": true,
+  "awayMatch": [
+   "New Orleans Pelicans",
+   "Pelicans"
+  ],
+  "picks": [
+   {
+    "label": "Zion Williamson Over 14.5",
+    "line": 14.5,
+    "player": "Zion Williamson",
+    "side": "over",
+    "type": "prop"
+   }
+  ]
+ },
+ {
+  "id": "nba-randle",
+  "sport": "nba",
+  "host": "games-nba",
   "away": "Timberwolves",
   "home": "",
   "tip": "",
   "rink": false,
   "solo": true,
-  "unmatched": true,
   "awayMatch": [
    "Minnesota Timberwolves",
    "Timberwolves"
@@ -955,48 +1081,504 @@ var GAMES = [
   ]
  },
  {
-  "id": "nba-acuff-prop",
+  "id": "nba-hornets",
   "sport": "nba",
-  "away": "Razorbacks",
+  "host": "games-nba",
+  "away": "Hornets",
   "home": "",
   "tip": "",
   "rink": false,
   "solo": true,
-  "unmatched": true,
   "awayMatch": [
-   "Arkansas Razorbacks",
-   "Razorbacks"
+   "Charlotte Hornets",
+   "Hornets"
   ],
   "picks": [
    {
-    "label": "Darius Acuff Jr. Over 19.5",
-    "line": 19.5,
-    "player": "Darius Acuff Jr.",
+    "label": "Brandon Miller Over 14.5",
+    "line": 14.5,
+    "player": "Brandon Miller",
+    "side": "over",
+    "type": "prop"
+   },
+   {
+    "label": "LaMelo Ball Over 9.5",
+    "line": 9.5,
+    "player": "LaMelo Ball",
     "side": "over",
     "type": "prop"
    }
   ]
  },
  {
-  "id": "nba-lendeborg-prop",
-  "sport": "nba",
-  "away": "Wolverines",
+  "id": "nhl-cbj-phi",
+  "sport": "nhl",
+  "host": "games-nhl",
+  "away": "Blue Jackets",
+  "home": "Flyers",
+  "tip": "",
+  "rink": true,
+  "picks": [
+   {
+    "label": "Blue Jackets at Flyers Over 4.5",
+    "line": 4.5,
+    "side": "over",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "nhl-uta-van",
+  "sport": "nhl",
+  "host": "games-nhl",
+  "away": "Mammoth",
+  "home": "Canucks",
+  "tip": "",
+  "rink": true,
+  "picks": [
+   {
+    "label": "Mammoth at Canucks Under 7.5",
+    "line": 7.5,
+    "side": "under",
+    "type": "total"
+   },
+   {
+    "label": "Mammoth ML",
+    "team": "away",
+    "type": "ml"
+   }
+  ]
+ },
+ {
+  "id": "nhl-capitals",
+  "sport": "nhl",
+  "host": "games-nhl",
+  "away": "Capitals",
   "home": "",
   "tip": "",
-  "rink": false,
+  "rink": true,
   "solo": true,
-  "unmatched": true,
   "awayMatch": [
-   "Michigan Wolverines",
-   "Wolverines"
+   "Washington Capitals",
+   "Capitals"
   ],
   "picks": [
    {
-    "label": "Yaxel Lendeborg Over 9.5",
+    "label": "Capitals ML",
+    "team": "away",
+    "type": "ml"
+   }
+  ]
+ },
+ {
+  "id": "nhl-hurricanes",
+  "sport": "nhl",
+  "host": "games-nhl",
+  "away": "Hurricanes",
+  "home": "",
+  "tip": "",
+  "rink": true,
+  "solo": true,
+  "awayMatch": [
+   "Carolina Hurricanes",
+   "Hurricanes"
+  ],
+  "picks": [
+   {
+    "label": "Hurricanes ML",
+    "team": "away",
+    "type": "ml"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-1",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Milwaukee",
+  "home": "Vanderbilt",
+  "tip": "4:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Milwaukee at Vanderbilt Under 159.5 (-220)",
+    "line": 159.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-2",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "VMI",
+  "home": "Virginia Tech",
+  "tip": "5:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "VMI at Virginia Tech Under 154.5 (-210)",
+    "line": 154.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-3",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Utah State",
+  "home": "George Washington",
+  "tip": "5:30 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Utah State at George Washington Under 159.5 (-200)",
+    "line": 159.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-4",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Florida A&M",
+  "home": "Florida",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Florida A&M at Florida Under 153.5 (-215)",
+    "line": 153.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-5",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Quinnipiac",
+  "home": "Pepperdine",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Quinnipiac at Pepperdine Under 152.5 (-220)",
+    "line": 152.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-6",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Cornell",
+  "home": "Monmouth",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Cornell at Monmouth Under 162.5 (-215)",
+    "line": 162.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-7",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Tarleton State",
+  "home": "Stetson",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Tarleton State at Stetson Under 153.5 (-220)",
+    "line": 153.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-8",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Loyola (MD)",
+  "home": "High Point",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Loyola (MD) at High Point Under 154.5 (-220)",
+    "line": 154.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-9",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Abilene Christian",
+  "home": "Florida Gulf Coast",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Abilene Christian at Florida Gulf Coast Under 155.5 (-210)",
+    "line": 155.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-10",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Cleveland State",
+  "home": "Pittsburgh",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Cleveland State at Pittsburgh Under 154.5 (-210)",
+    "line": 154.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-11",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "McNeese",
+  "home": "East Texas A&M",
+  "tip": "6:30 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "McNeese at East Texas A&M Under 155.5 (-230)",
+    "line": 155.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-12",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Prairie View A&M",
+  "home": "Texas",
+  "tip": "7:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Prairie View A&M at Texas Under 155.5 (-240)",
+    "line": 155.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-13",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "The Citadel",
+  "home": "North Carolina",
+  "tip": "7:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "The Citadel at North Carolina Under 157.5 (-220)",
+    "line": 157.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-tot-14",
+  "sport": "ncaab",
+  "host": "games-ncaab-totals",
+  "away": "Northern Illinois",
+  "home": "Arizona",
+  "tip": "8:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Northern Illinois at Arizona Under 158.5 (-245)",
+    "line": 158.5,
+    "side": "under",
+    "type": "total"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-1",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "Bradley",
+  "home": "Northern Iowa",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Bradley +10.5 (-310) at Northern Iowa",
+    "line": 10.5,
+    "team": "away",
+    "type": "spread"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-2",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "West Florida",
+  "home": "North Alabama",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "West Florida +9.5 (-310) at North Alabama",
     "line": 9.5,
-    "player": "Yaxel Lendeborg",
-    "side": "over",
-    "type": "prop"
+    "team": "away",
+    "type": "spread"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-3",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "Tarleton State",
+  "home": "Stetson",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Tarleton State +4.5 (-240) at Stetson",
+    "line": 4.5,
+    "team": "away",
+    "type": "spread"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-4",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "Abilene Christian",
+  "home": "Florida Gulf Coast",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Florida Gulf Coast +1.5 (-215) vs Abilene Christian",
+    "line": 1.5,
+    "team": "home",
+    "type": "spread"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-5",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "Alabama",
+  "home": "Iowa",
+  "tip": "6:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Iowa +7.5 (-290) vs Alabama",
+    "line": 7.5,
+    "team": "home",
+    "type": "spread"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-6",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "Southeastern Louisiana",
+  "home": "Northwestern State",
+  "tip": "6:30 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Northwestern State +2.5 (-210) vs Southeastern Louisiana",
+    "line": 2.5,
+    "team": "home",
+    "type": "spread"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-7",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "New Mexico",
+  "home": "Oregon State",
+  "tip": "7:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Oregon State +7.5 (-290) vs New Mexico",
+    "line": 7.5,
+    "team": "home",
+    "type": "spread"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-8",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "Lipscomb",
+  "home": "Austin Peay",
+  "tip": "7:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Austin Peay +1.5 (-250) vs Lipscomb",
+    "line": 1.5,
+    "team": "home",
+    "type": "spread"
+   }
+  ]
+ },
+ {
+  "id": "ncaab-spr-9",
+  "sport": "ncaab",
+  "host": "games-ncaab-spreads",
+  "away": "Belmont",
+  "home": "Illinois State",
+  "tip": "8:00 PM CT",
+  "rink": false,
+  "picks": [
+   {
+    "label": "Belmont +13.5 (-275) at Illinois State",
+    "line": 13.5,
+    "team": "away",
+    "type": "spread"
    }
   ]
  }
@@ -1019,7 +1601,7 @@ function escHtml(s){
 
 function buildCards(){
   GAMES.forEach(function(g){
-    var host = document.getElementById("games-" + g.sport);
+    var host = document.getElementById(g.host || ("games-" + g.sport)); if(!host) return;
     var card = document.createElement("article");
     card.className = "game";
     card.id = "game-" + g.id;
@@ -1030,7 +1612,7 @@ function buildCards(){
         '<div class="badge waiting" id="badge-' + key + '">WAITING</div></div>' +
         '<div class="meter-row"><span id="mleft-' + key + '">' + (g.unmatched ? 'No ESPN game' : 'Tip ' + escHtml(g.tip)) + '</span><span id="mright-' + key + '">Line ' + (p.type==="ml" ? "ML" : escHtml(p.line)) + '</span></div>' +
         '<div class="meter"><div class="fill" id="fill-' + key + '"></div></div>' +
-        '<div class="meter-note" id="note-' + key + '">' + (g.unmatched ? 'No tip time, live score, or final grade is available from the December 20 ESPN feed. Pick stays WAITING.' : 'Game has not started yet.') + '</div>' +
+        '<div class="meter-note" id="note-' + key + '">' + (g.unmatched ? 'Waiting on the ESPN feed to match this game. Pick updates live once it tips.' : 'Game has not started yet.') + '</div>' +
       '</div>';
     }).join("");
     card.innerHTML =
@@ -1039,7 +1621,7 @@ function buildCards(){
       (g.unmatched
         ? '<div class="score-line"><span>' + escHtml(g.away) + '</span><span id="homename-' + g.id + '">No matching game</span></div>'
         : '<div class="score-line"><span>' + escHtml(g.away) + '</span><span class="sc" id="score-' + g.id + '">0 - 0</span><span id="homename-' + g.id + '">' + escHtml(g.home) + '</span></div>') +
-      '<div class="clock-line" id="clock-' + g.id + '">' + (g.unmatched ? 'No matching ESPN game on the December 20, 2026 feed. This pick stays WAITING.' : 'Starts ' + escHtml(g.tip) + ' - Sunday, December 20, 2026') + '</div>' +
+      '<div class="clock-line" id="clock-' + g.id + '">' + (g.unmatched ? 'No matching ESPN game on the December 21, 2026 feed. This pick stays WAITING.' : 'Starts ' + escHtml(g.tip) + ' - Monday, December 21, 2026') + '</div>' +
       (g.projNote ? '<div class="clock-line">' + escHtml(g.projNote) + '</div>' : '') +
       '<div class="mini' + (g.rink ? " rink" : (g.field ? " field" : "")) + '" id="mini-' + g.id + '">' + (g.unmatched ? '' : '<span class="vs">VS</span>') +
       '<div class="token a">' + (g.awayNum ? escHtml(g.awayNum) + '<small>' + escHtml(g.awayPlayer || g.away) + '</small>' : escHtml(initials(g.away))) + '</div>' + (g.unmatched ? '' : '<div class="token h">' + (g.homeNum ? escHtml(g.homeNum) + '<small>' + escHtml(g.homePlayer || g.home) + '</small>' : escHtml(initials(g.home))) + '</div>') + '<div class="ball"></div></div>' +
@@ -1063,11 +1645,15 @@ function setMeter(key, pct, cls, left, right, note){
 }
 
 function evalPick(g, p, st){
+  if(p.void){
+    return { status:"void", badgeText:"VOID", badgeCls:"void", pct:0, fillCls:"",
+      left:"VOID", right:"Line " + p.line, note:p.player + " is out tonight. This pick is VOID and does not count." };
+  }
   /* returns {status, badgeText, badgeCls, pct, fillCls, left, right, note} */
   var away = st.awayScore, home = st.homeScore;
   if(g.unmatched){
     return { status:"waiting", badgeText:"WAITING", badgeCls:"waiting", pct:0, fillCls:"",
-      left:"No ESPN game", right:"Line " + (p.type==="ml" ? "ML" : p.line), note:"No tip time, live score, or final grade is available from the December 20 ESPN feed. Pick stays WAITING." };
+      left:"No ESPN game", right:"Line " + (p.type==="ml" ? "ML" : p.line), note:"Waiting on the ESPN feed to match this game. Pick updates live once it tips." };
   }
   if(st.state === "pre"){
     return { status:"waiting", badgeText:"WAITING", badgeCls:"waiting", pct:0, fillCls:"",
@@ -1150,12 +1736,12 @@ function render(){
     if(hn) hn.textContent = g.unmatched ? "No matching game" : g.home;
     if(g.unmatched){
       gs.textContent = "No ESPN game"; gs.className = "gstatus";
-      ck.textContent = "No matching ESPN game on the December 20, 2026 feed. This pick stays WAITING.";
+      ck.textContent = "No matching ESPN game on the December 21, 2026 feed. This pick stays WAITING.";
       mini.classList.remove("is-live");
     } else if(st.state === "pre"){
       gs.textContent = "Tip " + g.tip; gs.className = "gstatus";
       sc.textContent = "0 - 0";
-      ck.textContent = "Starts " + g.tip + " - Sunday, December 20, 2026";
+      ck.textContent = "Starts " + g.tip + " - Monday, December 21, 2026";
       mini.classList.remove("is-live");
     } else if(st.state === "in"){
       gs.textContent = st.clockText ? ("LIVE - " + st.clockText) : "LIVE"; gs.className = "gstatus live";
@@ -1260,11 +1846,12 @@ function applyEvent(g, ev){
     clockText: clockText,
     eventId: ev.id
   };
-  if(g.sport === "nba" && state !== "pre"){ fetchPropPoints(ev.id); }
+  if((g.sport === "nba" || g.sport === "ncaab") && state !== "pre"){ fetchPropPoints(ev.id, g.sport); }
 }
 
-function fetchPropPoints(eventId){
-  fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=" + eventId)
+function fetchPropPoints(eventId, sport){
+  var league = sport === "ncaab" ? "mens-college-basketball" : "nba";
+  fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/" + league + "/summary?event=" + eventId)
     .then(function(r){ return r.json(); })
     .then(function(data){
       var players = (data.boxscore && data.boxscore.players) || [];
@@ -1291,10 +1878,10 @@ function fetchPropPoints(eventId){
 }
 
 var FEEDS = [
-  { sport:"nba", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261220" },
-  { sport:"nhl", url:"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261220" },
-  { sport:"ncaab", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261220&groups=50&limit=300" },
-  { sport:"ncaaf", url:"https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261220" }
+  { sport:"nba", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221" },
+  { sport:"nhl", url:"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261221" },
+  { sport:"ncaab", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261221&groups=50&limit=300" },
+  { sport:"ncaaf", url:"https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261221" }
 ];
 
 function anyLive(){
@@ -1390,7 +1977,7 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     var target = null, emptyMsg = "";
     if(kind === "total"){
       target = document.getElementById("all-picks");
-      setNote("All 23 picks for Sunday, December 20, 2026 are below. NBA only today, and no parlays today.");
+      setNote("All 42 picks for Monday, December 21, 2026 are below. 41 active, 1 VOID.");
     } else if(kind === "live"){
       var g = document.querySelector(".gstatus.live");
       if(g) target = closestOf(g, ".game");
