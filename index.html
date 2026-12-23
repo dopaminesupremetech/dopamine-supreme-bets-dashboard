@@ -26,9 +26,11 @@
     --white:#ffffff;
   }
   *{ box-sizing:border-box; }
-  html{ color-scheme:dark; }
+  html{ color-scheme:dark; scroll-behavior:smooth; overflow-x:hidden; overflow-x:clip; }
   body{
     margin:0;
+    overflow-x:hidden; overflow-x:clip;
+    max-width:100%;
     background:
       linear-gradient(rgba(34,211,238,.05) 1px, transparent 1px),
       linear-gradient(90deg, rgba(34,211,238,.05) 1px, transparent 1px),
@@ -40,7 +42,8 @@
     line-height:1.35;
   }
   button{ min-height:2.75rem; }
-  .wrap{ max-width:1180px; margin:0 auto; padding:14px 14px 110px; }
+  .wrap{ max-width:1180px; width:100%; margin:0 auto; padding:14px 14px 110px; }
+  img, svg{ max-width:100%; }
 
   /* ---------- HUD ---------- */
   .hud{
@@ -49,6 +52,7 @@
     box-shadow:0 0 0 3px #000, 0 0 22px rgba(34,211,238,.35);
     padding:16px;
     margin-bottom:18px;
+    min-width:0; max-width:100%;
   }
   .hud h1{
     font-family:"Press Start 2P", monospace;
@@ -61,11 +65,12 @@
   }
   .hud .date-line{ font-size:19px; font-weight:700; letter-spacing:2px; color:var(--white); text-transform:uppercase; }
   .hud-stats{
-    display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:14px;
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:14px;
   }
-  @media (min-width:640px){ .hud-stats{ grid-template-columns:repeat(5,1fr); } }
+  @media (min-width:820px){ .hud-stats{ grid-template-columns:repeat(6,minmax(0,1fr)); } }
   .stat{
-    background:#000; border:2px solid var(--line); padding:8px 10px; text-align:center;
+    background:#000; border:2px solid var(--line); padding:10px 6px; text-align:center;
+    min-height:58px; min-width:0;
   }
   .stat .num{ font-family:"Press Start 2P", monospace; font-size:20px; display:block; }
   .stat .lbl{ font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:.92; }
@@ -83,7 +88,7 @@
   .refresh-btn{
     background:var(--pink); color:var(--white); border:2px solid #fff;
     font-family:"Rajdhani",sans-serif; font-weight:700; letter-spacing:2px; font-size:15px;
-    padding:8px 18px; cursor:pointer; text-transform:uppercase;
+    padding:8px 18px; cursor:pointer; text-transform:uppercase; min-height:44px;
     box-shadow:3px 3px 0 #000;
   }
   .refresh-btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
@@ -172,17 +177,18 @@
   @keyframes spin{ to{ transform:rotate(360deg); } }
 
   /* ---------- Game cards ---------- */
-  .games{ display:grid; grid-template-columns:1fr; gap:14px; }
-  @media (min-width:820px){ .games{ grid-template-columns:1fr 1fr; } }
+  .games{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+  @media (min-width:820px){ .games{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
   .game{
     background:var(--panel); border:3px solid var(--line);
     box-shadow:5px 5px 0 #000; padding:0; overflow:hidden;
+    min-width:0; max-width:100%;
   }
   .game-top{
     display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
     background:#000; padding:9px 12px; border-bottom:3px solid var(--line);
   }
-  .matchup{ font-family:"Press Start 2P", monospace; font-size:12.5px; line-height:1.6; }
+  .matchup{ font-family:"Press Start 2P", monospace; font-size:12.5px; line-height:1.6; flex:1 1 auto; min-width:0; overflow-wrap:break-word; }
   .gstatus{
     font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
     border:2px solid var(--white); padding:4px 9px; background:var(--panel2); white-space:nowrap;
@@ -246,22 +252,29 @@
   }
 
   /* ---------- Pick rows ---------- */
-  .picks{ padding:8px 12px 12px; display:grid; gap:10px; }
+  .picks{ padding:8px 12px 12px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
   .pick{
     background:var(--panel2); border:2px solid var(--line); padding:10px;
+    min-width:0; max-width:100%;
   }
   .pick.flash-win{ animation:flashwin .8s steps(2) 4; }
   .pick.flash-loss{ animation:flashloss .8s steps(2) 4; }
   @keyframes flashwin{ 50%{ background:#0d5c26; border-color:var(--white); } }
   @keyframes flashloss{ 50%{ background:#5c0d0d; border-color:var(--white); } }
   .pick-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
-  .pick-label{ font-size:18px; font-weight:700; line-height:1.25; }
+  .pick-label{ font-size:18px; font-weight:700; line-height:1.25; flex:1 1 auto; min-width:0; overflow-wrap:break-word; }
+  .pick-head-right{ flex:none; display:flex; align-items:flex-start; gap:7px; }
+  .pick-sym{ flex:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:22px; color:#fff; }
+  .pick-sym svg{ width:15px; height:15px; display:block; }
+  .pick-sym:empty{ display:none; }
   .badge{
     flex:none; font-family:"Press Start 2P", monospace; font-size:9.5px; line-height:1.5;
     padding:5px 7px; border:2px solid #fff; background:#000; text-align:center; max-width:128px;
   }
   .badge.waiting{ background:#3a3f55; }
   .badge.winning{ background:#0d5c26; }
+  .badge.cashing{ background:#0d5c26; }
+  .badge.chasing{ background:#3a3f55; }
   .badge.losing{ background:#5c0d0d; }
   .badge.won{ background:#0d5c26; }
   .badge.lost{ background:#5c0d0d; }
@@ -279,13 +292,103 @@
   .meter .fill.good{ background:repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 3px, transparent 3px 12px), #16a34a; }
   .meter .fill.bad{ background:repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 3px, transparent 3px 12px), #dc2626; }
   .meter .fill.mid{ background:repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 3px, transparent 3px 12px), var(--yellow); }
-  .meter-note{ font-size:13.5px; font-weight:600; margin-top:5px; opacity:.95; }
-
-  /* ---------- Live pace strip (added Dec 22, 2026) ---------- */
-  .pick-live{
-    margin-top:7px; padding:7px 8px; border:2px dashed rgba(255,255,255,.55);
-    font-size:13.5px; font-weight:700; letter-spacing:.4px; line-height:1.5; color:#fff;
+  /* ---------- LIVE LAYER: per-pick reactions ---------- */
+  .live-strip{
+    display:none; margin-top:10px; background:#000; border:2px solid #fff; padding:8px 10px;
   }
+  .pick.is-live .live-strip{ display:block; }
+  .live-only{
+    font-family:"Press Start 2P",monospace; font-size:13px; line-height:1.5; color:#fff; letter-spacing:1px;
+  }
+  .live-top{ display:flex; gap:10px; align-items:stretch; flex-wrap:wrap; }
+  .pct-big{
+    flex:0 0 108px; background:var(--panel); border:2px solid #fff; text-align:center; padding:8px 6px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .pct-big .pct-num{ font-family:"Press Start 2P",monospace; font-size:22px; line-height:1; color:#fff; }
+  .pct-big .pct-lbl{ font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#fff; margin-top:6px; line-height:1.3; }
+  .live-grid{ flex:1 1 200px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .live-cell{ background:#111827; border:1px solid var(--line); padding:7px 8px; }
+  .live-cell .k{ display:block; font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#fff; opacity:.85; }
+  .live-cell .v{ display:block; font-size:17px; font-weight:800; color:#fff; line-height:1.2; margin-top:2px; }
+  .live-cell .v small{ font-size:12px; font-weight:700; }
+  .pace-row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .pace-badge{
+    font-family:"Press Start 2P",monospace; font-size:10px; line-height:1.5; padding:7px 9px;
+    border:2px solid #fff; background:#3a3f55; color:#fff; text-transform:uppercase;
+  }
+  .pace-badge.chasing{ background:#7a3b00; }
+  .pace-badge.onpace{ background:#075e75; }
+  .pace-badge.ahead{ background:#0d5c26; }
+  .pace-badge.cashing{ background:#0d5c26; }
+  .pace-badge.cashed{ background:#0d5c26; }
+  .pace-badge.busted{ background:#5c0d0d; }
+  .pace-badge.final-won{ background:#0d5c26; }
+  .pace-badge.final-lost{ background:#5c0d0d; }
+  .pace-detail{ font-size:14px; font-weight:700; color:#fff; line-height:1.4; flex:1 1 180px; }
+  .clock-chip{
+    display:inline-flex; align-items:center; gap:6px; background:#5c0d2e; border:2px solid #fff;
+    color:#fff; font-weight:800; letter-spacing:1px; font-size:13px; padding:5px 9px; text-transform:uppercase;
+  }
+  .clock-chip .pulse{ width:8px; height:8px; border-radius:50%; background:#fff; animation:blink 1s steps(2) infinite; }
+
+  /* ---------- LIVE REACTIONS BOARD ---------- */
+  .live-board{
+    border:3px solid var(--pink); background:var(--panel); box-shadow:5px 5px 0 #000, 0 0 20px rgba(255,46,136,.25);
+    padding:14px; margin-bottom:18px; min-width:0; max-width:100%;
+  }
+  .live-board-head{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; border-bottom:3px solid #fff; padding-bottom:10px; margin-bottom:10px; }
+  .live-board-head h2{ font-family:"Press Start 2P",monospace; font-size:clamp(13px,3.6vw,20px); line-height:1.5; margin:0; color:#fff; text-shadow:2px 2px 0 var(--pink); }
+  .live-board-head .lb-sub{ font-size:14px; font-weight:700; letter-spacing:.5px; color:#fff; }
+  .lb-spotlight{
+    background:#000; border:2px solid var(--yellow); padding:12px; margin-bottom:10px;
+  }
+  .lb-spotlight .spot-k{ font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#fff; }
+  .lb-spotlight .spot-name{ font-family:"Press Start 2P",monospace; font-size:15px; line-height:1.6; color:#fff; margin-top:6px; }
+  .lb-spotlight .spot-line{ font-size:16px; font-weight:700; color:#fff; line-height:1.5; margin-top:6px; }
+  .lb-list{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+  @media(min-width:820px){ .lb-list{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+  .lb-row{
+    display:flex; gap:10px; align-items:center; background:var(--panel2); border:2px solid var(--line); padding:9px 10px; cursor:pointer; text-align:left; width:100%; color:#fff;
+    font-family:"Rajdhani",sans-serif;
+  }
+  .lb-row:active{ transform:translate(1px,1px); }
+  .lb-row .lb-pct{ flex:0 0 64px; text-align:center; background:#000; border:2px solid #fff; padding:7px 4px; }
+  .lb-row .lb-pct b{ display:block; font-family:"Press Start 2P",monospace; font-size:15px; color:#fff; }
+  .lb-row .lb-pct span{ display:block; font-size:10px; font-weight:800; letter-spacing:1px; color:#fff; margin-top:3px; }
+  .lb-row .lb-main{ flex:1; min-width:0; }
+  .lb-row .lb-main strong{ display:block; font-size:16px; line-height:1.25; color:#fff; }
+  .lb-row .lb-main small{ display:block; font-size:13px; font-weight:700; color:#fff; opacity:.92; margin-top:2px; line-height:1.35; }
+  .lb-empty{ background:#000; border:2px dashed var(--line); padding:14px; font-size:15.5px; font-weight:700; color:#fff; line-height:1.5; }
+  .lb-empty strong{ color:#fff; }
+
+  /* ---------- Enhanced moving players on the mini court ---------- */
+  .mini{ height:92px !important; }
+  .mini .player-fig{
+    position:absolute; top:18px; width:44px; text-align:center; z-index:2;
+  }
+  .mini .player-fig .head{ width:14px; height:14px; border-radius:50%; border:2px solid #fff; margin:0 auto; }
+  .mini .player-fig .body{
+    width:30px; height:28px; margin:2px auto 0; border:2px solid #fff; border-radius:6px 6px 3px 3px;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:#fff; text-shadow:0 1px 2px #000; line-height:1;
+  }
+  .mini .player-fig .pname{
+    display:block; margin-top:3px; background:rgba(0,0,0,.85); border:1px solid #fff; color:#fff;
+    font-size:9px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; padding:2px 3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .mini .player-fig.away{ left:8%; }
+  .mini .player-fig.home{ right:8%; }
+  .mini .player-fig.away .head,.mini .player-fig.away .body{ background:#123a8f; }
+  .mini .player-fig.home .head,.mini .player-fig.home .body{ background:#8f1212; }
+  .mini.rink .player-fig.away .head,.mini.rink .player-fig.away .body{ background:#123a8f; }
+  .mini.rink .player-fig.home .head,.mini.rink .player-fig.home .body{ background:#333; }
+  .mini.is-live .player-fig.away{ animation:court-run-a 3.8s ease-in-out infinite alternate; }
+  .mini.is-live .player-fig.home{ animation:court-run-h 3.1s ease-in-out infinite alternate; }
+  .mini.is-live .player-fig .body{ animation:player-bob .55s ease-in-out infinite alternate; }
+  @keyframes court-run-a{ 0%{ transform:translate(0,0); } 35%{ transform:translate(52px,-6px); } 70%{ transform:translate(18px,8px); } 100%{ transform:translate(74px,0); } }
+  @keyframes court-run-h{ 0%{ transform:translate(0,4px); } 40%{ transform:translate(-58px,-4px); } 75%{ transform:translate(-16px,7px); } 100%{ transform:translate(-70px,-2px); } }
+  @keyframes player-bob{ from{ transform:translateY(0); } to{ transform:translateY(-3px); } }
+  .mini.is-live .ball{ animation:ballmove 1.9s ease-in-out infinite alternate !important; z-index:3; }
 
   /* ---------- Parlay Tracker ---------- */
   .parlays{ margin-top:4px; }
@@ -303,8 +406,8 @@
   }
   .pt-sub{ font-size:16.5px; font-weight:600; line-height:1.5; opacity:.95; margin:0 0 14px; max-width:72ch; }
   .pt-sub strong{ color:var(--white); }
-  .pt-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
-  @media (min-width:640px){ .pt-stats{ grid-template-columns:repeat(4,1fr); } }
+  .pt-stats{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
+  @media (min-width:640px){ .pt-stats{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
   .pt-stat{ background:#000; border:2px solid var(--line); padding:10px 12px; text-align:center; }
   .pt-stat .num{ font-family:"Press Start 2P", monospace; font-size:19px; display:block; }
   .pt-stat .num.gold{ color:var(--white); }
@@ -342,9 +445,9 @@
   .pt-field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   @media (max-width:560px){ .pt-field-row{ grid-template-columns:1fr; } }
   .pt-form-actions{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
-  .pt-cards{ display:grid; grid-template-columns:1fr; gap:14px; }
-  @media (min-width:820px){ .pt-cards{ grid-template-columns:1fr 1fr; } }
-  .pt-card{ background:var(--panel); border:3px solid var(--line); box-shadow:5px 5px 0 #000; padding:14px; }
+  .pt-cards{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+  @media (min-width:820px){ .pt-cards{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+  .pt-card{ background:var(--panel); border:3px solid var(--line); box-shadow:5px 5px 0 #000; padding:14px; min-width:0; max-width:100%; }
   .pt-card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
   .pt-num{ font-size:12.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--white); margin:0; }
   .pt-card h3{ font-family:"Press Start 2P", monospace; font-size:14px; line-height:1.6; margin:5px 0 0; }
@@ -403,62 +506,16 @@
   }
   .pt-toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
-  /* ---------- Menu + clickable HUD stats ---------- */
-  .menu-bar{
-    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;
-    background:#000; border:3px solid var(--line); padding:10px;
-  }
-  .menu-bar .menu-label{
-    font-family:"Press Start 2P", monospace; font-size:11px; line-height:1.6; color:var(--white);
-    display:flex; align-items:center; padding:4px 6px;
-  }
-  .menu-btn{
-    flex:1 1 140px; min-height:46px; padding:9px 12px; cursor:pointer;
-    background:var(--panel2); color:var(--white); border:2px solid var(--white);
-    font-family:"Rajdhani",sans-serif; font-weight:700; letter-spacing:1.5px; font-size:15px; text-transform:uppercase;
-    box-shadow:3px 3px 0 #000;
-  }
-  .menu-btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
-  .menu-btn.primary{ background:var(--pink); }
-  .menu-btn[aria-expanded="true"]{ background:#075e75; color:#fff; }
+  /* ---------- Clickable HUD stats ---------- */
   button.stat{
     cursor:pointer; color:var(--white); font-family:"Rajdhani",sans-serif; width:100%;
   }
   button.stat:hover, button.stat:focus-visible{ border-color:var(--cyan); outline:2px solid var(--cyan); outline-offset:1px; }
-  button.stat .lbl::after{ content:" - TAP TO JUMP"; color:var(--white); }
   .jump-flash{ animation:jumpflash .7s steps(2) 4; }
   @keyframes jumpflash{ 50%{ outline:4px solid var(--yellow); outline-offset:3px; } }
+  section[id], .game, .pick{ scroll-margin-top:10px; }
 
-  /* ---------- Sticky nav + dropdowns + pinned home ---------- */
-  .sticky-nav{
-    position:sticky; top:0; z-index:120;
-    background:var(--bg); padding:8px 0 6px; margin:-14px -2px 10px;
-  }
-  .sticky-nav .menu-bar{ margin-bottom:0; box-shadow:0 6px 0 rgba(0,0,0,.45); }
-  .home-btn-top{
-    background:var(--pink); color:#fff; border:2px solid #fff;
-    font-family:"Rajdhani",sans-serif; font-weight:800; letter-spacing:1.5px; font-size:15px;
-    padding:9px 14px; cursor:pointer; text-transform:uppercase; box-shadow:3px 3px 0 #000;
-    flex:0 0 auto;
-  }
-  .home-btn-top:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
-  .dd{ position:relative; flex:1 1 150px; }
-  .dd .menu-btn{ width:100%; }
-  .dd-panel{
-    position:absolute; top:calc(100% + 8px); left:0; min-width:min(260px, 86vw); width:100%;
-    background:#000; border:3px solid #fff; box-shadow:5px 5px 0 #000; z-index:140;
-    padding:8px; display:grid; gap:7px;
-  }
-  .dd-panel[hidden]{ display:none !important; }
-  .dd:last-of-type .dd-panel{ left:auto; right:0; }
-  @media (max-width:520px){ .dd-panel{ min-width:0; } }
-  .dd-panel button{
-    text-align:left; background:var(--panel2); color:#fff; border:2px solid var(--line);
-    padding:11px 12px; font-family:"Rajdhani",sans-serif; font-weight:700; letter-spacing:1px;
-    font-size:15px; cursor:pointer; text-transform:uppercase; min-height:46px;
-  }
-  .dd-panel button:active, .dd-panel button:hover{ background:#075e75; color:#fff; border-color:#fff; }
-  .dd-panel .dd-note{ font-size:13px; font-weight:600; opacity:.85; padding:2px 4px; line-height:1.4; text-transform:none; letter-spacing:.3px; }
+  /* ---------- Pinned home ---------- */
   .home-float{
     position:fixed; right:14px; z-index:115;
     bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -469,7 +526,7 @@
   }
   .home-float:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 #000; }
   .home-float .arr{ font-family:"Rajdhani",sans-serif; font-size:20px; line-height:1; font-weight:800; }
-  @media (max-width:520px){ .home-float{ right:10px; padding:12px 12px; font-size:11px; } .dd{ flex:1 1 46%; } }
+  @media (max-width:520px){ .home-float{ right:10px; padding:12px 12px; font-size:11px; } }
   /* Yesterday / history collapsed by default */
   .history-details{
     margin-top:26px; border:3px solid var(--line); background:var(--panel); box-shadow:5px 5px 0 #000;
@@ -486,16 +543,10 @@
   /* Sport collapse toggles */
   .collapse-btn{
     margin-left:auto; background:#000; color:#fff; border:2px solid #fff; padding:8px 12px;
-    font-family:"Rajdhani",sans-serif; font-weight:800; letter-spacing:1.5px; font-size:13px; text-transform:uppercase; cursor:pointer; min-height:40px;
+    font-family:"Rajdhani",sans-serif; font-weight:800; letter-spacing:1.5px; font-size:13px; text-transform:uppercase; cursor:pointer; min-height:44px;
   }
   .sport.is-collapsed .arena, .sport.is-collapsed .games, .sport.is-collapsed .section-extra, .sport.is-collapsed .results-banner, .sport.is-collapsed .plain-note{ display:none; }
   .parlays.is-collapsed > *:not(.parlays-head){ display:none !important; }
-  .today-banner{
-    display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
-    background:#000; border:2px solid var(--lime); padding:10px 12px; margin-bottom:14px;
-    font-weight:700; letter-spacing:1px; font-size:15px; text-transform:uppercase;
-  }
-  .today-banner strong{ color:var(--white); }
 
   .foot{ margin-top:34px; border-top:3px solid var(--line); padding-top:12px; font-size:14.5px; font-weight:600; }
   .legend{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
@@ -503,8 +554,8 @@
 
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
   }
-  .season-line{ margin:10px 0 0; font-size:15px; font-weight:700; letter-spacing:.5px; color:var(--white); line-height:1.5; }
   .section-extra{
     display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
     background:#000; border:2px solid var(--line); padding:10px 12px; margin-bottom:14px;
@@ -521,7 +572,7 @@
   .restored .sport-head{ border-color:#fff; }
   .restored h2,.restored p,.restored td,.restored th,.restored span,.restored div{ color:#fff; }
   .win-count{ font-family:"Press Start 2P",monospace; font-size:13px; background:#0d5c26; border:2px solid #fff; padding:8px 10px; line-height:1.5; }
-  .win-rows{ display:grid; gap:10px; }
+  .win-rows{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
   .win-row{ display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--panel); border:3px solid var(--line); box-shadow:5px 5px 0 #000; padding:13px 14px; }
   .win-row strong{ font-size:18px; display:block; }
   .win-row small{ font-size:14px; font-weight:700; letter-spacing:.5px; display:block; margin-top:3px; color:#fff; }
@@ -549,13 +600,12 @@
   @keyframes confetti-fall{ 0%{ transform:translateY(-20px) rotate(0deg); } 100%{ transform:translateY(720px) rotate(680deg); } }
   .scorers{ margin-top:20px; }
   .scorers h3{ font-family:"Press Start 2P",monospace; font-size:13px; line-height:1.6; margin:0 0 10px; color:#fff; }
-  .scorer-grid{ display:grid; grid-template-columns:1fr; gap:10px; }
-  @media(min-width:720px){ .scorer-grid{ grid-template-columns:repeat(3,1fr); } }
+  .scorer-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+  @media(min-width:720px){ .scorer-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
   .scorer{ background:#000; border:2px solid #fff; padding:14px; }
   .scorer .rank{ font-family:"Press Start 2P",monospace; font-size:12px; }
   .scorer strong{ display:block; font-size:19px; margin-top:7px; }
   .scorer .pts{ font-size:17px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
-  .menu-btn.nav-extra{ flex:1 1 118px; }
   .badge.void{ background:#3a3f55; }
   .pick.is-void{ opacity:.75; }
   .results-banner{ background:#000; border:3px solid var(--lime); padding:16px; margin-bottom:14px; }
@@ -567,54 +617,7 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <!-- STICKY MENU + PINNED HOME -->
-  <div class="sticky-nav" id="top">
-    <nav class="menu-bar" aria-label="Dashboard menu">
-      <button class="home-btn-top" type="button" id="home-top-btn" aria-label="Home - back to top">⌂ HOME</button>
-      <span class="menu-label">TODAY</span>
-
-      <div class="dd">
-        <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-picks" id="menu-picks">Today's Picks ▾</button>
-        <div class="dd-panel" id="dd-picks" hidden role="menu" aria-label="Today's picks by sport">
-          <span class="dd-note">Tuesday, Dec 22 only. Today only on this board.</span>
-          <button type="button" data-scroll="all-picks" role="menuitem">NBA Player Props - 3 Picks</button>
-          <button type="button" data-scroll="nhl" role="menuitem">NHL - 12 Picks</button>
-          <button type="button" data-scroll="ncaab-totals" role="menuitem">College Basketball Totals - 33 Picks</button>
-          <button type="button" data-scroll="ncaab-spreads" role="menuitem">College Basketball Spreads - 12 Picks</button>
-          <button type="button" data-scroll="parlays-today" role="menuitem">Parlays of the Day - 10</button>
-          <button type="button" data-scroll="free-5x" role="menuitem">Free 5X Parlay</button>
-        </div>
-      </div>
-
-      <div class="dd">
-        <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-jump">Jump To ▾</button>
-        <div class="dd-panel" id="dd-jump" hidden role="menu" aria-label="Jump to pick status">
-          <button type="button" data-jump-menu="live" role="menuitem">Live Now</button>
-          <button type="button" data-jump-menu="winning" role="menuitem">Winning Now</button>
-          <button type="button" data-jump-menu="won" role="menuitem">Won</button>
-          <button type="button" data-jump-menu="lost" role="menuitem">Lost</button>
-          <button type="button" data-jump-menu="total" role="menuitem">All Today's Picks</button>
-        </div>
-      </div>
-
-      <div class="dd">
-        <button class="menu-btn dd-btn" type="button" aria-haspopup="true" aria-expanded="false" data-dd="dd-more">More ▾</button>
-        <div class="dd-panel" id="dd-more" hidden role="menu" aria-label="More sections">
-          <button type="button" data-scroll="all-picks" role="menuitem">NBA Player Props</button>
-          <button type="button" data-scroll="nhl" role="menuitem">NHL</button>
-          <button type="button" data-scroll="ncaab-totals" role="menuitem">College Basketball Totals</button>
-          <button type="button" data-scroll="ncaab-spreads" role="menuitem">College Basketball Spreads</button>
-          <button type="button" data-scroll="parlays-today" role="menuitem">Parlays of the Day</button>
-          <button type="button" data-scroll="parlay-results-dec21" role="menuitem">Dec 21 Parlay Results - 0-4</button>
-        </div>
-      </div>
-
-    </nav>
-  </div>
-
-  <div class="today-banner" role="status"><span><strong>Today only - Tue, Dec 22, 2026</strong> &nbsp;·&nbsp; 60 picks on the board</span><span>Today only</span></div>
+<div class="wrap" id="top">
 
   <!-- Floating pinned Home - always on screen -->
   <button class="home-float" type="button" id="home-float-btn" aria-label="Home - back to top, always pinned here"><span class="arr" aria-hidden="true">↑</span> HOME</button>
@@ -623,33 +626,49 @@
   <header class="hud">
     <h1>PICKS ARENA</h1>
     <div class="date-line">Tuesday, December 22, 2026</div>
-    <p class="season-line">Season: Overall 1300-583 (69.0%) &nbsp;·&nbsp; NBA 663-290 &nbsp;·&nbsp; NHL 130-39 &nbsp;·&nbsp; College Basketball 481-236 &nbsp;·&nbsp; College Football 16-7 &nbsp;·&nbsp; NFL 10-11</p>
     <div class="hud-stats">
       <button class="stat" type="button" id="stat-btn-total" data-jump="total" aria-label="Jump to all picks"><span class="num" id="st-total">60</span><span class="lbl">Total Picks</span></button>
-      <button class="stat" type="button" id="stat-btn-live" data-jump="live" aria-label="Jump to live games"><span class="num" id="st-live">0</span><span class="lbl">Live Now</span></button>
-      <button class="stat" type="button" id="stat-btn-winning" data-jump="winning" aria-label="Jump to winning picks"><span class="num" id="st-winning">0</span><span class="lbl">Winning Now</span></button>
+      <button class="stat" type="button" id="stat-btn-live" data-jump="live" aria-label="Jump to live games"><span class="num" id="st-live">0</span><span class="lbl">Live</span></button>
+      <button class="stat" type="button" id="stat-btn-winning" data-jump="winning" aria-label="Jump to winning picks"><span class="num" id="st-winning">0</span><span class="lbl">Winning</span></button>
       <button class="stat" type="button" id="stat-btn-won" data-jump="won" aria-label="Jump to won picks"><span class="num" id="st-won">0</span><span class="lbl">Won</span></button>
       <button class="stat" type="button" id="stat-btn-lost" data-jump="lost" aria-label="Jump to lost picks"><span class="num" id="st-lost">0</span><span class="lbl">Lost</span></button>
-    </div>
-    <p class="updated" id="jump-note" role="status" aria-live="polite" style="margin:10px 0 0;">Tap any number above to jump straight to its picks.</p>
-    <div class="feed-row">
-      <span class="feed-pill"><span class="dot" id="feed-dot"></span><span id="feed-text">Connecting to live feed</span></span>
-      <button class="refresh-btn" id="refresh-btn" type="button">Refresh Scores</button>
-      <span class="updated" id="updated-text">Live games update every 30 seconds when a game is on. Before tip, matched cards show the tip time.</span>
+      <button class="stat" type="button" id="stat-btn-notstarted" data-jump="notstarted" aria-label="Jump to picks that have not started"><span class="num" id="st-notstarted">0</span><span class="lbl">Not Started</span></button>
     </div>
     <div class="legend">
       <span>WAITING = game has not started</span>
       <span>WINNING = pick ahead right now</span>
       <span>LOSING = pick behind right now</span>
+      <span>CHASING = below projection</span>
+      <span>CASHING = above projection</span>
       <span>WON / LOST = final</span>
     </div>
+    <div class="feed-row">
+      <span class="feed-pill"><span class="dot" id="feed-dot"></span><span id="feed-text">Connecting to live feed</span></span>
+      <button class="refresh-btn" id="refresh-btn" type="button">Refresh Scores</button>
+    </div>
   </header>
+
+  <!-- LIVE REACTIONS - baked into every daily build -->
+  <section class="live-board" id="live-reactions" style="scroll-margin-top:10px" aria-label="Live reactions for today's picks">
+    <div class="live-board-head">
+      <h2>LIVE REACTIONS</h2>
+      <span class="lb-sub" id="lb-sub"></span>
+    </div>
+    <div class="lb-spotlight" id="lb-spotlight">
+      <span class="spot-k">Spotlight - Player Prop</span>
+      <div class="spot-name">COOPER FLAGG OVER 19.5</div>
+      <div class="spot-line" id="lb-spot-line">Tip 9:30 PM CT</div>
+    </div>
+    <div class="lb-list" id="lb-list">
+      <div class="lb-empty" id="lb-empty"><strong>No game is live yet.</strong></div>
+    </div>
+  </section>
   <!-- TODAY'S SPORTS START HERE - today only, no past days on this board -->
 
 
 
   <!-- NBA PLAYER PROPS -->
-  <section class="sport nba" id="all-picks" style="scroll-margin-top:110px">
+  <section class="sport nba" id="all-picks" style="scroll-margin-top:10px">
     <div class="sport-head"><h2>NBA PLAYER PROPS</h2><span class="count">3 PICKS</span><button class="collapse-btn" type="button" data-collapse="all-picks" aria-expanded="true">Hide &#9650;</button></div>
     <div class="arena" aria-hidden="true">
       <span class="tag">Shootaround - Pregame</span>
@@ -718,7 +737,7 @@
   </section>
 
   <!-- NHL -->
-  <section class="sport nhl" id="nhl" style="scroll-margin-top:110px">
+  <section class="sport nhl" id="nhl" style="scroll-margin-top:10px">
     <div class="sport-head"><h2>NHL</h2><span class="count">12 PICKS</span><button class="collapse-btn" type="button" data-collapse="nhl" aria-expanded="true">Hide &#9650;</button></div>
     
     <div class="arena rink" aria-hidden="true">
@@ -736,23 +755,22 @@
   </section>
 
   <!-- COLLEGE BASKETBALL TOTALS -->
-  <section class="sport ncaab" id="ncaab-totals" style="scroll-margin-top:110px">
+  <section class="sport ncaab" id="ncaab-totals" style="scroll-margin-top:10px">
     <div class="sport-head"><h2>COLLEGE BASKETBALL TOTALS</h2><span class="count">33 PICKS</span><button class="collapse-btn" type="button" data-collapse="ncaab-totals" aria-expanded="true">Hide &#9650;</button></div>
     <div class="section-extra"><span>All times Central Time. Every total tracked live against the ESPN score.</span></div>
     <div class="games" id="games-ncaab-totals"></div>
   </section>
 
   <!-- COLLEGE BASKETBALL SPREADS -->
-  <section class="sport ncaab" id="ncaab-spreads" style="scroll-margin-top:110px">
+  <section class="sport ncaab" id="ncaab-spreads" style="scroll-margin-top:10px">
     <div class="sport-head"><h2>COLLEGE BASKETBALL SPREADS</h2><span class="count">12 PICKS</span><button class="collapse-btn" type="button" data-collapse="ncaab-spreads" aria-expanded="true">Hide &#9650;</button></div>
     <div class="section-extra"><span>All times Central Time. Every spread tracked live against the ESPN score.</span></div>
     <div class="games" id="games-ncaab-spreads"></div>
   </section>
 
   <!-- PARLAYS OF THE DAY -->
-  <section class="parlays" id="parlays-today" style="scroll-margin-top:110px">
+  <section class="parlays" id="parlays-today" style="scroll-margin-top:10px">
     <div class="parlays-head"><h2>PARLAYS OF THE DAY</h2><span class="count">10 PARLAYS</span><button class="collapse-btn" type="button" data-collapse="parlays-today" aria-expanded="true">Hide &#9650;</button></div>
-    <p class="pt-sub">Tuesday, December 22, 2026. Tap Open Outlier Slip on any card to open that exact slip.</p>
     <div class="pt-cards">
       <article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 1</p><h3>PARLAY 1 &nbsp;+225</h3><div class="pt-date">Tuesday, Dec 22, 2026</div></div><span class="pt-odds">+225</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Devils ML -165</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Western Kentucky at Tulane Under 157.5 -220</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Stony Brook +1.5 -240</div></div></li></ul><a class="slip-link" href="https://app.outlier.bet/picks/1d85faf9-8fc2-480d-a73a-df86f3c4d8a5?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">Open Outlier Slip</a></article>
 <article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 2</p><h3>PARLAY 2 &nbsp;+201</h3><div class="pt-date">Tuesday, Dec 22, 2026</div></div><span class="pt-odds">+201</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Wild ML -190</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Saint Joseph's at Penn State Under 155.5 -230</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Xavier +2.5 -240</div></div></li></ul><a class="slip-link" href="https://app.outlier.bet/picks/72f4484d-93f7-4de9-a688-24feb8ef8ce6?utm_source=user_share&amp;utm_medium=web&amp;utm_campaign=betslip&amp;referrer_id=997d0238-71a6-48cd-866b-e09cb090e276" target="_blank" rel="noopener">Open Outlier Slip</a></article>
@@ -767,11 +785,11 @@
     </div>
   </section>
 
-  <!-- FREE 5X PARLAY -->
-  <section class="parlays" id="free-5x" style="scroll-margin-top:110px">
-    <div class="parlays-head"><h2>FREE 5X PARLAY</h2><span class="count">+405</span><button class="collapse-btn" type="button" data-collapse="free-5x" aria-expanded="true">Hide &#9650;</button></div>
+  <!-- 5X PARLAY OF THE DAY -->
+  <section class="parlays" id="free-5x" style="scroll-margin-top:10px">
+    <div class="parlays-head"><h2>5X PARLAY OF THE DAY</h2><span class="count">+405</span><button class="collapse-btn" type="button" data-collapse="free-5x" aria-expanded="true">Hide &#9650;</button></div>
     <div class="pt-cards">
-      <article class="pt-card free-card"><div class="pt-card-top"><div><p class="pt-num">Free Parlay</p><h3>FREE 5X PARLAY &nbsp;+405</h3><div class="pt-date">Tuesday, Dec 22, 2026</div></div><span class="pt-odds">+405</span></div>
+      <article class="pt-card free-card"><div class="pt-card-top"><div><p class="pt-num">5X Parlay of the Day</p><h3>5X PARLAY OF THE DAY &nbsp;+405</h3><div class="pt-date">Tuesday, Dec 22, 2026</div></div><span class="pt-odds">+405</span></div>
       <ul class="pt-legs">
         <li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Devils at Rangers Under 7.5 -260</div></div></li>
         <li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">Cal State Northridge +1.5 -275</div></div></li>
@@ -785,9 +803,8 @@
   </section>
 
   <!-- PARLAY RESULTS DEC 21 -->
-  <section class="parlays" id="parlay-results-dec21" style="scroll-margin-top:110px">
+  <section class="parlays" id="parlay-results-dec21" style="scroll-margin-top:10px">
     <div class="parlays-head"><h2>PARLAY RESULTS - DEC 21</h2><span class="count">0-4</span><button class="collapse-btn" type="button" data-collapse="parlay-results-dec21" aria-expanded="true">Hide &#9650;</button></div>
-    <p class="pt-sub">Parlay record 0-4 for Monday, December 21, 2026, kept separate from the picks record. All four lost, shown in order.</p>
     <div class="pt-cards">
       <article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 1</p><h3>PARLAY 1 &nbsp;+233 ❌</h3><div class="pt-date">Monday, Dec 21, 2026</div></div><span class="pt-badge lost">LOSS</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">✅ Capitals ML (won 3)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">❌ Acuff Jr. Over 19.5 (scored 17, lost 2.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">✅ Mammoth at Canucks Under 7.5 (won 1.5)</div></div></li></ul></article>
 <article class="pt-card"><div class="pt-card-top"><div><p class="pt-num">Parlay 2</p><h3>PARLAY 2 &nbsp;+207 ❌</h3><div class="pt-date">Monday, Dec 21, 2026</div></div><span class="pt-badge lost">LOSS</span></div><ul class="pt-legs"><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">✅ Capitals ML (won 3)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">❌ Avdija Over 19.5 (scored 12, lost 7.5)</div></div></li><li class="pt-leg"><div class="pt-leg-main"><div class="pt-leg-name">VOID Garland Over 14.5 (did not play)</div></div></li></ul></article>
@@ -797,7 +814,7 @@
   </section>
 
     <footer class="foot">
-    Lines are the exact picks for Tuesday, December 22, 2026. Cards matched to a December 22 ESPN game get scores from the ESPN scoreboard feed. While a matched game is live, the feed is checked on a short cycle and the score, clock, progress bars, and pick status update right away. Before tip, matched cards show the tip time. After the final, matched picks show WON or LOST right away.
+    Lines are the exact picks for Tuesday, December 22, 2026. Cards matched to a December 22 ESPN game get scores from the ESPN scoreboard feed. While a matched game is live, the feed is checked every 30 seconds and every pick shows its live percentage, current number, points still needed, quarter and minutes left, and its pace call - CHASING or CASHING - with a projected final. Player props pull exact points and minutes from the ESPN box score. The little players on each live court move back and forth while the game is on. Before tip, matched cards show the tip time. After the final, matched picks show WON or LOST right away. This live layer is part of the dashboard source, so every daily build carries it.
   </footer>
 
 </div>
@@ -1883,16 +1900,104 @@ var GAMES = [
 /* live state per game: { state:'pre'|'in'|'post', awayScore, homeScore, detail, clock, eventId } */
 var liveState = {};
 var propPoints = {}; /* normalized player name -> points */
+var propMinutes = {}; /* normalized player name -> minutes played (number) */
+var propDetails = {}; /* normalized name -> {points, minutes} */
 var nbaScorers = {}; /* normalized name -> {name, points, team} */
 var todayWins = [];
 var prevPickStatus = {};
 
 function normName(s){ return (s||"").toLowerCase().replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim(); }
+function parseClockSeconds(clock){
+  if(!clock) return null;
+  var m = String(clock).match(/(\d+):(\d+)/);
+  if(m) return parseInt(m[1],10)*60 + parseInt(m[2],10);
+  var s = parseInt(clock,10);
+  return isNaN(s) ? null : s;
+}
+function parseMinutesVal(v){
+  if(v == null) return null;
+  var s = String(v).trim();
+  var mm = s.match(/(\d+):(\d+)/);
+  if(mm) return parseInt(mm[1],10) + parseInt(mm[2],10)/60;
+  var n = parseFloat(s);
+  return isNaN(n) ? null : n;
+}
+function fmtClockLeft(sec){
+  if(sec == null || isNaN(sec)) return "";
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec/60), s = sec % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+/* Game progress from ESPN period + displayClock. Returns elapsed fraction, labels, time left. */
+function gameProgress(g, st){
+  var period = parseInt(st && st.period, 10) || 0;
+  var clockSec = parseClockSeconds(st && st.clock);
+  var perLen = 12*60, totalLen = 48*60, perLabel = "Q";
+  if(g.sport === "ncaab"){ perLen = 20*60; totalLen = 40*60; perLabel = "H"; }
+  else if(g.sport === "nhl"){ perLen = 20*60; totalLen = 60*60; perLabel = "P"; }
+  else if(g.sport === "nfl" || g.sport === "ncaaf"){ perLen = 15*60; totalLen = 60*60; perLabel = "Q"; }
+  else if(g.sport === "nba"){ perLen = 12*60; totalLen = 48*60; perLabel = "Q"; }
+  if(!period || clockSec == null){
+    return { elapsedFrac:0, period:period, periodLabel: period ? (perLabel + period) : "", clock: (st && st.clock) || "", clockText:(st && st.clockText) || "", timeLeftGame:"", timeLeftPeriod:"", elapsedMin:0, totalMin: totalLen/60 };
+  }
+  var effPerLen = perLen;
+  var effTotal = totalLen;
+  /* Overtime */
+  if(g.sport === "nba" && period > 4){ effPerLen = 5*60; effTotal = 48*60 + (period-4)*5*60; }
+  if((g.sport === "nfl" || g.sport === "ncaaf") && period > 4){ effPerLen = 10*60; effTotal = 60*60 + (period-4)*10*60; }
+  if(g.sport === "nhl" && period > 3){ effPerLen = 5*60; effTotal = 60*60 + (period-3)*5*60; }
+  if(g.sport === "ncaab" && period > 2){ effPerLen = 5*60; effTotal = 40*60 + (period-2)*5*60; }
+  var elapsedInPer = Math.max(0, effPerLen - clockSec);
+  var baseBefore = 0;
+  if(g.sport === "ncaab"){ baseBefore = period <= 2 ? (period-1)*20*60 : 40*60 + (period-3)*5*60; if(period===2) baseBefore = 20*60; if(period===1) baseBefore = 0; }
+  else if(g.sport === "nhl"){ baseBefore = period <= 3 ? (period-1)*20*60 : 60*60 + (period-4)*5*60; }
+  else if(g.sport === "nba"){ baseBefore = period <= 4 ? (period-1)*12*60 : 48*60 + (period-5)*5*60; }
+  else { baseBefore = period <= 4 ? (period-1)*perLen : totalLen + (period-5)*effPerLen; }
+  /* For standard periods the simple formula also works; use it when not OT */
+  if(!((g.sport==="nba"&&period>4)||(g.sport==="nhl"&&period>3)||(g.sport==="ncaab"&&period>2)||((g.sport==="nfl"||g.sport==="ncaaf")&&period>4))){
+    baseBefore = (period-1)*perLen;
+  }
+  var elapsed = baseBefore + elapsedInPer;
+  var total = effTotal;
+  var frac = total ? (elapsed/total) : 0;
+  frac = Math.max(0, Math.min(1, frac));
+  var leftGameSec = Math.max(0, total - elapsed);
+  var periodName = g.sport === "ncaab" ? (period===1 ? "1st Half" : period===2 ? "2nd Half" : "OT" + (period-2)) : g.sport === "nhl" ? ("Period " + period) : ("Quarter " + period);
+  if((g.sport==="nba"||g.sport==="nfl"||g.sport==="ncaaf") && period>4) periodName = "Overtime";
+  return {
+    elapsedFrac: frac, period: period, periodLabel: perLabel + period, periodName: periodName,
+    clock: st.clock || "", clockText: st.clockText || "",
+    timeLeftPeriod: fmtClockLeft(clockSec), timeLeftPeriodSec: clockSec,
+    timeLeftGame: fmtClockLeft(leftGameSec), timeLeftGameSec: leftGameSec,
+    elapsedMin: elapsed/60, totalMin: total/60,
+    clockLine: periodName + " - " + fmtClockLeft(clockSec) + " left in the " + (g.sport==="nhl" ? "period" : g.sport==="ncaab" ? "half" : "quarter") + " - " + fmtClockLeft(leftGameSec) + " left in the game"
+  };
+}
+function paceFromProjected(projected, target){
+  if(projected >= target + Math.max(2, target*0.12)) return { label:"AHEAD", cls:"ahead", word:"AHEAD" };
+  if(projected >= target) return { label:"ON PACE", cls:"onpace", word:"ON PACE" };
+  return { label:"CHASING", cls:"chasing", word:"CHASING" };
+}
 function initials(name){ if(!name) return "?"; var p=name.split(" "); return (p[0][0]||"") + ((p[p.length-1]||"")[0]||""); }
 function escHtml(s){
   return String(s === null || s === undefined ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/* Status symbols for every pick line: clock = pending or live and undecided, check = won, X = lost. VOID and PUSH get no symbol. */
+var SYM_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>';
+var SYM_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"></path></svg>';
+var SYM_X = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg>';
+function symbolForStatus(status){
+  if(status === "won") return SYM_CHECK;
+  if(status === "lost") return SYM_X;
+  if(status === "void" || status === "push") return "";
+  return SYM_CLOCK;
+}
+function setSym(key, status){
+  var s = document.getElementById("sym-" + key);
+  if(s) s.innerHTML = symbolForStatus(status);
 }
 
 function buildCards(){
@@ -1905,11 +2010,11 @@ function buildCards(){
       var key = g.id + "-" + i;
       return '<div class="pick" id="pick-' + key + '">' +
         '<div class="pick-head"><div class="pick-label">' + escHtml(p.label) + '</div>' +
-        '<div class="badge waiting" id="badge-' + key + '">WAITING</div></div>' +
-        '<div class="meter-row"><span id="mleft-' + key + '">' + (g.unmatched ? 'No ESPN game' : 'Tip ' + escHtml(g.tip)) + '</span><span id="mright-' + key + '">Line ' + (p.type==="ml" ? "ML" : escHtml(p.line)) + '</span></div>' +
+        '<div class="pick-head-right"><span class="pick-sym" id="sym-' + key + '" aria-hidden="true">' + SYM_CLOCK + '</span>' +
+        '<div class="badge waiting" id="badge-' + key + '">WAITING</div></div></div>' +
+        '<div class="meter-row"><span id="mleft-' + key + '">' + (g.unmatched ? '' : 'Tip ' + escHtml(g.tip)) + '</span><span id="mright-' + key + '">Line ' + (p.type==="ml" ? "ML" : escHtml(p.line)) + '</span></div>' +
         '<div class="meter"><div class="fill" id="fill-' + key + '"></div></div>' +
-        '<div class="meter-note" id="note-' + key + '">' + (g.unmatched ? 'Waiting on the ESPN feed to match this game. Pick updates live once it tips.' : 'Game has not started yet.') + '</div>' +
-        '<div class="pick-live" id="plive-' + key + '" hidden></div>' +
+        '<div class="live-strip" id="live-' + key + '"><span class="live-only" id="livepct-' + key + '">LIVE</span></div>' +
       '</div>';
     }).join("");
     card.innerHTML =
@@ -1918,10 +2023,11 @@ function buildCards(){
       (g.unmatched
         ? '<div class="score-line"><span>' + escHtml(g.away) + '</span><span id="homename-' + g.id + '">No matching game</span></div>'
         : '<div class="score-line"><span>' + escHtml(g.away) + '</span><span class="sc" id="score-' + g.id + '">0 - 0</span><span id="homename-' + g.id + '">' + escHtml(g.home) + '</span></div>') +
-      '<div class="clock-line" id="clock-' + g.id + '">' + (g.unmatched ? 'No matching ESPN game on the December 22, 2026 feed. This pick stays WAITING.' : 'Starts ' + escHtml(g.tip) + ' - Tuesday, December 22, 2026') + '</div>' +
-      (g.projNote ? '<div class="clock-line">' + escHtml(g.projNote) + '</div>' : '') +
+      '<div class="clock-line" id="clock-' + g.id + '">' + (g.unmatched ? '' : 'Starts ' + escHtml(g.tip) + ' - Tuesday, December 22, 2026') + '</div>' +
       '<div class="mini' + (g.rink ? " rink" : (g.field ? " field" : "")) + '" id="mini-' + g.id + '">' + (g.unmatched ? '' : '<span class="vs">VS</span>') +
-      '<div class="token a">' + (g.awayNum ? escHtml(g.awayNum) + '<small>' + escHtml(g.awayPlayer || g.away) + '</small>' : escHtml(initials(g.away))) + '</div>' + (g.unmatched ? '' : '<div class="token h">' + (g.homeNum ? escHtml(g.homeNum) + '<small>' + escHtml(g.homePlayer || g.home) + '</small>' : escHtml(initials(g.home))) + '</div>') + '<div class="ball"></div></div>' +
+      '<div class="token a">' + (g.awayNum ? escHtml(g.awayNum) + '<small>' + escHtml(g.awayPlayer || g.away) + '</small>' : escHtml(initials(g.away))) + '</div>' + (g.unmatched ? '' : '<div class="token h">' + (g.homeNum ? escHtml(g.homeNum) + '<small>' + escHtml(g.homePlayer || g.home) + '</small>' : escHtml(initials(g.home))) + '</div>') +
+      (g.unmatched ? '' : '<div class="player-fig away" aria-hidden="true"><div class="head"></div><div class="body">' + escHtml(g.awayNum || initials(g.away)) + '</div><span class="pname">' + escHtml(g.awayPlayer || g.away) + '</span></div>' + '<div class="player-fig home" aria-hidden="true"><div class="head"></div><div class="body">' + escHtml(g.homeNum || initials(g.home || "?")) + '</div><span class="pname">' + escHtml(g.homePlayer || g.home || "") + '</span></div>') +
+      '<div class="ball"></div></div>' +
       '<div class="picks">' + picksHtml + '</div>';
     host.appendChild(card);
   });
@@ -1933,70 +2039,111 @@ function setBadge(key, text, cls){
   b.textContent = text;
   b.className = "badge " + cls;
 }
-function setMeter(key, pct, cls, left, right, note){
+function setMeter(key, pct, cls, left, right){
   var f = document.getElementById("fill-" + key);
   if(f){ f.style.width = Math.max(0, Math.min(100, pct)) + "%"; f.className = "fill" + (cls ? " " + cls : ""); }
   var l = document.getElementById("mleft-" + key); if(l && left != null) l.textContent = left;
   var r = document.getElementById("mright-" + key); if(r && right != null) r.textContent = right;
-  var n = document.getElementById("note-" + key); if(n && note != null) n.textContent = note;
+}
+function setLive(key, r, g, st){
+  var pickEl = document.getElementById("pick-" + key);
+  if(pickEl){
+    pickEl.classList.toggle("is-live", !!(st && st.state === "in"));
+    pickEl.classList.toggle("is-final", !!(st && st.state === "post"));
+  }
+  if(!r) return;
+  /* Live strip shows only the live probability: "LIVE 62%", or just "LIVE" when no percentage is available yet. */
+  var lpEl = document.getElementById("livepct-" + key);
+  if(lpEl){
+    var pctTxt = (r.livePctDisplay != null && r.livePctDisplay !== "") ? String(r.livePctDisplay) : "";
+    lpEl.textContent = pctTxt ? ("LIVE " + pctTxt) : "LIVE";
+  }
 }
 
 function evalPick(g, p, st){
-  if(p.void){
-    return { status:"void", badgeText:"VOID", badgeCls:"void", pct:0, fillCls:"",
-      left:"VOID", right:"Line " + p.line, note:p.player + " is out tonight. This pick is VOID and does not count." };
+  var prog = gameProgress(g, st);
+  var final = st.state === "post";
+  var live = st.state === "in";
+  var clockChip = final ? "FINAL" : live ? (prog.clockLine || st.clockText || "LIVE") : ("Tip " + g.tip);
+  var quarterText = final ? "Final" : live ? (prog.periodName || "-") : "-";
+  var timeLeftText = final ? "0:00 in game" : live ? ((prog.timeLeftPeriod || "-") + " in " + (g.sport==="nhl" ? "period" : g.sport==="ncaab" ? "half" : "quarter") + " / " + (prog.timeLeftGame || "-") + " in game") : "-";
+  function base(extra){
+    var o = { livePctDisplay:"0%", currentText:"-", neededText:"-", quarterText:quarterText, timeLeftText:timeLeftText, paceLabel: live ? "LIVE" : final ? "FINAL" : "WAITING", paceCls:"", paceDetail:"", clockChip:clockChip, prog:prog };
+    for(var k in extra) o[k]=extra[k];
+    return o;
   }
-  /* returns {status, badgeText, badgeCls, pct, fillCls, left, right, note} */
+  if(p.void){
+    return base({ status:"void", badgeText:"VOID", badgeCls:"void", pct:0, fillCls:"",
+      left:"VOID", right:"Line " + p.line, note:p.player + " is out tonight. This pick is VOID and does not count.", paceLabel:"VOID", currentText:"Out", neededText:"VOID" });
+  }
   var away = st.awayScore, home = st.homeScore;
   if(g.unmatched){
-    return { status:"waiting", badgeText:"WAITING", badgeCls:"waiting", pct:0, fillCls:"",
-      left:"No ESPN game", right:"Line " + (p.type==="ml" ? "ML" : p.line), note:"Waiting on the ESPN feed to match this game. Pick updates live once it tips." };
+    return base({ status:"waiting", badgeText:"WAITING", badgeCls:"waiting", pct:0, fillCls:"",
+      left:"", right:"Line " + (p.type==="ml" ? "ML" : p.line), note:"Waiting on the ESPN feed to match this game. Pick updates live once it tips." });
   }
   if(st.state === "pre"){
-    return { status:"waiting", badgeText:"WAITING", badgeCls:"waiting", pct:0, fillCls:"",
-      left:"Tip " + g.tip, right:"Line " + (p.type==="ml" ? "ML" : p.line), note:"Game has not started yet." };
+    return base({ status:"waiting", badgeText:"WAITING", badgeCls:"waiting", pct:0, fillCls:"",
+      left:"Tip " + g.tip, right:"Line " + (p.type==="ml" ? "ML" : p.line), note:"Game has not started yet. Live percentage, clock and pace start at tip." });
   }
-  var final = st.state === "post";
   if(p.type === "total"){
     var tot = away + home;
     var pct = (tot / p.line) * 100;
+    var target = p.line;
+    var frac = Math.max(prog.elapsedFrac, 0.06);
+    var projected = live ? Math.round(tot / frac) : tot;
     if(p.side === "under"){
+      var room = Math.round((p.line - tot)*10)/10;
       if(final){
-        if(tot < p.line) return { status:"won", badgeText:"WON", badgeCls:"won", pct:pct, fillCls:"good", left:"Final total " + tot, right:"Line " + p.line, note:"Finished under the line. Pick won." };
-        if(tot > p.line) return { status:"lost", badgeText:"LOST", badgeCls:"lost", pct:100, fillCls:"bad", left:"Final total " + tot, right:"Line " + p.line, note:"Finished over the line. Pick lost." };
-        return { status:"push", badgeText:"PUSH", badgeCls:"push", pct:pct, fillCls:"mid", left:"Final total " + tot, right:"Line " + p.line, note:"Landed right on the line." };
+        if(tot < p.line) return base({ status:"won", badgeText:"WON", badgeCls:"won", pct:pct, fillCls:"good", left:"Final total " + tot, right:"Line " + p.line, note:"Finished under the line. Pick won.", livePctDisplay: Math.round(pct)+"%", currentText: tot + " total", neededText:"Cashed - stayed under", paceLabel:"WON", paceCls:"final-won", paceDetail:"Final total " + tot + " stayed under " + p.line + "." });
+        if(tot > p.line) return base({ status:"lost", badgeText:"LOST", badgeCls:"lost", pct:100, fillCls:"bad", left:"Final total " + tot, right:"Line " + p.line, note:"Finished over the line. Pick lost.", livePctDisplay:"100%", currentText: tot + " total", neededText:"Went over", paceLabel:"LOST", paceCls:"final-lost", paceDetail:"Final total " + tot + " went over " + p.line + "." });
+        return base({ status:"push", badgeText:"PUSH", badgeCls:"push", pct:pct, fillCls:"mid", left:"Final total " + tot, right:"Line " + p.line, note:"Landed right on the line.", livePctDisplay: Math.round(pct)+"%", currentText: tot + " total", neededText:"Push", paceLabel:"PUSH", paceDetail:"Landed on the line." });
       }
-      if(tot > p.line) return { status:"losing", badgeText:"BUSTED", badgeCls:"losing", pct:100, fillCls:"bad", left:"Live total " + tot, right:"Line " + p.line, note:"Total is already over the line. This under cannot win." };
-      var room = (p.line - tot);
-      return { status:"winning", badgeText:"WINNING", badgeCls:"winning", pct:pct, fillCls: pct > 82 ? "mid" : "good",
-        left:"Live total " + tot, right:"Line " + p.line, note:"Under is on track. " + room + " points of room left." };
+      if(tot > p.line) return base({ status:"losing", badgeText:"LOSING", badgeCls:"losing", pct:100, fillCls:"bad", left:"Live total " + tot, right:"Line " + p.line, note:"Total is already over the line. This under cannot win.", livePctDisplay:"100%", currentText: tot + " total", neededText:"Already over", paceLabel:"LOSING", paceCls:"final-lost", paceDetail:"Total already over the line." });
+      var winPctU = Math.max(4, Math.min(97, Math.round(50 + (target - projected)/Math.max(target,1)*180)));
+      return base({ status:"winning", badgeText:"WINNING", badgeCls:"winning", pct:pct, fillCls: winPctU < 50 ? "bad" : pct > 82 ? "mid" : "good",
+        left:"Live total " + tot, right:"Line " + p.line, note:"Under: " + room + " points of room left. Projected final total " + projected + " vs line " + p.line + ".",
+        livePctDisplay: winPctU + "%", currentText: tot + " total", neededText: room + " pts of room", paceLabel:"WINNING", paceCls: winPctU >= 50 ? "onpace" : "chasing", paceDetail:"Projected " + projected + " vs line " + p.line + " - " + prog.clockLine + "." });
     }
     if(p.side === "over"){
       if(final){
-        if(tot > p.line) return { status:"won", badgeText:"WON", badgeCls:"won", pct:100, fillCls:"good", left:"Final total " + tot, right:"Line " + p.line, note:"Finished over the line. Pick won." };
-        if(tot < p.line) return { status:"lost", badgeText:"LOST", badgeCls:"lost", pct:pct, fillCls:"bad", left:"Final total " + tot, right:"Line " + p.line, note:"Finished under the line. Pick lost." };
-        return { status:"push", badgeText:"PUSH", badgeCls:"push", pct:pct, fillCls:"mid", left:"Final total " + tot, right:"Line " + p.line, note:"Landed right on the line." };
+        if(tot > p.line) return base({ status:"won", badgeText:"WON", badgeCls:"won", pct:100, fillCls:"good", left:"Final total " + tot, right:"Line " + p.line, note:"Finished over the line. Pick won.", livePctDisplay:"100%", currentText: tot + " total", neededText:"Cashed", paceLabel:"WON", paceCls:"final-won", paceDetail:"Cleared the line." });
+        if(tot < p.line) return base({ status:"lost", badgeText:"LOST", badgeCls:"lost", pct:pct, fillCls:"bad", left:"Final total " + tot, right:"Line " + p.line, note:"Finished under the line. Pick lost.", livePctDisplay: Math.round(pct)+"%", currentText: tot + " total", neededText:"Fell short", paceLabel:"LOST", paceCls:"final-lost", paceDetail:"Finished under the line." });
+        return base({ status:"push", badgeText:"PUSH", badgeCls:"push", pct:pct, fillCls:"mid", left:"Final total " + tot, right:"Line " + p.line, note:"Landed right on the line.", livePctDisplay: Math.round(pct)+"%", currentText: tot + " total", neededText:"Push", paceLabel:"PUSH", paceDetail:"Landed on the line." });
       }
-      if(tot > p.line) return { status:"winning", badgeText:"CASHED", badgeCls:"winning", pct:100, fillCls:"good", left:"Live total " + tot, right:"Line " + p.line, note:"Total is already over the line. Pick cashed." };
+      if(tot > p.line) return base({ status:"winning", badgeText:"CASHING", badgeCls:"cashing", pct:100, fillCls:"good", left:"Live total " + tot, right:"Line " + p.line, note:"Total is already over the line. Pick cashed.", livePctDisplay:"100%", currentText: tot + " total", neededText:"Cashed", paceLabel:"CASHING", paceCls:"cashing", paceDetail:"Already over the line." });
       var needO = Math.ceil(p.line - tot + 0.5);
-      return { status:"chasing", badgeText:"CHASING", badgeCls:"tied", pct:pct, fillCls:"mid", left:"Live total " + tot, right:"Line " + p.line, note:"Over needs " + needO + " more points to clear the line." };
+      /* CHASING vs CASHING comes from the pace model win probability (projected final vs the line): 50% or higher is CASHING, under 50% is CHASING. */
+      var winPctO = Math.max(4, Math.min(97, Math.round(50 + (projected - target)/Math.max(target,1)*180)));
+      var cashingO = winPctO >= 50;
+      return base({ status: cashingO ? "winning" : "chasing", badgeText: cashingO ? "CASHING" : "CHASING", badgeCls: cashingO ? "cashing" : "chasing", pct:pct, fillCls: cashingO ? "good" : "mid", left:"Live total " + tot, right:"Line " + p.line, note:"Over needs " + needO + " more points. Projected final total " + projected + " vs line " + p.line + ".",
+        livePctDisplay: winPctO+"%", currentText: tot + " total", neededText: needO + " more pts", paceLabel: cashingO ? "CASHING" : "CHASING", paceCls: cashingO ? "cashing" : "chasing", paceDetail:"Projected " + projected + " - needs " + needO + " more in " + (prog.timeLeftGame||"") + "." });
     }
   }
   if(p.type === "prop"){
-    var pts = propPoints[normName(p.player)];
+    var keyN = normName(p.player);
+    var pts = propPoints[keyN];
+    var mins = propMinutes[keyN];
+    var targetPts = (p.line % 1 === 0.5) ? Math.ceil(p.line) : p.line;
     if(pts == null){
-      return { status: st.state==="in" ? "winning" : "waiting", badgeText: final ? "CHECKING" : "LIVE", badgeCls:"waiting", pct:0, fillCls:"",
-        left:"Points 0", right:"Line " + p.line, note: final ? "Final box score is loading." : "Box score has not posted his points yet." };
+      return base({ status: live ? "chasing" : "waiting", badgeText: live ? "LIVE" : "WAITING", badgeCls:"waiting", pct:0, fillCls:"",
+        left:"", right:"Line " + p.line, note: final ? "Final box score is loading." : "Box score has not posted his points yet.", livePctDisplay:"", currentText:"", neededText:"", paceLabel: live ? "LIVE" : "WAITING", paceDetail: live ? ("Game is live - " + prog.clockLine + ". Box score has not posted yet.") : "" });
     }
-    var ppct = (pts / p.line) * 100;
+    var ppct = (pts / targetPts) * 100;
+    var need = Math.max(0, targetPts - pts);
+    var fracP = Math.max(prog.elapsedFrac, 0.06);
+    var projectedPts = live ? Math.round((pts / fracP)*10)/10 : pts;
+    var minsTxt = (mins != null) ? (" in " + (Math.round(mins*10)/10) + " min") : "";
     if(final){
-      if(pts > p.line) return { status:"won", badgeText:"WON", badgeCls:"won", pct:100, fillCls:"good", left:"Final points " + pts, right:"Line " + p.line, note:p.player + " cleared the line. Pick won." };
-      if(pts < p.line) return { status:"lost", badgeText:"LOST", badgeCls:"lost", pct:ppct, fillCls:"bad", left:"Final points " + pts, right:"Line " + p.line, note:p.player + " finished under the line. Pick lost." };
-      return { status:"push", badgeText:"PUSH", badgeCls:"push", pct:ppct, fillCls:"mid", left:"Final points " + pts, right:"Line " + p.line, note:"Landed right on the line." };
+      if(pts > p.line) return base({ status:"won", badgeText:"WON", badgeCls:"won", pct:100, fillCls:"good", left:"Final points " + pts, right:"Line " + p.line, note:p.player + " cleared the line with " + pts + " points" + minsTxt + ". Pick won.", livePctDisplay:"100%", currentText: pts + " pts" + minsTxt, neededText:"Cashed", paceLabel:"WON", paceCls:"final-won", paceDetail:p.player + " finished with " + pts + " points." });
+      if(pts < p.line) return base({ status:"lost", badgeText:"LOST", badgeCls:"lost", pct:ppct, fillCls:"bad", left:"Final points " + pts, right:"Line " + p.line, note:p.player + " finished with " + pts + " points" + minsTxt + ", under the line. Pick lost.", livePctDisplay: Math.round(ppct)+"%", currentText: pts + " pts" + minsTxt, neededText: need + " short", paceLabel:"LOST", paceCls:"final-lost", paceDetail:p.player + " finished " + need + " short of " + targetPts + "." });
+      return base({ status:"push", badgeText:"PUSH", badgeCls:"push", pct:ppct, fillCls:"mid", left:"Final points " + pts, right:"Line " + p.line, note:"Landed right on the line.", livePctDisplay: Math.round(ppct)+"%", currentText: pts + " pts", neededText:"Push", paceLabel:"PUSH", paceDetail:"Landed on the line." });
     }
-    if(pts > p.line) return { status:"winning", badgeText:"CASHED", badgeCls:"winning", pct:100, fillCls:"good", left:"Points " + pts, right:"Line " + p.line, note:p.player + " is already over the line." };
-    var need = Math.ceil(p.line - pts + 0.5);
-    return { status:"chasing", badgeText:"CHASING", badgeCls:"tied", pct:ppct, fillCls:"mid", left:"Points " + pts, right:"Line " + p.line, note:"Needs " + need + " more points to clear the line." };
+    if(pts > p.line) return base({ status:"winning", badgeText:"CASHING", badgeCls:"cashing", pct:100, fillCls:"good", left:"Points " + pts, right:"Line " + p.line, note:p.player + " is already over the line with " + pts + " points" + minsTxt + ".", livePctDisplay:"100%", currentText: pts + " pts" + minsTxt, neededText:"Cashed", paceLabel:"CASHING", paceCls:"cashing", paceDetail:p.player + " already cleared " + p.line + " - " + prog.clockLine + "." });
+    /* CHASING vs CASHING comes from the pace model win probability (projected final vs the line): 50% or higher is CASHING, under 50% is CHASING. */
+    var winPctP = Math.max(4, Math.min(97, Math.round(50 + (projectedPts - targetPts)/Math.max(targetPts,1)*180)));
+    var cashingP = winPctP >= 50;
+    return base({ status: cashingP ? "winning" : "chasing", badgeText: cashingP ? "CASHING" : "CHASING", badgeCls: cashingP ? "cashing" : "chasing", pct:ppct, fillCls: cashingP ? "good" : "mid", left:"Points " + pts, right:"Line " + p.line, note:p.player + " has " + pts + " points" + minsTxt + ". Needs " + need + " more to clear " + p.line + ". Projected final " + projectedPts + ".",
+      livePctDisplay: winPctP+"%", currentText: pts + " pts" + minsTxt, neededText: need + " more pts", paceLabel: cashingP ? "CASHING" : "CHASING", paceCls: cashingP ? "cashing" : "chasing", paceDetail:p.player + ": " + pts + " now, " + need + " needed, projected " + projectedPts + " - " + prog.clockLine + "." });
   }
   if(p.type === "ml" || p.type === "spread"){
     var mine = p.team === "away" ? away : home;
@@ -2005,125 +2152,74 @@ function evalPick(g, p, st){
     var adj = p.type === "spread" ? mine + p.line : mine;
     var diff = adj - opp;
     var mpct = Math.max(4, Math.min(96, 50 + diff * 4));
+    var rightTxt = p.type==="ml" ? "ML" : teamName + " " + (p.line >= 0 ? "+" : "") + p.line;
+    /* Live pace probability for spreads and moneylines: project the current scoring margin out by the fraction of the game elapsed, add the spread line for spread picks, then scale it so a projected cushion of 0 is 50% and about 5 points of cushion is near the top of the scale, clamped between 2% and 98%. In the opening minutes, before the pace means anything, the percentage sits at 50% and the call follows the current number. The live call follows this pace cushion so the percentage and the badge always tell the same story. */
+    var paceCushion = diff;
+    var pacePctM = 50;
+    if(live && prog.elapsedFrac >= 0.06){
+      var projMargin = (mine - opp) / prog.elapsedFrac;
+      paceCushion = projMargin + (p.type === "spread" ? p.line : 0);
+      pacePctM = Math.max(2, Math.min(98, Math.round(50 + paceCushion * 9)));
+    }
+    var paceS = paceCushion > 0 ? {label:"WINNING", cls:"ahead"} : paceCushion < 0 ? {label:"LOSING", cls:"chasing"} : {label:"TIED", cls:"onpace"};
     if(final){
-      if(diff > 0) return { status:"won", badgeText:"WON", badgeCls:"won", pct:mpct, fillCls:"good", left:"Final " + away + " - " + home, right: p.type==="ml" ? "ML" : teamName + " " + (p.line >= 0 ? "+" : "") + p.line, note:teamName + " got it done. Pick won." };
-      if(diff < 0) return { status:"lost", badgeText:"LOST", badgeCls:"lost", pct:mpct, fillCls:"bad", left:"Final " + away + " - " + home, right: p.type==="ml" ? "ML" : teamName + " " + (p.line >= 0 ? "+" : "") + p.line, note:teamName + " came up short. Pick lost." };
-      return { status:"push", badgeText:"PUSH", badgeCls:"push", pct:50, fillCls:"mid", left:"Final " + away + " - " + home, right: p.type==="ml" ? "ML" : teamName + " " + (p.line >= 0 ? "+" : "") + p.line, note:"Landed right on the number." };
+      if(diff > 0) return base({ status:"won", badgeText:"WON", badgeCls:"won", pct:mpct, fillCls:"good", left:"Final " + away + " - " + home, right:rightTxt, note:teamName + " got it done. Pick won.", livePctDisplay: Math.round(mpct)+"%", currentText: away + " - " + home, neededText:"Won by " + Math.abs(diff), paceLabel:"WON", paceCls:"final-won", paceDetail:teamName + " won it." });
+      if(diff < 0) return base({ status:"lost", badgeText:"LOST", badgeCls:"lost", pct:mpct, fillCls:"bad", left:"Final " + away + " - " + home, right:rightTxt, note:teamName + " came up short. Pick lost.", livePctDisplay: Math.round(mpct)+"%", currentText: away + " - " + home, neededText:"Lost by " + Math.abs(diff), paceLabel:"LOST", paceCls:"final-lost", paceDetail:teamName + " came up short." });
+      return base({ status:"push", badgeText:"PUSH", badgeCls:"push", pct:50, fillCls:"mid", left:"Final " + away + " - " + home, right:rightTxt, note:"Landed right on the number.", livePctDisplay:"50%", currentText: away + " - " + home, neededText:"Push", paceLabel:"PUSH", paceDetail:"Landed on the number." });
     }
-    if(diff > 0) return { status:"winning", badgeText:"WINNING", badgeCls:"winning", pct:mpct, fillCls:"good", left:"Live " + away + " - " + home, right: p.type==="ml" ? "ML" : teamName + " " + (p.line >= 0 ? "+" : "") + p.line, note:teamName + " is covering right now by " + Math.abs(diff) + "." };
-    if(diff < 0) return { status:"losing", badgeText:"LOSING", badgeCls:"losing", pct:mpct, fillCls:"bad", left:"Live " + away + " - " + home, right: p.type==="ml" ? "ML" : teamName + " " + (p.line >= 0 ? "+" : "") + p.line, note:teamName + " is behind the number right now by " + Math.abs(diff) + "." };
-    return { status:"tied", badgeText:"TIED", badgeCls:"tied", pct:50, fillCls:"mid", left:"Live " + away + " - " + home, right: p.type==="ml" ? "ML" : teamName + " " + (p.line >= 0 ? "+" : "") + p.line, note:"Right on the number at the moment." };
+    var nowNote = diff > 0 ? (teamName + " is covering right now by " + Math.abs(diff) + ". " + prog.clockLine + ".") : diff < 0 ? (teamName + " is behind the number right now by " + Math.abs(diff) + ". " + prog.clockLine + ".") : "Right on the number at the moment.";
+    var nowNeed = diff > 0 ? ("Covering by " + Math.abs(diff)) : diff < 0 ? ("Needs " + (Math.abs(diff)+1) + " to cover") : "Right on the number";
+    var nowDetail = diff > 0 ? (teamName + " covering by " + Math.abs(diff) + " - " + prog.clockLine + ".") : diff < 0 ? (teamName + " behind by " + Math.abs(diff) + " - " + prog.clockLine + ".") : ("Right on the number - " + prog.clockLine + ".");
+    if(paceCushion > 0) return base({ status:"winning", badgeText:"WINNING", badgeCls:"winning", pct:mpct, fillCls:"good", left:"Live " + away + " - " + home, right:rightTxt, note:nowNote, livePctDisplay: pacePctM+"%", currentText: away + " - " + home, neededText:nowNeed, paceLabel:"WINNING", paceCls: paceS.cls, paceDetail:nowDetail });
+    if(paceCushion < 0) return base({ status:"losing", badgeText:"LOSING", badgeCls:"losing", pct:mpct, fillCls:"bad", left:"Live " + away + " - " + home, right:rightTxt, note:nowNote, livePctDisplay: pacePctM+"%", currentText: away + " - " + home, neededText:nowNeed, paceLabel:"LOSING", paceCls: paceS.cls, paceDetail:nowDetail });
+    return base({ status:"tied", badgeText:"TIED", badgeCls:"tied", pct:50, fillCls:"mid", left:"Live " + away + " - " + home, right:rightTxt, note:nowNote, livePctDisplay:"50%", currentText: away + " - " + home, neededText:nowNeed, paceLabel:"TIED", paceCls:"onpace", paceDetail:nowDetail });
   }
-  return { status:"waiting", badgeText:"WAITING", badgeCls:"waiting", pct:0, fillCls:"", left:"", right:"", note:"" };
+  return base({ status:"waiting", badgeText:"WAITING", badgeCls:"waiting", pct:0, fillCls:"", left:"", right:"", note:"" });
 }
 
-/* ---------- Live pace layer (added Dec 22, 2026) ----------
-   One deterministic pace model for every pick type.
-   Projected final = current value / fraction of the game elapsed.
-   LIVE % = 50 + 200 * (projected margin over the line / scale), clamped 2..98.
-   Status word from the same projected margin: AHEAD / ON PACE / CHASING.
-   A pick already over its line shows 100% AHEAD; a busted under shows 0% CHASING.
-   In the first 2 minutes of a game the strip shows 50% ON PACE. */
-var SPORT_TIMING = {
-  nba:   { periods:4, len:12 },
-  ncaab: { periods:2, len:20 },
-  nhl:   { periods:3, len:20 },
-  ncaaf: { periods:4, len:15 }
-};
-function parseClockMinutes(clock){
-  if(!clock) return null;
-  var parts = String(clock).split(":");
-  if(parts.length !== 2) return null;
-  var m = parseInt(parts[0], 10), s = parseInt(parts[1], 10);
-  if(isNaN(m) || isNaN(s)) return null;
-  return m + s / 60;
-}
-function paceInfo(g, st){
-  var t = SPORT_TIMING[g.sport];
-  if(!t) return null;
-  var period = parseInt(st.period, 10);
-  if(isNaN(period) || period < 1) return null;
-  var total = t.periods * t.len;
-  var remainInPeriod = parseClockMinutes(st.clock);
-  var elapsed;
-  if(period > t.periods){ elapsed = total; }
-  else if(remainInPeriod == null){ elapsed = (period - 0.5) * t.len; }
-  else { elapsed = (period - 1) * t.len + Math.max(0, t.len - remainInPeriod); }
-  var frac = elapsed / total;
-  if(frac < 0.02) frac = 0.02;
-  if(frac > 1) frac = 1;
-  var periodLabel;
-  if(g.sport === "nhl") periodLabel = "P" + period;
-  else if(g.sport === "ncaab") periodLabel = period > 2 ? ("OT" + (period - 2)) : ("H" + period);
-  else periodLabel = period > t.periods ? ("OT" + (period - t.periods)) : ("Q" + period);
-  return { frac:frac, elapsed:elapsed, periodLabel:periodLabel, clockLeft:(st.clock || "") };
-}
-function liveStripData(g, p, st){
-  if(st.state !== "in" || p.void || g.unmatched) return null;
-  var pi = paceInfo(g, st);
-  var clockBit = pi ? (pi.periodLabel + (pi.clockLeft ? " - " + pi.clockLeft + " left" : "")) : (st.clockText || "LIVE");
-  var cur, proj, M, S, statText, needText, decided = 0;
-  if(p.type === "prop"){
-    var pts = propPoints[normName(p.player)];
-    if(pts == null) return { pct:null, word:null, statText:"PTS --", needText:"Box score has not posted yet", clockBit:clockBit };
-    cur = pts; statText = "PTS " + pts;
-    if(pts > p.line) decided = 1;
-    proj = pi ? cur / pi.frac : cur;
-    M = proj - p.line; S = p.line;
-    needText = decided ? "Already over the line" : ("Needs " + Math.ceil(p.line - cur + 0.5) + " more pts");
-  } else if(p.type === "total"){
-    cur = st.awayScore + st.homeScore;
-    statText = "Total " + cur;
-    proj = pi ? cur / pi.frac : cur;
-    if(p.side === "under"){
-      if(cur > p.line) decided = -1;
-      M = p.line - proj; S = p.line;
-      needText = decided ? "Already over the line" : ("Room left " + (Math.round((p.line - cur) * 10) / 10) + " pts");
-    } else {
-      if(cur > p.line) decided = 1;
-      M = proj - p.line; S = p.line;
-      needText = decided ? "Already over the line" : ("Needs " + Math.ceil(p.line - cur + 0.5) + " more pts");
-    }
-  } else if(p.type === "ml" || p.type === "spread"){
-    var mine = p.team === "away" ? st.awayScore : st.homeScore;
-    var opp = p.team === "away" ? st.homeScore : st.awayScore;
-    var rawMargin = mine - opp;
-    statText = "Score " + st.awayScore + " - " + st.homeScore;
-    var adjNow = p.type === "spread" ? rawMargin + p.line : rawMargin;
-    proj = pi ? rawMargin / pi.frac : rawMargin;
-    M = p.type === "spread" ? proj + p.line : proj; S = 20;
-    if(adjNow > 0) needText = (p.type === "spread" ? "Covering by " : "Up by ") + Math.abs(adjNow) + " now";
-    else if(adjNow < 0) needText = (p.type === "spread" ? "Behind by " : "Down by ") + Math.abs(adjNow) + " now";
-    else needText = "Right on the number now";
-  } else { return null; }
-  var pct, word;
-  if(decided === 1){ pct = 100; word = "AHEAD"; }
-  else if(decided === -1){ pct = 0; word = "CHASING"; }
-  else if(!pi || pi.elapsed < 2){ pct = 50; word = "ON PACE"; }
-  else {
-    pct = Math.max(2, Math.min(98, Math.round(50 + 200 * (M / S))));
-    var band = 0.04 * S;
-    word = M > band ? "AHEAD" : (M < -band ? "CHASING" : "ON PACE");
+function renderLiveBoard(rows){
+  var list = document.getElementById("lb-list");
+  var sub = document.getElementById("lb-sub");
+  var spotLine = document.getElementById("lb-spot-line");
+  if(!list) return;
+  var liveRows = rows.filter(function(x){ return x.st.state === "in"; });
+  var finalRows = rows.filter(function(x){ return x.st.state === "post"; });
+  /* Spotlight: Cooper Flagg first, else first prop */
+  var flagg = rows.filter(function(x){ return x.p.player && normName(x.p.player) === "cooper flagg"; })[0];
+  var spot = flagg || rows.filter(function(x){ return x.p.type === "prop"; })[0];
+  if(spot && spot.st.state !== "pre"){
+    var r = spot.r;
+    if(spotLine) spotLine.textContent = spot.p.player + ": " + r.currentText + " - " + r.neededText + " - " + r.livePctDisplay + " of the line - " + r.paceLabel + ". " + (r.clockChip || "") + (r.paceDetail ? " - " + r.paceDetail : "");
+  } else if(spotLine && flagg && flagg.st.state === "pre"){
+    spotLine.textContent = "Tip " + flagg.g.tip;
   }
-  return { pct:pct, word:word, statText:statText, needText:needText, clockBit:clockBit };
+  if(!liveRows.length && !finalRows.length){
+    if(sub) sub.textContent = "";
+    list.innerHTML = '<div class="lb-empty"><strong>No game is live yet.</strong></div>';
+    return;
+  }
+  if(sub) sub.textContent = liveRows.length + " pick" + (liveRows.length===1?"":"s") + " live right now" + (finalRows.length ? " - " + finalRows.length + " final" : "");
+  var show = liveRows.concat(finalRows).slice(0, 24);
+  list.innerHTML = "";
+  show.forEach(function(x){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lb-row";
+    btn.innerHTML = '<span class="lb-pct"><b>' + escHtml(x.r.livePctDisplay || "") + '</b><span>' + (x.st.state==="post" ? "FINAL" : "LIVE %") + '</span></span>' +
+      '<span class="lb-main"><strong>' + escHtml(x.p.label) + ' - ' + escHtml(x.r.paceLabel || "") + '</strong>' +
+      '<small>' + escHtml(x.r.currentText || "") + ' - ' + escHtml(x.r.neededText || "") + ' - ' + escHtml(x.r.quarterText || "") + ' - ' + escHtml(x.r.timeLeftText || "") + '</small>' +
+      '<small>' + escHtml(x.r.paceDetail || x.r.note || "") + '</small></span>';
+    btn.addEventListener("click", function(){
+      var el = document.getElementById("pick-" + x.key);
+      if(el && window.__flashAndScroll) window.__flashAndScroll(el);
+      else if(el){ el.scrollIntoView({ behavior:"smooth", block:"start" }); }
+    });
+    list.appendChild(btn);
+  });
 }
-function updateLiveStrip(key, g, p, st){
-  var el = document.getElementById("plive-" + key);
-  if(!el) return;
-  var d = liveStripData(g, p, st);
-  if(!d){ el.hidden = true; el.textContent = ""; return; }
-  var bits = [];
-  bits.push(d.pct == null ? "LIVE" : ("LIVE " + d.pct + "%"));
-  if(d.word) bits.push(d.word);
-  bits.push(d.clockBit);
-  bits.push(d.statText);
-  bits.push(d.needText);
-  el.textContent = bits.join(" - ");
-  el.hidden = false;
-}
-
 function render(){
-  var liveCount = 0, winningCount = 0, wonCount = 0, lostCount = 0;
+  var liveCount = 0, winningCount = 0, wonCount = 0, lostCount = 0, waitingCount = 0, totalCount = 0;
+  var liveRows = [];
   todayWins = [];
   GAMES.forEach(function(g){
     var st = liveState[g.id] || { state:"pre", awayScore:0, homeScore:0, detail:"" };
@@ -2138,7 +2234,7 @@ function render(){
     if(hn) hn.textContent = g.unmatched ? "No matching game" : g.home;
     if(g.unmatched){
       gs.textContent = "No ESPN game"; gs.className = "gstatus";
-      ck.textContent = "No matching ESPN game on the December 22, 2026 feed. This pick stays WAITING.";
+      ck.textContent = "";
       mini.classList.remove("is-live");
     } else if(st.state === "pre"){
       gs.textContent = "Tip " + g.tip; gs.className = "gstatus";
@@ -2159,10 +2255,16 @@ function render(){
     g.picks.forEach(function(p, i){
       var key = g.id + "-" + i;
       var r = evalPick(g, p, st);
+      totalCount++;
       setBadge(key, r.badgeText, r.badgeCls);
-      setMeter(key, r.pct, r.fillCls, r.left, r.right, r.note);
-      updateLiveStrip(key, g, p, st);
+      setSym(key, r.status);
+      setMeter(key, r.pct, r.fillCls, r.left, r.right);
+      setLive(key, r, g, st);
+      if(st.state === "in" || st.state === "post"){
+        liveRows.push({ key:key, g:g, p:p, r:r, st:st });
+      }
       if(r.status === "winning") winningCount++;
+      if(r.status === "waiting") waitingCount++;
       if(r.status === "won"){ wonCount++; todayWins.push({ label:p.label, sport:g.sport, away:g.away, home:g.home, awayScore:st.awayScore, homeScore:st.homeScore, note:r.note }); }
       if(r.status === "lost") lostCount++;
       var prev = prevPickStatus[key];
@@ -2173,10 +2275,14 @@ function render(){
       prevPickStatus[key] = r.status;
     });
   });
+  document.getElementById("st-total").textContent = totalCount;
   document.getElementById("st-live").textContent = liveCount;
   document.getElementById("st-winning").textContent = winningCount;
   document.getElementById("st-won").textContent = wonCount;
   document.getElementById("st-lost").textContent = lostCount;
+  var nsEl = document.getElementById("st-notstarted");
+  if(nsEl) nsEl.textContent = waitingCount;
+  renderLiveBoard(liveRows);
   if(window.__renderWinsParty) window.__renderWinsParty();
 }
 
@@ -2262,13 +2368,17 @@ function fetchPropPoints(eventId, sport){
         (teamBlock.statistics || []).forEach(function(statBlock){
           var labels = statBlock.labels || [];
           var ptsIdx = labels.indexOf("PTS");
+          var minIdx = labels.indexOf("MIN");
           if(ptsIdx < 0) ptsIdx = (statBlock.stats ? 0 : -1);
           (statBlock.athletes || []).forEach(function(a){
             if(!a.athlete || !a.stats) return;
             var pts = parseInt(a.stats[ptsIdx], 10);
             if(!isNaN(pts)){
               var nm = a.athlete.displayName || a.athlete.shortName || "";
+              var mins = minIdx >= 0 ? parseMinutesVal(a.stats[minIdx]) : null;
               propPoints[normName(nm)] = pts;
+              if(mins != null) propMinutes[normName(nm)] = mins;
+              propDetails[normName(nm)] = { points:pts, minutes:mins };
               if(nm) nbaScorers[normName(nm)] = { name:nm, points:pts, team:(teamBlock.team && (teamBlock.team.shortDisplayName || teamBlock.team.displayName || teamBlock.team.abbreviation)) || "" };
             }
           });
@@ -2316,17 +2426,13 @@ function poll(){
       .finally(function(){
         done++;
         if(done === FEEDS.length){
-          var now = new Date();
-          var t = now.toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit", second:"2-digit" });
           var live = anyLive();
           if(okCount > 0){
             feedText.textContent = live ? "LIVE - Updating every 30 seconds" : "Live feed connected";
             feedDot.classList.add("on");
-            document.getElementById("updated-text").textContent = live ? ("Last updated " + t + ". Live games refresh every 30 seconds.") : ("Last updated " + t + ". Before tip, matched cards show tip time. Live games refresh every 30 seconds.");
           } else {
             feedText.textContent = "Feed did not answer - retrying in 30 seconds";
             feedDot.classList.remove("on");
-            document.getElementById("updated-text").textContent = "Could not reach the score feed. Matched cards show start times until it connects.";
           }
           render();
           if(window.refreshParlays) window.refreshParlays();
@@ -2347,9 +2453,23 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
 <script>
 (function(){
   "use strict";
+  /* Expand any collapsed section that contains el, so the jump target is visible before scrolling. */
+  function expandFor(el){
+    var n = el;
+    while(n && n !== document.body){
+      if(n.classList && n.classList.contains("is-collapsed")){
+        n.classList.remove("is-collapsed");
+        var btn = document.querySelector('[data-collapse="' + n.id + '"]');
+        if(btn){ btn.setAttribute("aria-expanded", "true"); btn.textContent = "Hide ▴"; }
+      }
+      n = n.parentElement;
+    }
+  }
+  /* Land the target top at the top of the viewport (sections, game cards and pick rows carry a 10px scroll-margin-top), then flash it. Silent: no messages. */
   function flashAndScroll(el){
     if(!el) return false;
-    el.scrollIntoView({ behavior:"smooth", block:"center" });
+    expandFor(el);
+    el.scrollIntoView({ behavior:"smooth", block:"start" });
     el.classList.remove("jump-flash");
     void el.offsetWidth;
     el.classList.add("jump-flash");
@@ -2364,47 +2484,31 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
     }
     return el;
   }
-  var note = document.getElementById("jump-note");
-  function setNote(msg){ if(note) note.textContent = msg; }
-
-  /* ----- Menu (menu-picks is now a dropdown toggle, handled in the nav script below) ----- */
   window.__flashAndScroll = flashAndScroll;
-  window.__jumpToKind = null; /* set below after jump() is defined */
-  var menuParlays = document.getElementById("menu-parlays");
-  if(menuParlays) menuParlays.addEventListener("click", function(){
-    flashAndScroll(document.getElementById("parlay-tracker"));
-  });
 
-  /* ----- Clickable HUD stats ----- */
+  /* ----- Clickable HUD stats: silent jumps, no feedback text ----- */
   function jump(kind){
-    var target = null, emptyMsg = "";
+    var target = null;
     if(kind === "total"){
       target = document.getElementById("all-picks");
-      setNote("All 60 picks for Tuesday, December 22, 2026 are below.");
     } else if(kind === "live"){
       var g = document.querySelector(".gstatus.live");
       if(g) target = closestOf(g, ".game");
-      emptyMsg = "No games are live right now. Showing all picks instead, live games will jump here once they tip.";
     } else if(kind === "winning"){
-      var bw = document.querySelector(".badge.winning");
+      var bw = document.querySelector(".badge.winning, .badge.cashing");
       if(bw) target = closestOf(bw, ".pick");
-      emptyMsg = "No pick is winning right now. Showing all picks instead.";
     } else if(kind === "won"){
       var bo = document.querySelector(".badge.won");
       if(bo) target = closestOf(bo, ".pick");
-      emptyMsg = "No pick has won yet. Won picks will jump here after finals.";
     } else if(kind === "lost"){
       var bl = document.querySelector(".badge.lost");
       if(bl) target = closestOf(bl, ".pick");
-      emptyMsg = "No pick has lost yet. Lost picks will jump here after finals.";
+    } else if(kind === "notstarted"){
+      var bn = document.querySelector(".badge.waiting");
+      if(bn) target = closestOf(bn, ".pick");
     }
-    if(target){
-      flashAndScroll(target);
-      if(kind !== "total") setNote("Jumped to the first " + kind + " " + (kind === "live" ? "game" : "pick") + " on the board. Tap the number again for the same spot, scores keep updating live.");
-    } else {
-      flashAndScroll(document.getElementById("all-picks"));
-      if(emptyMsg) setNote(emptyMsg);
-    }
+    if(target) flashAndScroll(target);
+    else flashAndScroll(document.getElementById("all-picks"));
   }
   window.__jumpToKind = jump;
   var btns = document.querySelectorAll("[data-jump]");
@@ -2417,63 +2521,14 @@ document.getElementById("refresh-btn").addEventListener("click", poll);
 <script>
 (function(){
   "use strict";
+  /* Floating Home button: back to the top of the page. */
   function goHome(){
     window.scrollTo({ top:0, behavior:"smooth" });
-    var topEl = document.getElementById("top");
-    if(topEl){ topEl.scrollIntoView({ behavior:"smooth", block:"start" }); }
   }
-  var ht = document.getElementById("home-top-btn");
-  if(ht) ht.addEventListener("click", goHome);
   var hf = document.getElementById("home-float-btn");
   if(hf) hf.addEventListener("click", goHome);
 
-  /* Dropdowns */
-  var ddBtns = document.querySelectorAll(".dd-btn");
-  function closeAll(exceptId){
-    ddBtns.forEach(function(b){
-      var pid = b.getAttribute("data-dd");
-      var panel = document.getElementById(pid);
-      if(panel && pid !== exceptId){ panel.hidden = true; b.setAttribute("aria-expanded","false"); }
-    });
-  }
-  ddBtns.forEach(function(btn){
-    btn.addEventListener("click", function(e){
-      e.stopPropagation();
-      var pid = btn.getAttribute("data-dd");
-      var panel = document.getElementById(pid);
-      if(!panel) return;
-      var willOpen = panel.hidden;
-      closeAll(pid);
-      panel.hidden = !willOpen;
-      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-    });
-  });
-  document.addEventListener("click", function(e){
-    if(!e.target.closest || !e.target.closest(".dd")) closeAll(null);
-  });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeAll(null); });
-
-  /* Dropdown panel actions */
-  function scrollToId(id){
-    var el = document.getElementById(id);
-    if(!el) return;
-    closeAll(null);
-    setTimeout(function(){
-      el.scrollIntoView({ behavior:"smooth", block:"start" });
-      if(window.__flashAndScroll) window.__flashAndScroll(el);
-    }, 30);
-  }
-  document.querySelectorAll("[data-scroll]").forEach(function(b){
-    b.addEventListener("click", function(){ scrollToId(b.getAttribute("data-scroll")); });
-  });
-  document.querySelectorAll("[data-jump-menu]").forEach(function(b){
-    b.addEventListener("click", function(){
-      closeAll(null);
-      if(window.__jumpToKind) window.__jumpToKind(b.getAttribute("data-jump-menu"));
-    });
-  });
-
-  /* Sport collapse toggles (extra dropdown-style show/hide) */
+  /* Section collapse toggles (show / hide) */
   document.querySelectorAll("[data-collapse]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var sec = document.getElementById(btn.getAttribute("data-collapse"));
