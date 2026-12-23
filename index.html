@@ -842,6 +842,8 @@ var GAMES = [
    {
     "label": "Cooper Flagg Over 19.5",
     "line": 19.5,
+    "seasonAvg": 26.6,
+    "last5Avg": 32.4,
     "player": "Cooper Flagg",
     "side": "over",
     "type": "prop"
@@ -865,6 +867,8 @@ var GAMES = [
    {
     "label": "RJ Barrett Over 14.5",
     "line": 14.5,
+    "seasonAvg": 20.1,
+    "last5Avg": 17.0,
     "player": "RJ Barrett",
     "side": "over",
     "type": "prop"
@@ -889,6 +893,8 @@ var GAMES = [
    {
     "label": "Yaxel Lendeborg Over 9.5",
     "line": 9.5,
+    "seasonAvg": 18.8,
+    "last5Avg": 17.2,
     "player": "Yaxel Lendeborg",
     "side": "over",
     "type": "prop"
@@ -1973,6 +1979,27 @@ function gameProgress(g, st){
     clockLine: periodName + " - " + fmtClockLeft(clockSec) + " left in the " + (g.sport==="nhl" ? "period" : g.sport==="ncaab" ? "half" : "quarter") + " - " + fmtClockLeft(leftGameSec) + " left in the game"
   };
 }
+/* Pace + time probability core (Dec 22, Supreme): every live percentage is built
+   from a projection of the time REMAINING, not just the current number against
+   the line. The remaining time is projected at a pace that mixes tonight's live
+   pace with the pace expected before the game: the line itself for totals, the
+   market margin for spreads, pick'em for moneylines, and the player's own
+   averages for props. The more of the game is played, the more tonight's pace
+   counts in the mix. The projected cushion is then turned into a percentage and
+   pulled toward 50% by a time factor, so the same cushion is worth less early
+   and more late. One probability per pick: the strip and the badge both read it. */
+function paceBlendFinal(current, frac, expectedFinal){
+  var f = Math.max(0.02, Math.min(1, frac));
+  var liveFinal = current / f;
+  return current + (1 - f) * (f * liveFinal + (1 - f) * expectedFinal);
+}
+function timeWeight(frac){
+  var f = Math.max(0, Math.min(1, frac));
+  return 0.6 + 0.4 * f;
+}
+function pacePctFromMargin(margin, scale, frac){
+  return Math.max(2, Math.min(98, Math.round(50 + (margin / Math.max(scale, 1)) * 180 * timeWeight(frac))));
+}
 function paceFromProjected(projected, target){
   if(projected >= target + Math.max(2, target*0.12)) return { label:"AHEAD", cls:"ahead", word:"AHEAD" };
   if(projected >= target) return { label:"ON PACE", cls:"onpace", word:"ON PACE" };
@@ -2090,7 +2117,8 @@ function evalPick(g, p, st){
     var pct = (tot / p.line) * 100;
     var target = p.line;
     var frac = Math.max(prog.elapsedFrac, 0.06);
-    var projected = live ? Math.round(tot / frac) : tot;
+    /* Pace + time projection: remaining time at a pace mixing tonight's live scoring pace with the pace the line expected. */
+    var projected = live ? Math.round(paceBlendFinal(tot, frac, p.line)) : tot;
     if(p.side === "under"){
       var room = Math.round((p.line - tot)*10)/10;
       if(final){
@@ -2099,7 +2127,7 @@ function evalPick(g, p, st){
         return base({ status:"push", badgeText:"PUSH", badgeCls:"push", pct:pct, fillCls:"mid", left:"Final total " + tot, right:"Line " + p.line, note:"Landed right on the line.", livePctDisplay: Math.round(pct)+"%", currentText: tot + " total", neededText:"Push", paceLabel:"PUSH", paceDetail:"Landed on the line." });
       }
       if(tot > p.line) return base({ status:"losing", badgeText:"LOSING", badgeCls:"losing", pct:100, fillCls:"bad", left:"Live total " + tot, right:"Line " + p.line, note:"Total is already over the line. This under cannot win.", livePctDisplay:"100%", currentText: tot + " total", neededText:"Already over", paceLabel:"LOSING", paceCls:"final-lost", paceDetail:"Total already over the line." });
-      var winPctU = Math.max(4, Math.min(97, Math.round(50 + (target - projected)/Math.max(target,1)*180)));
+      var winPctU = pacePctFromMargin(target - projected, target, prog.elapsedFrac);
       return base({ status:"winning", badgeText:"WINNING", badgeCls:"winning", pct:pct, fillCls: winPctU < 50 ? "bad" : pct > 82 ? "mid" : "good",
         left:"Live total " + tot, right:"Line " + p.line, note:"Under: " + room + " points of room left. Projected final total " + projected + " vs line " + p.line + ".",
         livePctDisplay: winPctU + "%", currentText: tot + " total", neededText: room + " pts of room", paceLabel:"WINNING", paceCls: winPctU >= 50 ? "onpace" : "chasing", paceDetail:"Projected " + projected + " vs line " + p.line + " - " + prog.clockLine + "." });
@@ -2113,7 +2141,7 @@ function evalPick(g, p, st){
       if(tot > p.line) return base({ status:"winning", badgeText:"CASHING", badgeCls:"cashing", pct:100, fillCls:"good", left:"Live total " + tot, right:"Line " + p.line, note:"Total is already over the line. Pick cashed.", livePctDisplay:"100%", currentText: tot + " total", neededText:"Cashed", paceLabel:"CASHING", paceCls:"cashing", paceDetail:"Already over the line." });
       var needO = Math.ceil(p.line - tot + 0.5);
       /* CHASING vs CASHING comes from the pace model win probability (projected final vs the line): 50% or higher is CASHING, under 50% is CHASING. */
-      var winPctO = Math.max(4, Math.min(97, Math.round(50 + (projected - target)/Math.max(target,1)*180)));
+      var winPctO = pacePctFromMargin(projected - target, target, prog.elapsedFrac);
       var cashingO = winPctO >= 50;
       return base({ status: cashingO ? "winning" : "chasing", badgeText: cashingO ? "CASHING" : "CHASING", badgeCls: cashingO ? "cashing" : "chasing", pct:pct, fillCls: cashingO ? "good" : "mid", left:"Live total " + tot, right:"Line " + p.line, note:"Over needs " + needO + " more points. Projected final total " + projected + " vs line " + p.line + ".",
         livePctDisplay: winPctO+"%", currentText: tot + " total", neededText: needO + " more pts", paceLabel: cashingO ? "CASHING" : "CHASING", paceCls: cashingO ? "cashing" : "chasing", paceDetail:"Projected " + projected + " - needs " + needO + " more in " + (prog.timeLeftGame||"") + "." });
@@ -2131,7 +2159,12 @@ function evalPick(g, p, st){
     var ppct = (pts / targetPts) * 100;
     var need = Math.max(0, targetPts - pts);
     var fracP = Math.max(prog.elapsedFrac, 0.06);
-    var projectedPts = live ? Math.round((pts / fracP)*10)/10 : pts;
+    /* Player averages anchor the pace projection: the expected final mixes tonight's live pace with what the player normally scores, from the season average and last 5 average carried on the pick (half and half when both are on hand). A player who normally scores over the line reads higher than one who normally scores under it on the same live start. With no averages on the pick, the line itself is the anchor. */
+    var avgAnchor = null;
+    if(p.seasonAvg != null && p.last5Avg != null) avgAnchor = (p.seasonAvg + p.last5Avg) / 2;
+    else if(p.seasonAvg != null) avgAnchor = p.seasonAvg;
+    else if(p.last5Avg != null) avgAnchor = p.last5Avg;
+    var projectedPts = live ? Math.round(paceBlendFinal(pts, fracP, avgAnchor != null ? avgAnchor : targetPts)*10)/10 : pts;
     var minsTxt = (mins != null) ? (" in " + (Math.round(mins*10)/10) + " min") : "";
     if(final){
       if(pts > p.line) return base({ status:"won", badgeText:"WON", badgeCls:"won", pct:100, fillCls:"good", left:"Final points " + pts, right:"Line " + p.line, note:p.player + " cleared the line with " + pts + " points" + minsTxt + ". Pick won.", livePctDisplay:"100%", currentText: pts + " pts" + minsTxt, neededText:"Cashed", paceLabel:"WON", paceCls:"final-won", paceDetail:p.player + " finished with " + pts + " points." });
@@ -2140,7 +2173,7 @@ function evalPick(g, p, st){
     }
     if(pts > p.line) return base({ status:"winning", badgeText:"CASHING", badgeCls:"cashing", pct:100, fillCls:"good", left:"Points " + pts, right:"Line " + p.line, note:p.player + " is already over the line with " + pts + " points" + minsTxt + ".", livePctDisplay:"100%", currentText: pts + " pts" + minsTxt, neededText:"Cashed", paceLabel:"CASHING", paceCls:"cashing", paceDetail:p.player + " already cleared " + p.line + " - " + prog.clockLine + "." });
     /* CHASING vs CASHING comes from the pace model win probability (projected final vs the line): 50% or higher is CASHING, under 50% is CHASING. */
-    var winPctP = Math.max(4, Math.min(97, Math.round(50 + (projectedPts - targetPts)/Math.max(targetPts,1)*180)));
+    var winPctP = pacePctFromMargin(projectedPts - targetPts, targetPts, prog.elapsedFrac);
     var cashingP = winPctP >= 50;
     return base({ status: cashingP ? "winning" : "chasing", badgeText: cashingP ? "CASHING" : "CHASING", badgeCls: cashingP ? "cashing" : "chasing", pct:ppct, fillCls: cashingP ? "good" : "mid", left:"Points " + pts, right:"Line " + p.line, note:p.player + " has " + pts + " points" + minsTxt + ". Needs " + need + " more to clear " + p.line + ". Projected final " + projectedPts + ".",
       livePctDisplay: winPctP+"%", currentText: pts + " pts" + minsTxt, neededText: need + " more pts", paceLabel: cashingP ? "CASHING" : "CHASING", paceCls: cashingP ? "cashing" : "chasing", paceDetail:p.player + ": " + pts + " now, " + need + " needed, projected " + projectedPts + " - " + prog.clockLine + "." });
@@ -2153,13 +2186,14 @@ function evalPick(g, p, st){
     var diff = adj - opp;
     var mpct = Math.max(4, Math.min(96, 50 + diff * 4));
     var rightTxt = p.type==="ml" ? "ML" : teamName + " " + (p.line >= 0 ? "+" : "") + p.line;
-    /* Live pace probability for spreads and moneylines: project the current scoring margin out by the fraction of the game elapsed, add the spread line for spread picks, then scale it so a projected cushion of 0 is 50% and about 5 points of cushion is near the top of the scale, clamped between 2% and 98%. In the opening minutes, before the pace means anything, the percentage sits at 50% and the call follows the current number. The live call follows this pace cushion so the percentage and the badge always tell the same story. */
+    /* Live pace probability for spreads and moneylines: project the final margin by playing the remaining time at a pace mixing tonight's live margin pace with the margin the market expected before the game (the spread itself for spread picks, pick'em for moneylines), add the spread line for spread picks, then scale the cushion so 0 is 50% and about 5 points of cushion is near the top of the scale, tempered by how much time is left and clamped between 2% and 98%. In the opening minutes, before the pace means anything, the percentage sits at 50% and the call follows the current number. The live call follows this pace cushion so the percentage and the badge always tell the same story. */
     var paceCushion = diff;
     var pacePctM = 50;
     if(live && prog.elapsedFrac >= 0.06){
-      var projMargin = (mine - opp) / prog.elapsedFrac;
-      paceCushion = projMargin + (p.type === "spread" ? p.line : 0);
-      pacePctM = Math.max(2, Math.min(98, Math.round(50 + paceCushion * 9)));
+      var expMargin = p.type === "spread" ? -p.line : 0;
+      var blendMargin = paceBlendFinal(mine - opp, prog.elapsedFrac, expMargin);
+      paceCushion = blendMargin + (p.type === "spread" ? p.line : 0);
+      pacePctM = Math.max(2, Math.min(98, Math.round(50 + paceCushion * 9 * timeWeight(prog.elapsedFrac))));
     }
     var paceS = paceCushion > 0 ? {label:"WINNING", cls:"ahead"} : paceCushion < 0 ? {label:"LOSING", cls:"chasing"} : {label:"TIED", cls:"onpace"};
     if(final){
