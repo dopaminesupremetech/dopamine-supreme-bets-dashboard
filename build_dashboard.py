@@ -173,6 +173,9 @@ header .dateline{ margin-top:6px; font-weight:600; letter-spacing:1px;
 .stat .num{ display:block; font-size:24px; font-weight:700; color:var(--white); }
 .stat .lbl{ font-size:13px; font-weight:700; letter-spacing:2px;
   text-transform:uppercase; color:var(--gold); }
+.livebtn{ display:block; margin-top:14px; padding:13px 10px;
+  background:var(--gold); color:#000; font-size:21px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; text-decoration:none; }
 details{ background:var(--panel); border:1px solid var(--line);
   margin-bottom:12px; }
 summary{ cursor:pointer; padding:14px 16px; font-size:22px; font-weight:700;
@@ -266,7 +269,10 @@ def build(date_str):
     parts.append(f"<div class=\"stat\"><span class=\"num\">{esc(season_rec)}"
                  f"</span><span class=\"lbl\">Season Record "
                  f"({esc(season_pct)})</span></div>")
-    parts.append("</div></header>")
+    parts.append("</div>")
+    parts.append("<a class=\"livebtn\" href=\"live.html\">"
+                 "&#9679; Live In-Game Tracker</a>")
+    parts.append("</header>")
 
     # ---------- today's picks ----------
     parts.append("<details>")
