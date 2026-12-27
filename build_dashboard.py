@@ -91,12 +91,25 @@ def parse_results(path):
             m = re.match(r"- (.+?) as posted: (\d+-\d+) \(([\d.]+%)\)", line)
             if m:
                 out["sports"].append((m.group(1), m.group(2), m.group(3)))
+            m = re.match(
+                r"- (NBA|NHL|NCAAB|NCAAF|NFL|College Basketball|"
+                r"College Football): (\d+-\d+) \(([\d.]+%)\)", line)
+            if m:
+                out["sports"].append((m.group(1), m.group(2), m.group(3)))
             m = re.search(r"Overall last night: (\d+-\d+) \(([\d.]+%)\)", line)
+            if m:
+                out["night"], out["night_pct"] = m.group(1), m.group(2)
+            m = re.search(
+                r"Night overall[^:]*: (\d+-\d+) \(([\d.]+%)\)", line)
             if m:
                 out["night"], out["night_pct"] = m.group(1), m.group(2)
             m = re.search(r"Parlays \(separate[^:]*: (\d+-\d+)", line)
             if m:
                 out["parlay_record"] = m.group(1)
+    if not out["parlay_record"]:
+        m = re.search(r"Parlay numbers: record (\d+-\d+)", text)
+        if m:
+            out["parlay_record"] = m.group(1)
 
     current = None
     for line in text.splitlines():
@@ -104,6 +117,10 @@ def parse_results(path):
             title = line[3:].strip()
             if title == "PARLAYS":
                 current = "parlays"
+            elif re.match(r"^.+? picks, as posted", title):
+                current = re.match(
+                    r"^(.+?) picks, as posted", title).group(1).strip()
+                out["sport_lines"].setdefault(current, [])
             elif "lines, as posted" in title or title.endswith("as posted"):
                 current = re.sub(r",? as posted.*$", "", title).strip()
                 out["sport_lines"].setdefault(current, [])
@@ -111,7 +128,7 @@ def parse_results(path):
                 current = None
             continue
         if current == "parlays":
-            m = re.match(r"(Parlay \d+ [+-]\d+) ([✅❌])", line)
+            m = re.match(r"(?:\*\*)?(Parlay \d+ [+-]\d+) ([✅❌])(?:\*\*)?", line)
             if m:
                 out["parlays"].append({"name": m.group(1),
                                        "mark": m.group(2), "legs": []})
